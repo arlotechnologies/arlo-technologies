@@ -1,7 +1,12 @@
 'use client';
 
-import { createClient } from '@/lib/supabase/client';
-import { isSupabaseConfigured } from '@/lib/supabase/env';
+import {
+  isArloConfigured,
+  persistSessionOnServer,
+  signUpWithEmail,
+  startOAuthFlow,
+  verifyEmailOtp,
+} from '@/lib/arlo';
 import googleImage from '@public/images/icons/google.svg';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,16 +14,24 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { ChangeEvent, FormEvent, ReactNode, useState } from 'react';
 
 /** Only same-site relative paths are allowed as post-signup destinations. */
-export const safeNext =(value: string | null) => (value && value.startsWith('/') && !value.startsWith('//') ? value : '/account');
+export const safeNext = (value: string | null) => (value && value.startsWith('/') && !value.startsWith('//') ? value : '/account');
 
-export const EMAIL_RE =/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const strengthOf = (password: string) => {
   let score = 0;
-  if (password.length >= 8) {score++;}
-  if (/[a-z]/.test(password) && /[A-Z]/.test(password)) {score++;}
-  if (/\d/.test(password)) {score++;}
-  if (/[^A-Za-z0-9]/.test(password)) {score++;}
+  if (password.length >= 12) {
+    score++;
+  }
+  if (/[a-z]/.test(password) && /[A-Z]/.test(password)) {
+    score++;
+  }
+  if (/\d/.test(password)) {
+    score++;
+  }
+  if (/[^A-Za-z0-9]/.test(password)) {
+    score++;
+  }
   return password ? Math.max(1, score) : 0;
 };
 const strengthLabels = ['', 'Weak', 'Fair', 'Good', 'Strong'];
@@ -42,19 +55,19 @@ const UserIcon = () => (
     <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" />
   </svg>
 );
-export const MailIcon =() => (
+export const MailIcon = () => (
   <svg {...iconProps}>
     <rect x="3" y="5" width="18" height="14" rx="3" />
     <path d="m4 7 8 6 8-6" />
   </svg>
 );
-export const LockIcon =() => (
+export const LockIcon = () => (
   <svg {...iconProps}>
     <rect x="4" y="11" width="16" height="10" rx="3" />
     <path d="M8 11V8a4 4 0 0 1 8 0v3" />
   </svg>
 );
-export const EyeIcon =({ off }: { off: boolean }) => (
+export const EyeIcon = ({ off }: { off: boolean }) => (
   <svg {...iconProps}>
     <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
     <circle cx="12" cy="12" r="3" />
@@ -107,16 +120,17 @@ const SignupForm = () => {
   const [terms, setTerms] = useState(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [showPassword, setShowPassword] = useState(false);
+  const [awaitingOtp, setAwaitingOtp] = useState(false);
+  const [otpCode, setOtpCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
   const [error, setError] = useState(params.get('error') ? 'Sign-in failed. Please try again.' : '');
-  const [notice, setNotice] = useState('');
 
   const strength = strengthOf(values.password);
   const errors = {
     name: values.name.trim() ? '' : 'Please enter your full name.',
     email: EMAIL_RE.test(values.email.trim()) ? '' : 'Enter a valid email address.',
-    password: values.password.length >= 8 ? '' : 'Use at least 8 characters.',
+    password: values.password.length >= 12 ? '' : 'Use at least 12 characters.',
     confirm: values.confirm && values.confirm === values.password ? '' : 'Passwords do not match.',
     terms: terms ? '' : 'Please accept the Terms and Privacy Policy.',
   };
@@ -130,54 +144,122 @@ const SignupForm = () => {
       return;
     }
     setError('');
-    setNotice('');
     setTouched({ name: true, email: true, password: true, confirm: true, terms: true });
     if (Object.values(errors).some(Boolean)) {
       return;
     }
-    if (!isSupabaseConfigured) {
+    if (!isArloConfigured) {
       setError('Sign-up is not configured yet.');
       return;
     }
 
     setBusy(true);
-    const { data, error: signUpError } = await createClient().auth.signUp({
-      email: values.email.trim(),
-      password: values.password,
-      options: {
-        data: { full_name: values.name.trim() },
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
-      },
-    });
-    setBusy(false);
-    if (signUpError) {
-      setError(signUpError.message);
+    try {
+      const session = await signUpWithEmail(values.email.trim(), values.password, values.name.trim());
+      if (session.access_token) {
+        await persistSessionOnServer(session);
+        router.replace(next);
+        router.refresh();
+      } else {
+        setAwaitingOtp(true);
+        setBusy(false);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not create account.');
+      setBusy(false);
+    }
+  };
+
+  const onVerifyOtp = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (busy) {
       return;
     }
-    if (data.session) {
+    const trimmed = otpCode.trim();
+    if (trimmed.length !== 6) {
+      setError('Enter the 6-digit verification code from your email.');
+      return;
+    }
+    setError('');
+    setBusy(true);
+    try {
+      const session = await verifyEmailOtp(values.email.trim(), trimmed);
+      await persistSessionOnServer(session);
       router.replace(next);
       router.refresh();
-    } else {
-      setNotice('Account created. Check your inbox to confirm your email address, then sign in.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Invalid verification code.');
+      setBusy(false);
     }
   };
 
   const signInWithGoogle = async () => {
-    if (!isSupabaseConfigured) {
+    if (!isArloConfigured) {
       setError('Sign-up is not configured yet.');
       return;
     }
     setGoogleBusy(true);
     setError('');
-    const { error: oauthError } = await createClient().auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
-    });
-    if (oauthError) {
-      setError(oauthError.message);
+    try {
+      await startOAuthFlow('google', next);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not start Google sign-in.');
       setGoogleBusy(false);
     }
   };
+
+  if (awaitingOtp) {
+    return (
+      <div className="w-full max-w-[440px]">
+        <h1 className="text-[32px] leading-tight font-semibold tracking-tight text-slate-900 sm:text-4xl">Verify your email</h1>
+        <p className="mt-2 text-[15px] text-slate-500">
+          We sent a 6-digit verification code to <span className="font-medium text-slate-800">{values.email.trim()}</span>.
+        </p>
+
+        <form onSubmit={onVerifyOtp} noValidate aria-busy={busy} className="mt-8 space-y-4">
+          <Field id="otp-code" label="Verification code" icon={<MailIcon />}>
+            <input
+              id="otp-code"
+              name="code"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              placeholder="123456"
+              value={otpCode}
+              onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              className={inputClass}
+            />
+          </Field>
+
+          {error && (
+            <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={busy}
+            className="from-primary-600 to-primary-800 hover:from-primary-500 hover:to-primary-700 focus-visible:ring-primary-500/30 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-b text-[15px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(8,79,194,0.7)] transition-all duration-200 hover:-translate-y-px focus-visible:ring-4 focus-visible:outline-none active:translate-y-0 disabled:translate-y-0 disabled:opacity-70">
+            {busy && <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />}
+            {busy ? 'Verifying…' : 'Verify & continue'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setAwaitingOtp(false);
+              setOtpCode('');
+              setError('');
+            }}
+            className="w-full text-center text-sm font-medium text-slate-500 hover:text-slate-800">
+            Use a different email
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-[440px]">
@@ -253,7 +335,7 @@ const SignupForm = () => {
               name="password"
               type={showPassword ? 'text' : 'password'}
               autoComplete="new-password"
-              placeholder="At least 8 characters"
+              placeholder="At least 12 characters"
               value={values.password}
               onChange={onChange('password')}
               onBlur={onBlur('password')}
@@ -321,11 +403,6 @@ const SignupForm = () => {
         {error && (
           <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
-          </p>
-        )}
-        {notice && (
-          <p role="status" className="border-primary-200 bg-primary-50 text-primary-800 rounded-xl border px-4 py-3 text-sm">
-            {notice}
           </p>
         )}
 

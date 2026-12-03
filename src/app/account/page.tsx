@@ -1,6 +1,6 @@
 import AccountPanel from '@/components/authentication/AccountPanel';
-import { isSupabaseConfigured } from '@/lib/supabase/env';
-import { createClient } from '@/lib/supabase/server';
+import { isArloConfigured } from '@/lib/arlo';
+import { getServerArloUser } from '@/lib/arlo-server';
 import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 import { redirect } from 'next/navigation';
@@ -14,25 +14,24 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 const AccountPage = async () => {
-  if (!isSupabaseConfigured) {
+  if (!isArloConfigured) {
     redirect('/login');
   }
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) {
+  const session = await getServerArloUser();
+  if (!session) {
     redirect('/login?next=/account');
   }
 
-  const { data: profile } = await supabase.from('profiles').select('full_name, role').eq('id', user.id).maybeSingle();
+  const { user } = session;
+  const displayName = user.full_name || user.name || '';
+  const role = user.role || 'user';
 
   return (
     <main className="bg-background-3 dark:bg-background-7">
       <section className="pt-[120px] pb-[100px] lg:pt-[180px]">
         <div className="main-container">
-          <AccountPanel email={user.email ?? ''} name={profile?.full_name ?? ''} role={profile?.role ?? 'user'} />
+          <AccountPanel email={user.email ?? ''} name={displayName} role={role} />
         </div>
       </section>
     </main>

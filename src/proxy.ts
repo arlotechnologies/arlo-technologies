@@ -1,34 +1,45 @@
-import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
-import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from '@/lib/supabase/env';
+import { getCurrentUser, isArloConfigured, refreshArloSession } from '@/lib/arlo';
+import { ARLO_ACCESS_COOKIE, ARLO_REFRESH_COOKIE, sessionCookieOptions } from '@/lib/arlo-server';
 
-/** Refreshes the Supabase auth session cookie and gates /account behind login. */
+/** Validates/refreshes the Arlo Auth session cookie and gates /account behind login. */
 export async function proxy(request: NextRequest) {
-  if (!isSupabaseConfigured) {
+  if (!isArloConfigured) {
     return NextResponse.next();
   }
 
-  let response = NextResponse.next({ request });
+  const response = NextResponse.next({ request });
+  const accessToken = request.cookies.get(ARLO_ACCESS_COOKIE)?.value;
+  const refreshToken = request.cookies.get(ARLO_REFRESH_COOKIE)?.value;
 
-  const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
-    cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
-      setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        response = NextResponse.next({ request });
-        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-      },
-    },
-  });
+  let isAuthenticated = false;
 
-  // getUser() revalidates the token with Supabase (unlike getSession()).
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  if (accessToken) {
+    const user = await getCurrentUser(accessToken);
+    if (user) {
+      isAuthenticated = true;
+    }
+  }
 
-  if (!user && request.nextUrl.pathname.startsWith('/account')) {
+  if (!isAuthenticated && refreshToken) {
+    try {
+      const refreshed = await refreshArloSession(refreshToken);
+      if (refreshed.access_token) {
+        isAuthenticated = true;
+        const accessMaxAge =
+          typeof refreshed.expires_in === 'number' && refreshed.expires_in > 0 ? refreshed.expires_in : 60 * 15;
+        response.cookies.set(ARLO_ACCESS_COOKIE, refreshed.access_token, sessionCookieOptions(accessMaxAge));
+        if (refreshed.refresh_token) {
+          response.cookies.set(ARLO_REFRESH_COOKIE, refreshed.refresh_token, sessionCookieOptions(60 * 60 * 24 * 30));
+        }
+      }
+    } catch {
+      response.cookies.delete(ARLO_ACCESS_COOKIE);
+      response.cookies.delete(ARLO_REFRESH_COOKIE);
+    }
+  }
+
+  if (!isAuthenticated && request.nextUrl.pathname.startsWith('/account')) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
     url.search = `?next=${encodeURIComponent(request.nextUrl.pathname)}`;

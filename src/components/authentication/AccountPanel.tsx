@@ -1,8 +1,8 @@
 'use client';
 
-import { createClient } from '@/lib/supabase/client';
+import { ARLO_ORIGIN, clearServerSession } from '@/lib/arlo';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useState } from 'react';
+import { useState } from 'react';
 
 interface AccountPanelProps {
   email: string;
@@ -12,32 +12,13 @@ interface AccountPanelProps {
 
 const AccountPanel = ({ email, name, role }: AccountPanelProps) => {
   const router = useRouter();
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
   const signOut = async () => {
-    await createClient().auth.signOut();
+    setBusy(true);
+    await clearServerSession();
     router.replace('/login');
     router.refresh();
-  };
-
-  const changePassword = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError('');
-    setMessage('');
-    const form = e.currentTarget;
-    const password = String(new FormData(form).get('password') ?? '');
-    if (password.length < 8) {
-      setError('Password must be at least 8 characters.');
-      return;
-    }
-    const { error: updateError } = await createClient().auth.updateUser({ password });
-    if (updateError) {
-      setError(updateError.message);
-    } else {
-      setMessage('Password updated.');
-      form.reset();
-    }
   };
 
   return (
@@ -48,41 +29,23 @@ const AccountPanel = ({ email, name, role }: AccountPanelProps) => {
         <span className="badge badge-green !normal-case">{role}</span>
       </div>
 
-      <form onSubmit={changePassword} className="space-y-3">
-        <label htmlFor="new-password" className="text-tagline-2 text-secondary dark:text-accent block font-medium">
-          Change password
-        </label>
-        <input
-          id="new-password"
-          name="password"
-          type="password"
-          autoComplete="new-password"
-          minLength={8}
-          required
-          className="auth-form-input"
-          placeholder="New password (min 8 characters)"
-        />
-        {error && (
-          <p role="alert" className="text-tagline-2 text-red-500">
-            {error}
-          </p>
-        )}
-        {message && (
-          <p role="status" className="text-tagline-2 text-primary-600">
-            {message}
-          </p>
-        )}
-        <button type="submit" className="btn btn-md btn-primary hover:btn-secondary dark:hover:btn-accent w-full">
-          Update password
-        </button>
-      </form>
+      <div className="space-y-3">
+        <a
+          href={`${ARLO_ORIGIN}/reset-password`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-md btn-primary hover:btn-secondary dark:hover:btn-accent block w-full text-center">
+          Reset password
+        </a>
 
-      <button
-        type="button"
-        onClick={signOut}
-        className="btn btn-md w-full border-stroke-3 dark:border-stroke-7 border">
-        Sign out
-      </button>
+        <button
+          type="button"
+          onClick={signOut}
+          disabled={busy}
+          className="btn btn-md w-full border-stroke-3 dark:border-stroke-7 border disabled:opacity-60">
+          {busy ? 'Signing out…' : 'Sign out'}
+        </button>
+      </div>
     </div>
   );
 };

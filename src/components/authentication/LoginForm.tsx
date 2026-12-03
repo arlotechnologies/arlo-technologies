@@ -1,7 +1,13 @@
 'use client';
 
-import { createClient } from '@/lib/supabase/client';
-import { isSupabaseConfigured } from '@/lib/supabase/env';
+import {
+  ARLO_ORIGIN,
+  isArloConfigured,
+  persistSessionOnServer,
+  signInWithEmail,
+  startOAuthFlow,
+  verifyMfaTotp,
+} from '@/lib/arlo';
 import googleImage from '@public/images/icons/google.svg';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -17,10 +23,11 @@ const LoginForm = () => {
   const [values, setValues] = useState({ email: '', password: '' });
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [showPassword, setShowPassword] = useState(false);
+  const [mfaChallengeToken, setMfaChallengeToken] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
   const [error, setError] = useState(params.get('error') ? 'Sign-in failed. Please try again.' : '');
-  const [notice, setNotice] = useState('');
 
   const errors = {
     email: EMAIL_RE.test(values.email.trim()) ? '' : 'Enter a valid email address.',
@@ -34,68 +41,120 @@ const LoginForm = () => {
       return;
     }
     setError('');
-    setNotice('');
     setTouched({ email: true, password: true });
     if (Object.values(errors).some(Boolean)) {
       return;
     }
-    if (!isSupabaseConfigured) {
+    if (!isArloConfigured) {
       setError('Sign-in is not configured yet.');
       return;
     }
 
     setBusy(true);
-    const { error: signInError } = await createClient().auth.signInWithPassword({
-      email: values.email.trim(),
-      password: values.password,
-    });
-    setBusy(false);
-    if (signInError) {
-      setError(signInError.message);
+    try {
+      const session = await signInWithEmail(values.email.trim(), values.password);
+      if (session.mfa_required && session.challenge_token) {
+        setMfaChallengeToken(session.challenge_token);
+        setBusy(false);
+        return;
+      }
+      await persistSessionOnServer(session);
+      router.replace(next);
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Sign-in failed. Please try again.');
+      setBusy(false);
+    }
+  };
+
+  const onMfaSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (busy || !mfaChallengeToken) {
       return;
     }
-    router.replace(next);
-    router.refresh();
+    const trimmed = mfaCode.trim();
+    if (trimmed.length !== 6) {
+      setError('Enter the 6-digit authentication code.');
+      return;
+    }
+    setError('');
+    setBusy(true);
+    try {
+      const session = await verifyMfaTotp(mfaChallengeToken, trimmed);
+      await persistSessionOnServer(session);
+      router.replace(next);
+      router.refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Invalid authentication code.');
+      setBusy(false);
+    }
   };
 
   const signInWithGoogle = async () => {
-    if (!isSupabaseConfigured) {
+    if (!isArloConfigured) {
       setError('Sign-in is not configured yet.');
       return;
     }
     setGoogleBusy(true);
     setError('');
-    const { error: oauthError } = await createClient().auth.signInWithOAuth({
-      provider: 'google',
-      options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
-    });
-    if (oauthError) {
-      setError(oauthError.message);
+    try {
+      await startOAuthFlow('google', next);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not start Google sign-in.');
       setGoogleBusy(false);
     }
   };
 
-  const forgotPassword = async () => {
-    setError('');
-    setNotice('');
-    if (!EMAIL_RE.test(values.email.trim())) {
-      setTouched((t) => ({ ...t, email: true }));
-      setError('Enter your email above first.');
-      return;
-    }
-    if (!isSupabaseConfigured) {
-      setError('Sign-in is not configured yet.');
-      return;
-    }
-    const { error: resetError } = await createClient().auth.resetPasswordForEmail(values.email.trim(), {
-      redirectTo: `${window.location.origin}/auth/callback?next=/account`,
-    });
-    if (resetError) {
-      setError(resetError.message);
-    } else {
-      setNotice('If that email has an account, a reset link is on its way.');
-    }
-  };
+  if (mfaChallengeToken) {
+    return (
+      <div className="w-full max-w-[440px]">
+        <h1 className="text-[32px] leading-tight font-semibold tracking-tight text-slate-900 sm:text-4xl">Two-factor verification</h1>
+        <p className="mt-2 text-[15px] text-slate-500">Enter the 6-digit code from your authenticator app to finish signing in.</p>
+
+        <form onSubmit={onMfaSubmit} noValidate aria-busy={busy} className="mt-8 space-y-4">
+          <Field id="mfa-code" label="Authentication code" icon={<LockIcon />}>
+            <input
+              id="mfa-code"
+              name="code"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              placeholder="123456"
+              value={mfaCode}
+              onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+              className={inputClass}
+            />
+          </Field>
+
+          {error && (
+            <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={busy}
+            className="from-primary-600 to-primary-800 hover:from-primary-500 hover:to-primary-700 focus-visible:ring-primary-500/30 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-linear-to-b text-[15px] font-semibold text-white shadow-[0_10px_24px_-10px_rgba(8,79,194,0.7)] transition-all duration-200 hover:-translate-y-px focus-visible:ring-4 focus-visible:outline-none active:translate-y-0 disabled:translate-y-0 disabled:opacity-70">
+            {busy && <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />}
+            {busy ? 'Verifying…' : 'Verify code'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMfaChallengeToken(null);
+              setMfaCode('');
+              setError('');
+            }}
+            className="w-full text-center text-sm font-medium text-slate-500 hover:text-slate-800">
+            Back to sign in
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full max-w-[440px]">
@@ -165,22 +224,18 @@ const LoginForm = () => {
         </Field>
 
         <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={forgotPassword}
+          <a
+            href={`${ARLO_ORIGIN}/reset-password`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-primary-600 hover:text-primary-700 text-sm font-medium underline-offset-2 hover:underline">
             Forgot password?
-          </button>
+          </a>
         </div>
 
         {error && (
           <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
-          </p>
-        )}
-        {notice && (
-          <p role="status" className="border-primary-200 bg-primary-50 text-primary-800 rounded-xl border px-4 py-3 text-sm">
-            {notice}
           </p>
         )}
 
