@@ -95,6 +95,13 @@ const Navbar = () => {
               ))}
               <li className="relative cursor-pointer py-2.5">
                 <Link
+                  href="/products"
+                  className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex items-center gap-1 rounded-full border border-transparent px-3.5 py-1.5 font-normal transition-all duration-300">
+                  <span>Products</span>
+                </Link>
+              </li>
+              <li className="relative cursor-pointer py-2.5">
+                <Link
                   href="/pricing"
                   className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex items-center gap-1 rounded-full border border-transparent px-3.5 py-1.5 font-normal transition-all duration-300">
                   <span>Pricing</span>

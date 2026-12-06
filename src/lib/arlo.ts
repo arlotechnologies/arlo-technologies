@@ -2,7 +2,7 @@ const rawApiUrl = (process.env.NEXT_PUBLIC_ARLO_API_URL || 'https://auth.arlotec
 
 export const ARLO_ORIGIN = rawApiUrl.replace(/\/api\/v1$/, '');
 export const ARLO_API = rawApiUrl.endsWith('/api/v1') ? rawApiUrl : `${rawApiUrl}/api/v1`;
-export const ARLO_CLIENT_ID = process.env.NEXT_PUBLIC_ARLO_CLIENT_ID || 'arlo_pub_0md8YDANFcFDNtjQ7LlBbmG3';
+export const ARLO_CLIENT_ID = process.env.NEXT_PUBLIC_ARLO_CLIENT_ID || 'arlo_pub_KxFr5O5fMQbclvtwg7qx3ol9';
 export const isArloConfigured = Boolean(ARLO_API && ARLO_CLIENT_ID);
 
 export interface ArloUser {

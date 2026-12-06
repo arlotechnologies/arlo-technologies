@@ -31,6 +31,13 @@ export const mobileMenuData: MobileMenuGroup[] = [
     id: 'platform',
     title: 'Platform',
     submenu: [
+      { id: 'products', label: 'All Products', href: '/products' },
+      { id: 'arlo-auth', label: 'Arlo Auth', href: '/products/arlo-auth' },
+      { id: 'samvad-messenger', label: 'Samvad Messenger', href: '/products/samvad-messenger' },
+      { id: 'samraksha', label: 'Samraksha', href: '/products/samraksha' },
+      { id: 'sandesh-ai', label: 'Sandesh AI', href: '/products/sandesh-ai' },
+      { id: 'sampark-ai', label: 'Sampark AI', href: '/products/sampark-ai' },
+      { id: 'sanraksha', label: 'Sanraksha Vault', href: '/sanraksha' },
       { id: 'features', label: 'Features', href: '/features' },
       { id: 'integrations', label: 'Integrations', href: '/integration' },
       { id: 'process', label: 'Process', href: '/process' },
@@ -89,6 +96,12 @@ export const footerData: FooterOneData[] = [
   {
     title: 'Products & Solutions',
     links: [
+      { label: 'All Products', href: '/products' },
+      { label: 'Arlo Auth', href: '/products/arlo-auth' },
+      { label: 'Samvad Messenger', href: '/products/samvad-messenger' },
+      { label: 'Samraksha', href: '/products/samraksha' },
+      { label: 'Sandesh AI', href: '/products/sandesh-ai' },
+      { label: 'Sampark AI', href: '/products/sampark-ai' },
       { label: 'Sanraksha Vault', href: '/sanraksha' },
       { label: 'Features', href: '/features' },
       { label: 'Our Services', href: '/services' },

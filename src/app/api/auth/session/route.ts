@@ -2,7 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser, signOutArlo } from '@/lib/arlo';
 import { ARLO_ACCESS_COOKIE, ARLO_REFRESH_COOKIE, sessionCookieOptions } from '@/lib/arlo-server';
 
+function isSameOriginRequest(req: NextRequest): boolean {
+  return req.headers.get('origin') === req.nextUrl.origin;
+}
+
 export async function POST(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+
   try {
     const body = (await req.json()) as {
       access_token?: string;
@@ -32,6 +40,10 @@ export async function POST(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
+  if (!isSameOriginRequest(req)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+
   const accessToken = req.cookies.get(ARLO_ACCESS_COOKIE)?.value;
   if (accessToken) {
     await signOutArlo(accessToken);
