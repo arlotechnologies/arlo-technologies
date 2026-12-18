@@ -1,6 +1,7 @@
 import { StaticImageData } from 'next/image';
 
 export interface IBlogPost {
+  thumbnailAlt?: string;
   tag: string;
   author: string;
   authorImage: string;

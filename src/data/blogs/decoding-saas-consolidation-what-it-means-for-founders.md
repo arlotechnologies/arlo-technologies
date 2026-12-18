@@ -5,7 +5,8 @@ authorImage: '/images/ns-avatar-7.png'
 publishDate: 'June 28, 2025'
 title: 'Decoding saas consolidation what it means for founders'
 description: 'Efficient operations in modern banking are about blending digital innovation with customer-centric strategies. By streamlining workflows, adopting automation, and enhancing service delivery, banks can maximize efficiency while delivering exceptional customer value.'
-thumbnail: '/images/ns-img-410.jpg'
+thumbnail: '/images/arlo-editorial/v1/journal-saas-consolidation.webp'
+thumbnailAlt: 'Several software modules fitting into a single blue chassis'
 readTime: '6 min read'
 ---
 

@@ -1,5 +1,4 @@
 import { clientProjects } from '@/data/clientProjectsData';
-import Image from 'next/image';
 import RevealAnimation from '../animation/RevealAnimation';
 import LinkButton from '../ui/button/LinkButton';
 
@@ -80,16 +79,11 @@ const Projects = () => {
                           project.thumbnailAspect ? '' : imgHeightClass
                         }`}
                         style={project.thumbnailAspect ? { aspectRatio: project.thumbnailAspect } : undefined}>
-                        <Image
-                          src={project.thumbnail}
-                          className="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                          alt={project.name}
-                          fill
-                          priority={index < 2}
-                          unoptimized={project.thumbnail.startsWith('/api/')}
-                          quality={90}
-                          sizes="(min-width: 1280px) 1200px, 100vw"
-                        />
+                        <picture className="absolute inset-0 block">
+                          <source media="(max-width: 767px)" srcSet={project.thumbnail.replace('-1440.webp', '-640.webp')} />
+                          {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized responsive WebP assets */}
+                          <img src={project.thumbnail} alt={`${project.name} website screenshot`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" className="h-full w-full object-cover" />
+                        </picture>
                       </div>
 
                       {/* Project Name and Description */}

@@ -20,11 +20,11 @@ const BlogCardV2 = ({ blog, className }: BlogCardV2Props) => {
         <figure className="h-[260px] w-full max-w-full overflow-hidden rounded-[20px] lg:max-w-[629px]">
           <Image
             src={blog.thumbnail}
-            alt="blog"
+            alt={blog.thumbnailAlt ?? ''}
             className="h-full w-full object-cover"
             width={629}
             height={260}
-            unoptimized={typeof blog.thumbnail === 'string' && (blog.thumbnail.startsWith('/api/') || blog.thumbnail.startsWith('http'))}
+            unoptimized={typeof blog.thumbnail === 'string' && (blog.thumbnail.startsWith('/images/arlo-editorial/') || blog.thumbnail.startsWith('/api/') || blog.thumbnail.startsWith('http'))}
           />
         </figure>
         <div className="p-8">

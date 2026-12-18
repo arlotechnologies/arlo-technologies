@@ -502,7 +502,7 @@ export default function ProjectsExplorer({ initialProjects }: ProjectsExplorerPr
                           width={1400}
                           height={720}
                           priority={index === 0}
-                          unoptimized={project.thumbnail.startsWith('/api/')}
+                          unoptimized={project.thumbnail.startsWith('/images/arlo-editorial/') || project.thumbnail.startsWith('/api/')}
                           quality={90}
                           sizes="(min-width: 1280px) 1200px, 100vw"
                           className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-106"
@@ -683,7 +683,7 @@ export default function ProjectsExplorer({ initialProjects }: ProjectsExplorerPr
                         alt={project.imageAlt}
                         width={750}
                         height={460}
-                        unoptimized={project.thumbnail.startsWith('/api/')}
+                        unoptimized={project.thumbnail.startsWith('/images/arlo-editorial/') || project.thumbnail.startsWith('/api/')}
                         quality={90}
                         sizes="(min-width: 1024px) 600px, 100vw"
                         className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"

@@ -1,23 +1,11 @@
 import { IBlogPost } from '@/interface';
-import { webBgAssets } from '@/data/webBgImages';
 import getMarkDownData from '@/utils/getMarkDownData';
 import RevealAnimation from '../animation/RevealAnimation';
 import BlogCardV2 from '../shared/card/BlogCardV2';
 import BlogCardV3 from '../shared/card/BlogCardV3';
 import LinkButton from '../ui/button/LinkButton';
 
-const rawBlogs = getMarkDownData<IBlogPost & { [key: string]: unknown }>('src/data/blogs').slice(7, 10);
-
-const homeBlogImages = [
-  webBgAssets.futuristicRobot,
-  webBgAssets.futuristicPrism,
-  webBgAssets.heroGradient,
-];
-
-const blogs = rawBlogs.map((b, i) => ({
-  ...b,
-  thumbnail: homeBlogImages[i] || b.thumbnail,
-}));
+const blogs = getMarkDownData<IBlogPost & { [key: string]: unknown }>('src/data/blogs').slice(7, 10);
 
 const Blog = () => {
   return (

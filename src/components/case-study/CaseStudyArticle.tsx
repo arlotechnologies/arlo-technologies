@@ -83,6 +83,7 @@ const CaseStudyArticle = ({ study }: CaseStudyArticleProps) => {
           <figure className="max-w-[1100px] mx-auto overflow-hidden rounded-[24px] border border-stroke-3 dark:border-stroke-7 shadow-lg bg-background-2 dark:bg-background-6">
             <Image
               src={study.thumbnail}
+                unoptimized={study.thumbnail.startsWith('/images/arlo-editorial/')}
               alt={study.imageAlt}
               width={1200}
               height={700}

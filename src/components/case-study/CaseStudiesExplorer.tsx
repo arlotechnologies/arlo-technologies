@@ -361,6 +361,7 @@ export default function CaseStudiesExplorer({ initialStudies }: CaseStudiesExplo
                     <Link href={`/case-study/${study.slug}`} tabIndex={-1} className="block size-full">
                       <Image
                         src={study.thumbnail}
+                unoptimized={study.thumbnail.startsWith('/images/arlo-editorial/')}
                         alt={study.imageAlt}
                         width={700}
                         height={420}

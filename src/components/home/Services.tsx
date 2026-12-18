@@ -1,4 +1,3 @@
-import { webBgAssets } from '@/data/webBgImages';
 import Image from 'next/image';
 import RevealAnimation from '../animation/RevealAnimation';
 import LinkButton from '../ui/button/LinkButton';
@@ -7,7 +6,7 @@ const servicesList = [
   {
     title: 'Custom Web & Enterprise Platform Engineering',
     subtitle: 'High-performance Next.js, React, Node.js, and TypeScript architectures with sub-second performance',
-    image: webBgAssets.futuristicRobot,
+    image: "/images/arlo-editorial/v1/service-web-engineering.webp",
     alt: 'Custom web and enterprise platform engineering',
     colSpan: 'col-span-12 sm:col-span-6 lg:col-span-4',
     figureClass: 'w-full overflow-hidden rounded-2xl h-[220px]',
@@ -15,7 +14,7 @@ const servicesList = [
   {
     title: 'Enterprise UI/UX Design & Product Systems',
     subtitle: 'Scalable design systems, interactive web applications, and intuitive product user experiences',
-    image: webBgAssets.futuristicPrism,
+    image: "/images/arlo-editorial/v1/service-ui-ux.webp",
     alt: 'UI and UX enterprise product design systems',
     colSpan: 'col-span-12 sm:col-span-6 lg:col-span-4',
     figureClass: 'w-full overflow-hidden rounded-2xl h-[220px]',
@@ -23,7 +22,7 @@ const servicesList = [
   {
     title: 'Autonomous AI Agents & Intelligent Automation',
     subtitle: 'Custom LLM reasoning chains, multi-agent workflows, and practical machine learning integrations',
-    image: webBgAssets.heroGradient,
+    image: "/images/arlo-editorial/v1/service-ai-automation.webp",
     alt: 'Autonomous AI agents and intelligent automation systems',
     colSpan: 'col-span-12 sm:col-span-6 lg:col-span-4',
     figureClass: 'w-full overflow-hidden rounded-2xl h-[220px]',
@@ -31,7 +30,7 @@ const servicesList = [
   {
     title: 'Mobile Architecture & Offline-First Security',
     subtitle: 'Native and cross-platform mobile apps with hardware-backed encryption, SQLCipher, and zero cloud lock-in',
-    image: webBgAssets.futuristicPortrait,
+    image: "/images/arlo-editorial/v1/service-mobile-security.webp",
     alt: 'Mobile application architecture and offline-first security',
     colSpan: 'col-span-12 sm:col-span-6 lg:col-span-4',
     figureClass: 'w-full overflow-hidden rounded-2xl h-[220px]',
@@ -39,7 +38,7 @@ const servicesList = [
   {
     title: 'Strategic Cloud Architecture & Technical Advisory',
     subtitle: 'End-to-end guidance from architectural blueprints through cloud scalability, zero-trust security, and operational reliability',
-    image: webBgAssets.godrays,
+    image: "/images/arlo-editorial/v1/service-cloud-advisory.webp",
     alt: 'Strategic cloud architecture and technical advisory',
     colSpan: 'col-span-12 lg:col-span-8',
     figureClass: 'w-full overflow-hidden rounded-2xl h-[220px]',

@@ -5,7 +5,8 @@ authorImage: '/images/ns-avatar-5.png'
 publishDate: 'July 28, 2025'
 title: 'Complete Guide to Digital Transformation in 2024'
 description: 'Efficient operations in modern banking are about blending digital innovation with customer-centric strategies. By streamlining workflows, adopting automation, and enhancing service delivery, banks can maximize efficiency while delivering exceptional customer value.'
-thumbnail: '/images/ns-img-409.jpg'
+thumbnail: '/images/arlo-editorial/v1/journal-digital-transformation.webp'
+thumbnailAlt: 'Paper records transitioning into translucent digital modules'
 readTime: '5 min read'
 ---
 

@@ -1,4 +1,3 @@
-import { webBgAssets } from '@/data/webBgImages';
 import Image from 'next/image';
 import Link from 'next/link';
 import RevealAnimation from '../animation/RevealAnimation';
@@ -13,7 +12,7 @@ const flagshipSolutions = [
       'A private, offline-first personal and family document vault built with AES-256-GCM encryption, SQLCipher, and Android Keystore hardware security. No cloud uploads, no tracking.',
     href: '/sanraksha',
     linkLabel: 'Discover Sanraksha',
-    thumbnail: webBgAssets.starryNight,
+    thumbnail: "/images/arlo-editorial/v1/service-mobile-security.webp",
     badge: 'Offline-First Security',
   },
   {
@@ -24,7 +23,7 @@ const flagshipSolutions = [
       'Custom LLM pipelines, multi-agent systems, and automated cognitive workflows that reduce operational friction and execute complex business logic autonomously.',
     href: '/services',
     linkLabel: 'Explore AI Services',
-    thumbnail: webBgAssets.futuristicRobot,
+    thumbnail: "/images/arlo-editorial/v1/case-ai-agents.webp",
     badge: 'AI Systems',
   },
   {
@@ -35,7 +34,7 @@ const flagshipSolutions = [
       'Fault-tolerant Next.js, React, Node.js, and cloud-native microservices designed for high concurrency, sub-second response times, and seamless third-party integrations.',
     href: '/services',
     linkLabel: 'View Architecture',
-    thumbnail: webBgAssets.ditherGradient,
+    thumbnail: "/images/arlo-editorial/v1/service-cloud-advisory.webp",
     badge: 'Cloud Platforms',
   },
   {
@@ -46,7 +45,7 @@ const flagshipSolutions = [
       'Our complete showcase of delivered client storefronts, live web platforms, and bespoke digital experiences crafted for ambitious consumer and B2B brands.',
     href: '/portfolio',
     linkLabel: 'View 36+ Works',
-    thumbnail: webBgAssets.heroGradient,
+    thumbnail: "/images/arlo-editorial/v1/client-raveena-sarees-1440.webp",
     badge: 'Portfolio Showcase',
   },
 ];
@@ -113,7 +112,7 @@ const Projects = () => {
                         <Image
                           src={item.thumbnail}
                           className="h-full w-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
-                          alt={item.name}
+                          alt={item.id === 'creative-client-portfolio' ? 'Raveena Sarees website screenshot' : ''}
                           fill
                           priority={index < 2}
                           unoptimized

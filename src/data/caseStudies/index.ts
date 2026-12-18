@@ -6,17 +6,16 @@ import { categoryE_uiUx } from './categoryE_uiUx';
 import { categoryF_industrySolutions } from './categoryF_industrySolutions';
 import { categoryG_nobleScientific } from './categoryG_nobleScientific';
 import { CaseStudyCategory, ICaseStudyItem } from './types';
-import { webBgCardImages } from '../webBgImages';
 
 export * from './types';
 
-// Map verified Cloudflare R2 client project screenshots
+// Map verified client project screenshots
 const clientScreenshotMap: Record<string, string> = {
-  'raveena-sarees': '/images/projects/raveena-sarees.png',
-  'revengo': '/images/projects/revengo.png',
-  'career-corner-india': '/images/projects/career-corner-india.png',
-  'aeli-adops': '/images/projects/aeli-adops.png',
-  'noble-scientific-solutions': '/images/projects/noble-scientific-solutions.png',
+  'raveena-sarees': '/images/arlo-editorial/v1/client-raveena-sarees-1440.webp',
+  'revengo': '/images/arlo-editorial/v1/client-revengo-1440.webp',
+  'career-corner-india': '/images/arlo-editorial/v1/client-career-corner-india-1440.webp',
+  'aeli-adops': '/images/arlo-editorial/v1/client-aeli-adops-1440.webp',
+  'noble-scientific-solutions': '/images/arlo-editorial/v1/client-noble-scientific-solutions-1440.webp',
 };
 
 const rawCaseStudies: ICaseStudyItem[] = [
@@ -29,22 +28,18 @@ const rawCaseStudies: ICaseStudyItem[] = [
   ...categoryG_nobleScientific, // 37
 ];
 
-// Enrich all case studies with Cloudflare R2 web-bg artwork and verified client screenshots
-export const allCaseStudies: ICaseStudyItem[] = rawCaseStudies.map((study, idx) => {
-  const clientImg = clientScreenshotMap[study.slug];
-  if (clientImg) {
-    return {
-      ...study,
-      thumbnail: clientImg,
-    };
-  }
+const categoryArtwork: Partial<Record<CaseStudyCategory, { thumbnail: string; imageAlt: string }>> = {
+  'ai-agents': { thumbnail: '/images/arlo-editorial/v1/case-ai-agents.webp', imageAlt: 'Concept illustration of connected agent routing modules' },
+  'ai-products': { thumbnail: '/images/arlo-editorial/v1/case-ai-products.webp', imageAlt: 'Concept illustration of a precision gauge evaluating individual samples' },
+  'web-dev': { thumbnail: '/images/arlo-editorial/v1/case-web-dev.webp', imageAlt: 'Concept illustration of web layout modules assembled on a rail' },
+  'ui-ux': { thumbnail: '/images/arlo-editorial/v1/service-ui-ux.webp', imageAlt: 'Concept illustration of modular interface controls' },
+  'industry-solutions': { thumbnail: '/images/arlo-editorial/v1/case-industry-solutions.webp', imageAlt: 'Concept illustration of an operations layout with linked routes' },
+};
 
-  // Assign curated Cloudflare R2 web-bg imagery
-  const r2Image = webBgCardImages[(idx - 4 + webBgCardImages.length) % webBgCardImages.length];
-  return {
-    ...study,
-    thumbnail: r2Image || study.thumbnail,
-  };
+export const allCaseStudies: ICaseStudyItem[] = rawCaseStudies.map((study) => {
+  const thumbnail = clientScreenshotMap[study.slug];
+  if (thumbnail) return { ...study, thumbnail, imageAlt: `${study.title} website screenshot` };
+  return { ...study, ...categoryArtwork[study.categoryKey] };
 });
 
 export const caseStudyCategories: { key: 'all' | CaseStudyCategory; label: string }[] = [

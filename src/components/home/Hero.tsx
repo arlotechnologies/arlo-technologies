@@ -8,24 +8,24 @@ import ScrollExpand from './ScrollExpand';
 const heroTechCards = [
   {
     id: 'hero-card-1',
-    image: webBgAssets.futuristicRobot,
+    image: "/images/arlo-editorial/v1/service-ai-automation.webp",
     title: 'Autonomous AI Agents',
     badge: 'AI & Automation',
     alt: 'Autonomous AI agents and intelligent workflow automation',
   },
   {
     id: 'hero-card-2',
-    image: webBgAssets.ditherGradient,
+    image: "/images/arlo-editorial/v1/service-cloud-advisory.webp",
     title: 'Cloud-Native Systems',
     badge: 'Cloud Platforms',
     alt: 'Resilient cloud-native systems and scalable microservices',
   },
   {
     id: 'hero-card-3',
-    image: webBgAssets.starryNight,
+    image: "/images/arlo-editorial/v1/service-mobile-security.webp",
     title: 'Sanraksha Secure Vault',
     badge: 'Local-First Security',
-    alt: 'Sanraksha zero-knowledge encrypted offline document vault',
+    alt: 'Editorial illustration of offline mobile storage',
   },
   {
     id: 'hero-card-4',
@@ -36,21 +36,21 @@ const heroTechCards = [
   },
   {
     id: 'hero-card-5',
-    image: webBgAssets.heroGradient,
+    image: "/images/arlo-editorial/v1/service-web-engineering.webp",
     title: 'High-Performance Web Platforms',
     badge: 'Modern Web',
     alt: 'High-performance Next.js and React full-stack applications',
   },
   {
     id: 'hero-card-6',
-    image: webBgAssets.futuristicPortrait,
+    image: "/images/arlo-editorial/v1/service-ui-ux.webp",
     title: 'Human-Centered UI/UX Systems',
     badge: 'Design Craft',
     alt: 'Enterprise UI/UX design systems and product conversion flows',
   },
   {
     id: 'hero-card-7',
-    image: webBgAssets.godrays,
+    image: "/images/arlo-editorial/v1/case-industry-solutions.webp",
     title: 'Scalable APIs & Infrastructure',
     badge: 'Mission-Critical Scale',
     alt: 'Scalable APIs, real-time analytics, and secure integrations',
@@ -124,13 +124,13 @@ const Hero = () => {
                 priority
                 unoptimized
                 sizes="260px"
-                className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                className="size-full object-contain bg-stone-100 object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-primary-300">
                   {heroTechCards[0].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[0].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[0].title}</p>
               </div>
             </figure>
 
@@ -152,7 +152,7 @@ const Hero = () => {
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-primary-300">
                   {heroTechCards[1].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[1].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[1].title}</p>
               </div>
             </figure>
 
@@ -174,7 +174,7 @@ const Hero = () => {
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-emerald-300">
                   {heroTechCards[2].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[2].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[2].title}</p>
               </div>
             </figure>
 
@@ -201,7 +201,7 @@ const Hero = () => {
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-primary-300">
                   {heroTechCards[4].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[4].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[4].title}</p>
               </div>
             </figure>
 
@@ -223,7 +223,7 @@ const Hero = () => {
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-primary-300">
                   {heroTechCards[5].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[5].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[5].title}</p>
               </div>
             </figure>
 
@@ -245,7 +245,7 @@ const Hero = () => {
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-primary-300">
                   {heroTechCards[6].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[6].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[6].title}</p>
               </div>
             </figure>
           </div>
