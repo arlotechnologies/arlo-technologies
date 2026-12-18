@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 const TAU = Math.PI * 2;
 const SEGMENTS = 176;
-const SIDES = 12;
+const SIDES = 10;
 
 class InfinityCurve extends THREE.Curve<THREE.Vector3> {
   constructor() { super(); }
@@ -41,7 +41,7 @@ export function mountInfinityScene(host: HTMLElement) {
 
   for (let i = 0; i < SEGMENTS; i++) {
     const angle = TAU * i / SEGMENTS;
-    const twist = 0.44 * Math.sin(2 * angle - 0.2);
+    const twist = 0.71 * Math.sin(2 * angle - 0.2);
     const width = 0.29 + 0.054 * Math.cos(2 * angle + 0.3);
     curve.getTangentAt(i / SEGMENTS, tangent);
     widthAxis.set(-tangent.y, tangent.x, 0).normalize().applyAxisAngle(tangent, twist);
@@ -66,14 +66,14 @@ export function mountInfinityScene(host: HTMLElement) {
   geometry.computeVertexNormals();
 
   const ribbon = new THREE.MeshPhysicalMaterial({
-    color: 0x0b63e5, metalness: 0.39, roughness: 0.28,
+    color: 0x0b63e5, metalness: 0.54, roughness: 0.23,
     clearcoat: 1, clearcoatRoughness: 0.24, side: THREE.DoubleSide,
   });
   object.add(new THREE.Mesh(geometry, ribbon));
 
   const rails = paths.map((points, i) => new THREE.Mesh(
     new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points, true), SEGMENTS, i === 0 ? 0.022 : 0.015, 7, true),
-    new THREE.MeshPhysicalMaterial({ color: i === 0 ? 0xb7deff : 0x499eff, metalness: 0.24, roughness: 0.25, clearcoat: 0.9 }),
+    new THREE.MeshPhysicalMaterial({ color: i === 0 ? 0xc9e7ff : 0x7276ff, emissive: i === 0 ? 0x4386ff : 0x3b3acc, emissiveIntensity: 0.26, metalness: 0.24, roughness: 0.25, clearcoat: 0.9 }),
   ));
   object.add(...rails);
 
@@ -83,7 +83,9 @@ export function mountInfinityScene(host: HTMLElement) {
   const rim = new THREE.DirectionalLight(0x70b6ff, 3.65);
   rim.position.set(2.5, -3, -4);
   const glint = new THREE.PointLight(0xcbeeff, 20, 10, 2);
-  scene.add(ambient, key, rim, glint);
+  const violet = new THREE.DirectionalLight(0x9274ff, 2.65);
+  violet.position.set(-3, -2.6, 2.2);
+  scene.add(ambient, key, rim, glint, violet);
 
   let dark = false;
   let active = false;
@@ -125,7 +127,7 @@ export function mountInfinityScene(host: HTMLElement) {
     const width = Math.max(1, host.clientWidth);
     const height = Math.max(1, host.clientHeight);
     const ratio = width / height;
-    const halfY = Math.max(1.60, 2.84 / ratio);
+    const halfY = Math.max(1.56, 2.84 / ratio);
     camera.left = -halfY * ratio;
     camera.right = halfY * ratio;
     camera.top = halfY;

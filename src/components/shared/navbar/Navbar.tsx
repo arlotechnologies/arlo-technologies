@@ -38,6 +38,8 @@ const Navbar = () => {
   return (
     <MobileMenuProvider>
       <header
+        data-arlo-header
+        data-scrolled={isScrolled}
         onPointerLeave={(event) => {
           if (event.pointerType === 'mouse' && !desktopNavRef.current?.contains(document.activeElement)) {
             handleMenuHover(null);
@@ -59,12 +61,14 @@ const Navbar = () => {
               <figure className="flex items-center h-8 sm:h-9 w-auto">
                 <Image
                   src={mainLogo}
+                  data-arlo-logo="on-light"
                   alt=""
                   className="block h-7 sm:h-8 w-auto object-contain dark:hidden"
                   priority
                 />
                 <Image
                   src={logoDark}
+                  data-arlo-logo="on-dark"
                   alt=""
                   className="hidden h-7 sm:h-8 w-auto object-contain dark:block"
                   priority

@@ -1,10 +1,8 @@
 'use client';
 
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import s from './ArloServices.module.css';
 
 const services = [
@@ -16,69 +14,26 @@ const services = [
 ] as const;
 
 export default function ArloServices() {
-  const stage = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLOListElement>(null);
-  const meter = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    const [pinned, viewport, rail, indicator] = [stage.current, frame.current, track.current, meter.current];
-    if (!pinned || !viewport || !rail || !indicator || navigator.maxTouchPoints > 0) { return; }
-    gsap.registerPlugin(ScrollTrigger);
-    const media = gsap.matchMedia();
-    media.add('(min-width: 1024px) and (min-height: 750px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
-      pinned.dataset.pinned = 'true';
-      if (pinned.getBoundingClientRect().height > window.innerHeight - 80) {
-        delete pinned.dataset.pinned;
-        return;
-      }
-      const distance = () => Math.max(0, rail.scrollWidth - viewport.clientWidth);
-      const tween = gsap.to(rail, {
-        x: () => -distance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: pinned,
-          start: 'top 80px',
-          end: () => '+=' + Math.max(1, distance()),
-          scrub: true,
-          pin: true,
-          invalidateOnRefresh: true,
-          onUpdate: self => { indicator.style.transform = 'scaleX(' + self.progress + ')'; },
-        },
-      });
-      const onFocus = (event: FocusEvent) => {
-        const el = event.target;
-        const st = tween.scrollTrigger;
-        if (!(el instanceof HTMLElement) || !st || !distance()) { return; }
-        const item = el.closest('li');
-        if (!item) { return; }
-        const bounds = viewport.getBoundingClientRect();
-        const box = el.getBoundingClientRect();
-        if (box.left < bounds.left || box.right > bounds.right) {
-          const progress = gsap.utils.clamp(0, 1, item.offsetLeft / distance());
-          st.scroll(st.start + (st.end - st.start) * progress);
-          ScrollTrigger.update();
-        }
-      };
-      rail.addEventListener('focusin', onFocus);
-      return () => {
-        rail.removeEventListener('focusin', onFocus);
-        delete pinned.dataset.pinned;
-        indicator.style.removeProperty('transform');
-      };
-    });
-    return () => media.revert();
-  }, []);
+  const move = (direction: number) => {
+    const viewport = frame.current;
+    if (!viewport) { return; }
+    const cards = viewport.querySelectorAll<HTMLElement>('li');
+    const snap = cards.length >= 2 ? cards[1].offsetLeft - cards[0].offsetLeft : viewport.clientWidth;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    viewport.scrollBy({ left: direction * snap, behavior: reduced ? 'instant' : 'smooth' });
+  };
 
   return (
     <section id="services" className={s.section} aria-labelledby="arlo-services-title">
-      <div className={s.stage} ref={stage}>
+      <div className={s.stage}>
         <header className={s.header}>
           <div><p className={s.label}>Engineering services / 01–05</p><h2 id="arlo-services-title">Build around the workflow.</h2></div>
           <p>Need to connect your inbox, business data, or internal tools? We help scope agent workflows, build software, and integrate it with the systems your team already uses.</p>
         </header>
-        <div className={s.frame} ref={frame}>
-          <ol className={s.track} ref={track}>
+        <div id="arlo-services-panels" className={s.frame} ref={frame}>
+          <ol className={s.track}>
             {services.map(([id, title, description, image, href], i) => (
               <li key={id} data-service={id} className={s.panel}>
                 <div className={s.copy}>
@@ -91,7 +46,7 @@ export default function ArloServices() {
             ))}
           </ol>
         </div>
-        <div className={s.footer}><div className={s.meter} aria-hidden="true"><span ref={meter} /></div><Link href="/services" className={s.link}>View technology services <span aria-hidden="true">↗</span></Link></div>
+        <div className={s.footer}><div className={s.controls}><button type="button" aria-label="Previous service" aria-controls="arlo-services-panels" onClick={() => move(-1)}>←</button><button type="button" aria-label="Next service" aria-controls="arlo-services-panels" onClick={() => move(1)}>→</button></div><Link href="/services" className={s.link}>View technology services <span aria-hidden="true">↗</span></Link></div>
       </div>
     </section>
   );

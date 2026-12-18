@@ -24,3 +24,14 @@
 @media (prefers-reduced-motion: reduce) {
   .page {scroll-behavior: auto}
 }
+
+:global(body:has([data-arlo-home]) [data-arlo-header][data-scrolled="false"] > .glass-header) {
+  background: #111933e8;
+  border-color: #93a7f04d;
+  box-shadow: 0 8px 40px #0205117e, inset 0 1px 0 #d3ddff14;
+  backdrop-filter: blur(18px) saturate(120%);
+}
+:global(body:has([data-arlo-home]) [data-arlo-header][data-scrolled="false"] [data-arlo-logo="on-light"]) { display: none; }
+:global(body:has([data-arlo-home]) [data-arlo-header][data-scrolled="false"] [data-arlo-logo="on-dark"]) { display: block; }
+:global(body:has([data-arlo-home]) [data-arlo-header][data-scrolled="false"] nav > ul > li > :is(a,button)) { color: #e2ecff; }
+:global(body:has([data-arlo-home]) [data-arlo-header][data-scrolled="false"] nav > ul > li > :is(a,button):hover) { background: #a4b6fd24; color:#fff; }
