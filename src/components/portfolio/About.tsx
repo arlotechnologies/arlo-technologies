@@ -27,8 +27,8 @@ const About = () => {
                     </RevealAnimation>
                     <RevealAnimation delay={0.4}>
                       <p className="text-accent/60">
-                        Arlo Technologies transforms ideas into intelligent products and digital solutions through AI,
-                        software engineering, and creative thinking.
+                        Explore how each site was designed for a different task: helping shoppers browse Raveena Sarees,
+                        explaining what Revengo offers, and making Career Corner India easier for students to navigate.
                       </p>
                     </RevealAnimation>
                   </div>

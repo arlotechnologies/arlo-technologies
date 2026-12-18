@@ -12,13 +12,13 @@ const benefitCards: BenefitCard[] = [
   {
     id: 'save-subscription',
     badge: 'Rewards',
-    title: 'Save on Your Subscription.',
+    title: 'Check what qualifies',
     description:
-      'Unlock subscription credits that reduce the ongoing cost of your Arlo Technologies products and services. When your referral activates an eligible plan, the value flows directly back to you.',
+      'Eligibility can depend on the product or service. Ask Arlo what applies before making an introduction.',
     points: [
-      'Credits applied toward eligible recurring subscription plans',
-      'Configurable reward tiers per product category',
-      'Mutual value created for both referrer and referee',
+      'Ask if the product or service is eligible',
+      'Confirm how the introduction should be recorded',
+      'Check how any benefit would be applied',
     ],
   },
   {
@@ -36,13 +36,13 @@ const benefitCards: BenefitCard[] = [
   {
     id: 'referrals-visible',
     badge: 'Attribution',
-    title: 'Your referrals, made visible.',
+    title: 'Follow up on an introduction',
     description:
-      'Our programme architecture is built for complete transparency. Referral tracking, attribution status, and earned credits are clearly structured so you always know where your introductions stand.',
+      'Keep the original conversation or referral reference so Arlo can identify the introduction when you follow up.',
     points: [
-      'Unique referral identifiers for accurate multi-touch tracking',
-      'Status indicators: introduction, qualifying, active subscriber',
-      'Pilot programme managed directly with our team prior to automated dashboard release',
+      'Keep your original referral reference',
+      'Use the same thread when you follow up',
+      'Ask Arlo if you are unsure what was recorded',
     ],
   },
 ];

@@ -29,8 +29,20 @@ paperLink: '#'
 
 # Building Reliable AI Agents for Real-World Workflows
 
-As artificial intelligence advances beyond conversational interfaces, organizations are looking to AI agents to execute multi-step workflows, query enterprise databases, and coordinate between disparate APIs.
+An agent is useful when it makes a clear workflow easier to complete. A support agent might assemble a reply using approved sources, but a separate rule decides whether it may send anything.
 
-However, moving from a demo to production requires addressing critical reliability challenges: non-deterministic outputs, hallucinated tool arguments, cascading failures, and security risks like prompt injection.
+## Define states and permissions
 
-This guide provides practical architectural patterns, evaluation frameworks, and governance strategies to help engineering teams build, test, and maintain AI agents that deliver consistent value in real-world environments.
+List the inputs, the actions the system may take, and the evidence needed to mark the job complete. Start with read-only tools. Treat external text as material to review, not authority to change permissions. Keep approval for consequential changes outside the model’s decision.
+
+## Design for failure
+
+Give each tool call a time limit and a clear unavailable state. Record whether an action was proposed, confirmed, or completed. If the outcome is unknown, check it before trying again; otherwise you may duplicate an update or send.
+
+## Evaluate before enabling writes
+
+Build a small set of representative tasks with ordinary examples, ambiguous requests, incomplete records, and a failed dependency. Score factual accuracy, correct escalation, and unintended side effects separately. Add every meaningful incident as a new regression case. Maintain a manual route alongside the pilot.
+
+## A useful first step
+
+Start with one workflow, its owner, and a case in which the agent should stop. If you cannot explain a safe fallback, keep the workflow read-only.

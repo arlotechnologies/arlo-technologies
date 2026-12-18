@@ -12,15 +12,14 @@ const Heading = () => {
 
           <RevealAnimation delay={0.2}>
             <h1 className="text-heading-2 md:text-heading-1 font-normal text-secondary dark:text-accent">
-              The Language of Getting More Done.
+              Software, AI and product terms
             </h1>
           </RevealAnimation>
 
           <RevealAnimation delay={0.3}>
             <p className="text-secondary/80 dark:text-accent/80 text-lg leading-relaxed">
-              Explore the concepts, tools, and technologies powering modern productivity. From artificial
-              intelligence and automation to APIs, cloud computing, and zero-trust security, discover clear
-              explanations that turn complex terminology into practical knowledge.
+              Look up terms you may hear in a product meeting, engineering guide, or project proposal.
+              Browse A to Z for plain-language definitions and examples of how the concepts show up in practice.
             </p>
           </RevealAnimation>
 
@@ -32,11 +31,11 @@ const Heading = () => {
               </span>
               <span className="inline-flex items-center gap-2 rounded-full border border-stroke-1 dark:border-stroke-7 bg-white/70 dark:bg-background-6/70 px-4 py-1.5 text-tagline-3 text-secondary dark:text-accent shadow-2xs">
                 <span className="size-1.5 rounded-full bg-secondary dark:bg-accent" />
-                Technology explained
+                Engineering and product
               </span>
               <span className="inline-flex items-center gap-2 rounded-full border border-stroke-1 dark:border-stroke-7 bg-white/70 dark:bg-background-6/70 px-4 py-1.5 text-tagline-3 text-secondary dark:text-accent shadow-2xs">
                 <span className="size-1.5 rounded-full bg-secondary dark:bg-accent" />
-                Practical definitions
+                Plain-language examples
               </span>
             </div>
           </RevealAnimation>

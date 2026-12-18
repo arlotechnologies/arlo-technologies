@@ -5,9 +5,9 @@ import RevealAnimation from '../animation/RevealAnimation';
 const standForPillars = [
   {
     number: '01',
-    title: "Think Beyond What's Possible",
+    title: "Start with the real task",
     description:
-      'The best ideas begin where conventional thinking ends. We challenge assumptions, explore new possibilities, and approach every problem with curiosity.',
+      'Watch where someone gets stuck before deciding what to build. A clearer label or shorter form can solve the problem without adding another feature.',
   },
   {
     number: '02',
@@ -23,9 +23,9 @@ const standForPillars = [
   },
   {
     number: '04',
-    title: 'Experiment Without Fear',
+    title: 'Test the riskiest assumption first',
     description:
-      'Progress doesn’t come from having every answer. It comes from asking better questions, testing ideas, learning from failure, and improving with every iteration.',
+      'Put a prototype in front of users while changing direction is still cheap. Test the hard part before polishing the parts that already work.',
   },
   {
     number: '05',
@@ -35,9 +35,9 @@ const standForPillars = [
   },
   {
     number: '06',
-    title: 'Create What Comes Next',
+    title: 'Leave the next team a clear handover',
     description:
-      'We don’t believe in building just to follow trends. We believe in developing products and solutions that anticipate needs, challenge limitations, and open new possibilities.',
+      'A release is not the end of the work. Make it clear who owns each account, how to update the product, and what to check when something breaks.',
   },
 ];
 

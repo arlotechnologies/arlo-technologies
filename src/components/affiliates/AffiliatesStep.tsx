@@ -13,7 +13,7 @@ const affiliateStepsData: AffiliateStep[] = [
     id: '1',
     stepNumber: 'Step 1',
     icon: 'ns-shape-35',
-    title: 'Submit Application & Channel Review',
+    title: 'Tell us about your channel',
     description:
       'Share your platform, audience focus, and promotional methods for review by our partnerships team.',
   },
@@ -21,17 +21,17 @@ const affiliateStepsData: AffiliateStep[] = [
     id: '2',
     stepNumber: 'Step 2',
     icon: 'ns-shape-12',
-    title: 'Receive Unique Tracking Attribution',
+    title: 'Confirm how attribution works',
     description:
-      'Upon approval, receive dedicated tracking parameters and official brand assets built for clear attribution.',
+      'If accepted, confirm which tracking link and materials to use before sharing.',
   },
   {
     id: '3',
     stepNumber: 'Step 3',
     icon: 'ns-shape-3',
-    title: 'Earn on Eligible Attributed Sales',
+    title: 'Check which sales qualify',
     description:
-      'Receive commissions on verified, successfully attributed customer acquisitions according to agreed terms.',
+      'Use the Affiliate Policy and any agreed terms to check eligibility. Do not assume that a click or signup qualifies.',
   },
 ];
 

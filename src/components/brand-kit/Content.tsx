@@ -5,51 +5,9 @@ import arloStackedLogo from '@public/images/brand-kit/arlo-technologies-stacked-
 import arloIconLogo from '@public/images/shared/arlo-icon.png';
 import arloRoundWhite from '@public/images/shared/arlo-round-white.png';
 import arloRoundGlass from '@public/images/shared/arlo-round-glass.png';
-import nsImg376 from '@public/images/ns-img-376.svg';
-import nsImg377 from '@public/images/ns-img-377.svg';
-import nsImg378 from '@public/images/ns-img-378.svg';
-import Image, { StaticImageData } from 'next/image';
+import Image from 'next/image';
 import LinkButton from '../ui/button/LinkButton';
 import RevealAnimation from '../animation/RevealAnimation';
-
-interface BrandCard {
-  id: string;
-  image: StaticImageData;
-  alt: string;
-  title: string;
-  description: string;
-  delay: number;
-}
-
-const brandCards: BrandCard[] = [
-  {
-    id: '1',
-    image: nsImg376,
-    alt: 'Arlo Technologies ArtReview feature',
-    title: 'Arlo Technologies: Redefining the intersection of design and intelligent technology',
-    description:
-      'ArtReview spoke with the team at Arlo Technologies about how our engineering and design platform bridges human creativity and AI workflows while upholding architectural rigor and brand trust.',
-    delay: 0.4,
-  },
-  {
-    id: '2',
-    image: nsImg377,
-    alt: 'Creative technology showcase',
-    title: 'Reimagining modern digital experiences with Arlo Technologies',
-    description:
-      'Following key engineering showcases, Arlo Technologies empowers founders and product teams with transparent, high-performance tools that give full creative control over their digital platforms.',
-    delay: 0.5,
-  },
-  {
-    id: '3',
-    image: nsImg378,
-    alt: 'Top tech platforms recognition',
-    title: 'Modern frameworks transforming client web & digital products',
-    description:
-      'Recognized among forward-thinking digital agencies and engineering studios, Arlo Technologies delivers custom full-stack web applications, AI agents, and distinctive digital identities worldwide.',
-    delay: 0.6,
-  },
-];
 
 const brandColors = [
   { name: 'Prism Sapphire', hex: '#0B47A8', desc: 'Primary Brand Blue', textColor: 'text-white' },
@@ -73,7 +31,7 @@ const Content = () => {
                   Arlo Technologies Brand Marks
                 </h2>
                 <p className="text-secondary/80 dark:text-accent/80 text-sm sm:text-base max-w-2xl">
-                  Download the official Arlo Technologies brand marks in high resolution. Optimized for responsive navigation, glassmorphic headers, square profile avatars, and vector publication.
+                  Download the PNG logo that fits your placement. Use the horizontal mark for headers, the stacked mark for narrower spaces, or the icon for a small square profile image.
                 </p>
               </div>
 
@@ -287,11 +245,10 @@ const Content = () => {
           {/* Brand Identity Guidelines */}
           <RevealAnimation delay={0.25}>
             <div className="space-y-6">
-              <h2 className="text-heading-4 font-normal">Brand Identity &amp; Philosophy</h2>
+              <h2 className="text-heading-4 font-normal">How to use the Arlo marks</h2>
               <div className="space-y-4 text-secondary/80 dark:text-accent/80 text-sm sm:text-base leading-relaxed">
                 <p>
-                  Arlo Technologies represents forward-thinking engineering, purposeful digital design, and practical innovation.
-                  Our visual identity is defined by precision, structural balance, and vibrant forward motion, symbolized by the multi-faceted geometric crest that anchors our brand.
+                  Use the Arlo mark at a readable size on a plain background. If you need a format not listed here, ask before recreating the artwork.
                 </p>
                 <p>
                   When applying the Arlo Technologies brand marks, always maintain adequate clear space around the emblem equal to at least half the height of the icon. Do not rotate, skew, recolor, or distort the mark. Always ensure high contrast against background surfaces.
@@ -300,31 +257,13 @@ const Content = () => {
             </div>
           </RevealAnimation>
 
-          {/* Press & Media Features */}
-          <div className="space-y-6">
-            <RevealAnimation delay={0.3}>
-              <h2 className="text-heading-4 font-normal">Media &amp; Industry Features</h2>
-            </RevealAnimation>
+          <RevealAnimation delay={0.3}>
             <div className="space-y-4">
-              {brandCards.map((card) => (
-                <RevealAnimation key={card.id} delay={card.delay}>
-                  <div className="border-stroke-1 dark:border-stroke-7 bg-background-1 dark:bg-background-6 flex flex-col items-center gap-x-6 rounded-[22px] border p-3 sm:p-4 lg:flex-row transition-all duration-300 hover:shadow-md">
-                    <div className="flex w-full max-w-full items-center justify-center rounded-xl bg-white px-8 py-8 lg:max-w-[320px] border border-stroke-2">
-                      <figure className="w-full max-w-[130px]">
-                        <Image src={card.image} alt={card.alt} className="size-full object-contain" />
-                      </figure>
-                    </div>
-                    <div className="space-y-2 py-4 pr-4 pl-2 lg:pl-0">
-                      <h3 className="text-heading-6 sm:text-heading-5 font-normal leading-snug">{card.title}</h3>
-                      <p className="text-xs sm:text-tagline-2 text-secondary/70 dark:text-accent/70 leading-relaxed">
-                        {card.description}
-                      </p>
-                    </div>
-                  </div>
-                </RevealAnimation>
-              ))}
+              <h2 className="text-heading-4 font-normal">Using assets in a publication?</h2>
+              <p>Use the press page for company background, interviews, or permission questions. Tell us which asset you need and how it will appear.</p>
+              <LinkButton href="/press" className="btn btn-md btn-primary">Open press and media information</LinkButton>
             </div>
-          </div>
+          </RevealAnimation>
 
         </div>
       </div>

@@ -17,25 +17,25 @@ const tocItems = [
 const policyCards = [
   {
     title: 'Terms of Use',
-    desc: 'Governing terms under the Information Technology Act, 2000 for website, services, and software.',
+    desc: 'Read how the site and services may be used, and where to find the terms for a project or subscription.',
     href: '/terms-conditions',
-    badge: 'IT Act 2000',
+    badge: 'Use',
   },
   {
     title: 'Privacy Policy',
-    desc: 'Comprehensive data protection frameworks complying with the Digital Personal Data Protection Act, 2023.',
+    desc: 'Review what information Arlo collects, how it is used, and where to send a privacy request.',
     href: '/privacy-policy',
-    badge: 'DPDP Act 2023',
+    badge: 'Data',
   },
   {
     title: 'Refund & Cancellation',
-    desc: 'Statutory cancellation rules, milestone settlements, and refund turnaround times.',
+    desc: 'Check the relevant terms for cancellation, project milestones, and requesting a refund.',
     href: '/refund-policy',
-    badge: 'Consumer Protection',
+    badge: 'Payments',
   },
   {
     title: 'Interactive Sitemap',
-    desc: 'Directory of all published pages, service catalogs, case studies, and corporate policies.',
+    desc: 'Find the main company, product, support, and policy pages in one place.',
     href: '/sitemap',
     badge: 'Directory',
   },
@@ -46,7 +46,7 @@ const LegalHubContent = () => {
     <LegalPageLayout
       title="Legal Hub & Regulatory Disclosures"
       badge="Arlo Technologies India · Corporate Governance"
-      description="Central legal directory, statutory disclosures under Indian law, Grievance Officer details, and corporate policies for Arlo Technologies India."
+      description="Find the policy that applies to you, or go straight to the grievance and contact information."
       effectiveDate="October 18, 2026"
       lastUpdated="October 18, 2026"
       toc={tocItems}>
@@ -55,7 +55,7 @@ const LegalHubContent = () => {
         <RevealAnimation delay={0.1}>
           <section id="sec-hub-nav" className="scroll-mt-28 space-y-4">
             <h2 className="text-heading-5 font-normal text-secondary dark:text-accent">
-              Core Legal Policies &amp; Documents
+              Find the right policy
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {policyCards.map((card, i) => (
@@ -64,7 +64,7 @@ const LegalHubContent = () => {
                   href={card.href}
                   className="group p-5 rounded-2xl bg-white dark:bg-background-6 border border-stroke-3 dark:border-stroke-7 hover:border-primary-500/50 hover:shadow-md transition-all flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between mb-2">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                       <h3 className="font-semibold text-secondary dark:text-accent group-hover:text-primary-600 transition-colors">
                         {card.title}
                       </h3>
@@ -75,7 +75,7 @@ const LegalHubContent = () => {
                     <p className="text-xs text-secondary/70 dark:text-accent/70 leading-relaxed">{card.desc}</p>
                   </div>
                   <div className="pt-3 text-xs font-medium text-primary-600 dark:text-primary-400 flex items-center gap-1">
-                    <span>Read Policy</span>
+                    <span>{card.href === '/sitemap' ? 'Open directory' : 'Read policy'}</span>
                     <span className="group-hover:translate-x-1 transition-transform">→</span>
                   </div>
                 </Link>

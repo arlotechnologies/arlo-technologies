@@ -3,6 +3,7 @@
 import EditorialArtwork from '@/components/shared/EditorialArtwork';
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import Link from 'next/link';
+import { productOverviews } from '@/data/productOverviews';
 import { ArloAuthLogo, SamparkLogo, SamrakshaLogo, SamvadLogo, SandeshLogo, SanrakshaLogo } from './ProductLogos';
 
 interface ProductItem {
@@ -12,7 +13,6 @@ interface ProductItem {
   category: string;
   availability: string;
   description: string;
-  highlights: string[];
   href: string;
   ctaLabel: string;
   badgeClass: string;
@@ -24,12 +24,10 @@ const products: ProductItem[] = [
   {
     id: 'arlo-auth',
     name: 'Arlo Auth',
-    tagline: 'Authentication simplified. Security amplified.',
-    category: 'Authentication as a Service · Identity',
-    availability: 'Contact for availability',
-    description:
-      "Arlo Technologies' authentication and identity project. Ask about current access and integration options.",
-    highlights: ['Authentication', 'Identity management'],
+    tagline: productOverviews['arlo-auth'].headline,
+    category: productOverviews['arlo-auth'].category,
+    availability: productOverviews['arlo-auth'].availability,
+    description: productOverviews['arlo-auth'].summary,
     href: '/products/arlo-auth',
     ctaLabel: 'View Arlo Auth',
     badgeClass: 'badge-primary',
@@ -39,12 +37,10 @@ const products: ProductItem[] = [
   {
     id: 'samvad-messenger',
     name: 'Samvad Messenger',
-    tagline: 'Bringing People Closer Through Technology.',
-    category: 'Communication Technology · Messaging Platform',
-    availability: 'Web Application',
-    description:
-      'An India-built, privacy-conscious messaging platform designed to make real-time digital communication personal, seamless, and accessible.',
-    highlights: ['Real-Time Messaging', 'Personal & Group Chats', 'Media & File Sharing', 'Privacy-First Design'],
+    tagline: productOverviews['samvad-messenger'].headline,
+    category: productOverviews['samvad-messenger'].category,
+    availability: productOverviews['samvad-messenger'].availability,
+    description: productOverviews['samvad-messenger'].summary,
     href: '/products/samvad-messenger',
     ctaLabel: 'View Samvad Messenger',
     badgeClass: 'badge-cyan',
@@ -54,12 +50,10 @@ const products: ProductItem[] = [
   {
     id: 'samraksha',
     name: 'Samraksha',
-    tagline: 'Your Documents. Your Privacy. Your Control.',
-    category: 'Digital Security · Personal Digital Vault',
-    availability: 'Contact for availability',
-    description:
-      'A secure digital vault designed to help individuals store, organize and manage important documents in one centralized digital space.',
-    highlights: ['Secure Document Storage', 'Smart Organization', 'Document Preview & Search', 'Expiry Management'],
+    tagline: productOverviews['samraksha'].headline,
+    category: productOverviews['samraksha'].category,
+    availability: productOverviews['samraksha'].availability,
+    description: productOverviews['samraksha'].summary,
     href: '/products/samraksha',
     ctaLabel: 'View Samraksha',
     badgeClass: 'badge-green',
@@ -69,12 +63,10 @@ const products: ProductItem[] = [
   {
     id: 'sandesh-ai',
     name: 'Sandesh AI',
-    tagline: 'Intelligent Communication. Smarter Business Growth.',
-    category: 'Artificial Intelligence · Marketing Automation',
-    availability: 'AI SaaS Platform',
-    description:
-      'An AI-powered business communication and marketing automation platform to manage customer interactions, qualify leads, and automate follow-ups.',
-    highlights: ['Unified Inbox', 'AI Smart Replies', 'Lead Intelligence', 'Automated Follow-Ups'],
+    tagline: productOverviews['sandesh-ai'].headline,
+    category: productOverviews['sandesh-ai'].category,
+    availability: productOverviews['sandesh-ai'].availability,
+    description: productOverviews['sandesh-ai'].summary,
     href: '/products/sandesh-ai',
     ctaLabel: 'View Sandesh AI',
     badgeClass: 'badge-primary',
@@ -84,12 +76,10 @@ const products: ProductItem[] = [
   {
     id: 'sampark-ai',
     name: 'Sampark AI',
-    tagline: 'Conversations That Drive Business.',
-    category: 'Artificial Intelligence · WhatsApp Automation',
-    availability: 'Contact for availability',
-    description:
-      'An AI-powered WhatsApp business automation platform to automate customer support, assist sales, and streamline business workflows.',
-    highlights: ['WhatsApp AI Assistant', 'Automated Support', 'Sales Assistance', 'Follow-Up Workflows'],
+    tagline: productOverviews['sampark-ai'].headline,
+    category: productOverviews['sampark-ai'].category,
+    availability: productOverviews['sampark-ai'].availability,
+    description: productOverviews['sampark-ai'].summary,
     href: '/products/sampark-ai',
     ctaLabel: 'View Sampark AI',
     badgeClass: 'badge-green',
@@ -99,12 +89,10 @@ const products: ProductItem[] = [
   {
     id: 'sanraksha',
     name: 'Sanraksha Vault',
-    tagline: 'Your Documents. Your Phone. Nobody Else.',
-    category: 'Personal Security · Document Vault',
-    availability: 'Android Application',
-    description:
-      'A private, offline-first document vault with hardware-backed AES-256-GCM encryption, on-device Aadhaar masking, and protected PDF exports.',
-    highlights: ['AES-256-GCM Encryption', '100% Offline-First', 'Aadhaar Masking', 'Biometric Lock'],
+    tagline: productOverviews['sanraksha'].headline,
+    category: productOverviews['sanraksha'].category,
+    availability: productOverviews['sanraksha'].availability,
+    description: productOverviews['sanraksha'].summary,
     href: '/sanraksha',
     ctaLabel: 'View Sanraksha Vault',
     badgeClass: 'badge-green',
@@ -130,9 +118,12 @@ const ProductsCatalog = () => {
             </RevealAnimation>
             <RevealAnimation delay={0.3}>
               <p className="text-tagline-1 text-secondary/75 dark:text-accent/75 mt-5">
-                Explore the software platforms engineered by Arlo Technologies—designed with security, clarity, and everyday utility at the core.
+                Compare Arlo’s products by what you need to do, from personal messaging and document organization to customer follow-up and web app sign-in.
               </p>
             </RevealAnimation>
+            <p className="mt-4">
+              <Link href="/download" className="font-semibold underline underline-offset-4">Find published releases and web links</Link>
+            </p>
           </div>
         </div>
       </section>
@@ -154,7 +145,7 @@ const ProductsCatalog = () => {
 
                     <div className="relative z-10">
                       {/* Top row: Logo + Availability badge */}
-                      <div className="flex items-start justify-between gap-4">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
                         <div className="flex items-center gap-4">
                           <div className="shrink-0 rounded-2xl shadow-md transition-transform duration-300 group-hover:scale-105">
                             <Logo className="size-14 sm:size-16" />
@@ -178,17 +169,6 @@ const ProductsCatalog = () => {
                       <p className="text-tagline-2 text-secondary/75 dark:text-accent/75 mt-2.5 leading-relaxed">
                         {product.description}
                       </p>
-
-                      {/* Capability boxes */}
-                      <div className="mt-6 grid grid-cols-2 gap-2.5">
-                        {product.highlights.map((item) => (
-                          <div
-                            key={item}
-                            className="bg-background-2 dark:bg-background-7/80 border-stroke-3/80 dark:border-stroke-7 rounded-xl border px-3.5 py-2.5 text-xs font-medium text-secondary/85 dark:text-accent/85">
-                            {item}
-                          </div>
-                        ))}
-                      </div>
                     </div>
 
                     {/* Footer CTA */}

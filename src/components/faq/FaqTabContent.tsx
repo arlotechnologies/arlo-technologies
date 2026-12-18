@@ -12,7 +12,7 @@ const data = [
   },
   {
     id: 2,
-    tabTitle: 'Changelog',
+    tabTitle: 'Product updates',
     tabContent: <ChangelogTab />,
   },
   {

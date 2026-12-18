@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   ...defaultMetadata,
   title: 'Affiliate Program | Arlo Technologies',
   description:
-    'Turn Your Influence Into Opportunity. Partner with Arlo Technologies to introduce relevant digital products and earn commissions on eligible attributed sales.',
+    'Learn how to ask about joining Arlo’s affiliate programme, what to include, and where to review the current policy.',
   alternates: {
     canonical: 'https://arlotechnologies.in/affiliates',
   },

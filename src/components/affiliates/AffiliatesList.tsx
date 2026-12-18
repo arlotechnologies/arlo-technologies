@@ -10,15 +10,15 @@ interface AffiliateSection {
 const affiliateSectionsData: AffiliateSection[] = [
   {
     id: 'partnership-pillars',
-    title: 'A partnership designed to grow.',
+    title: 'Before you share an affiliate link',
     description:
-      'We believe affiliate partnerships thrive when built on mutual trust, clean tracking, and dependable communication. We provide the infrastructure, context, and support you need to recommend Arlo Technologies with confidence.',
+      'Use the Affiliate Policy and the terms agreed with Arlo as your source for eligible products, attribution, and any commission arrangements.',
     items: [
-      'Configurable commission schedules tailored to software and solution tiers',
-      'Dedicated partner tracking parameters built for accurate attribution',
-      'Transparent commission lifecycle (pending, approved, payable, and completed)',
-      'Regular product updates, technical roadmap visibility, and marketing assets',
-      'Direct line of communication with our partnerships and technical team',
+      'Check which products and channels are eligible',
+      'Confirm which link to use and how attribution is recorded',
+      'Ask how a qualifying sale is reviewed',
+      'Use current product information and approved artwork',
+      'Keep the original inquiry thread for questions',
     ],
   },
   {

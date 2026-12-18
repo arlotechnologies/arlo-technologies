@@ -6,7 +6,8 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   alternates: { canonical: '/faq' },
   ...defaultMetadata,
-  title: 'FAQ - Creative Portfolio || Arlo Technologies',
+  title: 'Frequently Asked Questions | Arlo Technologies',
+  description: 'Answers about project inquiries, product support, release notes, and Arlo policies.',
 };
 
 const FAQ = () => {
@@ -18,9 +19,10 @@ const FAQ = () => {
         badgeClass="!badge-cyan"
         badgeText="Get Started"
         ctaHeading="Still have a question?"
-        description="If you have any questions, feel free to reach out to our team."
+        description="For an existing product or project issue, start with Support. For a new project, use the contact page."
         btnClass="hover:btn-secondary dark:hover:btn-accent"
-        ctaBtnText="Get started"
+        ctaBtnText="Visit Support"
+        href="/support"
       />
     </main>
   );

@@ -29,6 +29,20 @@ paperLink: '#'
 
 # Security by Design for Modern Applications
 
-In today’s threat landscape, building secure digital solutions requires proactive architectural discipline rather than reactive compliance checklists.
+Security is part of deciding what an application can do. It is easier to review when every sensitive action has a named owner, a boundary, and a recovery path.
 
-This publication provides software developers, architects, and engineering managers with a practical roadmap to embed security into every phase of product engineering—from threat identification and credential hygiene to zero-trust transport and responsible disclosure.
+## Document the boundaries
+
+List personal data, high-impact actions, and the people or services that need access. State what should not be possible, such as a normal account viewing another user’s records.
+
+## Use defensive release checks
+
+Check that sensitive routes enforce access in the service, that logs do not include private values, and that secrets are stored separately from source code. Use synthetic data in an authorised test environment.
+
+## Prepare recovery
+
+Document how to remove access, rotate a compromised credential, and recover required records. Keep owners and contact routes up to date. Revisit these assumptions after major integration or permission changes.
+
+## A useful first step
+
+For a new export feature, start with who may request it, which data it should include, how long it is available, and how misuse is handled.

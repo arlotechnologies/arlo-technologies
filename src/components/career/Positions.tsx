@@ -8,7 +8,7 @@ export default function Positions({ positions }: { positions: IPosition[] }) {
         <h2 id="open-positions-heading">Current openings</h2>
         {positions.length === 0 ? (
           <div className="mt-6 rounded-2xl border border-slate-200 p-6 dark:border-slate-700">
-            <p>We aren’t accepting applications for any roles right now. This page will list new opportunities when they open.</p>
+            <p>There are no open roles or internships listed right now. Check this page for new postings before preparing or sending an application.</p>
           </div>
         ) : (
           <ul className="mt-6 grid list-none gap-6 md:grid-cols-2">
@@ -17,7 +17,7 @@ export default function Positions({ positions }: { positions: IPosition[] }) {
                 <h3 className="text-xl font-semibold"><Link href={`/career/${position.slug}`}>{position.title}</Link></h3>
                 <p className="mt-2">{position.shortDescription}</p>
                 {position.expirationDate && <p className="mt-3 text-sm">Apply by {position.expirationDate}</p>}
-                <Link href={`/career/${position.slug}`} className="mt-4 inline-block font-medium underline">Read the posting</Link>
+                <Link href={`/career/${position.slug}`} className="mt-4 inline-block font-medium underline">Read the requirements and apply</Link>
               </li>
             ))}
           </ul>

@@ -15,12 +15,12 @@ const Hero = () => {
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
             <p className="text-secondary dark:text-accent text-lg sm:text-xl font-medium">
-              Transparent Boundaries. Verified Practices. Built Around Your Ambition.
+              Ask which safeguards apply to your project.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.4}>
             <p className="text-secondary/80 dark:text-accent/80 text-sm sm:text-base md:text-lg leading-relaxed max-w-[800px] mx-auto">
-              At Arlo Technologies, we design and build digital solutions, software products, and AI workflows with security considered from day one. We believe security communications should be grounded in verifiable engineering facts—clearly distinguishing between active implemented controls, product-specific configurations, standard engineering practices, and planned roadmap capabilities.
+              This page separates controls identified as implemented from product settings, engineering practices, and planned work. Before choosing a product or commissioning a project, ask which controls apply to your deployment and what evidence is available.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.5}>

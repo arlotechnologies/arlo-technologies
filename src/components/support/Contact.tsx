@@ -43,12 +43,11 @@ const Contact = ({ formsAvailable }: { formsAvailable: boolean }) => {
               </RevealAnimation>
               <div className="space-y-3">
                 <RevealAnimation delay={0.2}>
-                  <h2>Let&apos;s Get Your Request Moving.</h2>
+                  <h2>Tell us what happened</h2>
                 </RevealAnimation>
                 <RevealAnimation delay={0.3}>
                   <p className="max-w-[550px] leading-relaxed">
-                    Share your question, technical issue, or project requirements with us. Provide as much detail as
-                    you can so our team can review your request and get back to you with clear, practical guidance.
+                    Include your product or project name, the page or feature affected, what you expected, and what actually happened. If you can reproduce it, list the steps in order. Do not include passwords, payment details, or access tokens.
                   </p>
                 </RevealAnimation>
               </div>

@@ -13,19 +13,19 @@ const SitemapHero = ({ totalCount, categoryCount }: SitemapHeroProps) => {
         <div className="mx-auto max-w-[880px] text-center space-y-6">
           <RevealAnimation delay={0.1}>
             <span className="badge badge-green !normal-case tracking-wider text-xs sm:text-sm uppercase font-semibold">
-              EXPLORE THE ARLO ECOSYSTEM
+              SITE DIRECTORY
             </span>
           </RevealAnimation>
 
           <RevealAnimation delay={0.2}>
             <h1 className="text-heading-3 sm:text-heading-2 md:text-heading-1 font-normal leading-tight">
-              Every Path Leads to Possibility.
+              Find the right page
             </h1>
           </RevealAnimation>
 
           <RevealAnimation delay={0.3}>
             <p className="mx-auto max-w-[760px] text-base sm:text-lg md:text-xl text-secondary/75 dark:text-accent/75 leading-relaxed font-normal">
-              Discover everything Arlo Technologies has to offer—from intelligent products and digital solutions to practical resources, customer support, and company information. Explore the map, follow your interests, and find the right destination in just a few clicks.
+              Search by page or topic, or browse by category. Look under Selected Work for client examples, under Products for access options, and under Support for help.
             </p>
           </RevealAnimation>
 
@@ -53,11 +53,11 @@ const SitemapHero = ({ totalCount, categoryCount }: SitemapHeroProps) => {
               </div>
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-emerald-500"></span>
-                <span><strong className="font-semibold text-secondary dark:text-accent">{totalCount}</strong> Verified Pages</span>
+                <span><strong className="font-semibold text-secondary dark:text-accent">{totalCount}</strong> Listed Pages</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="size-2 rounded-full bg-blue-500"></span>
-                <span>Instant Live Search</span>
+                <span>Search by topic</span>
               </div>
             </div>
           </RevealAnimation>

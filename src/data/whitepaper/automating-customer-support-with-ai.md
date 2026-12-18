@@ -28,7 +28,20 @@ paperLink: '#'
 
 # Automating customer support with AI
 
-AI is reshaping customer support for modern SaaS companies.  
-By automating routine inquiries and providing immediate responses, AI systems dramatically reduce support workload and accelerate time-to-resolution for customers.
+AI can help a support team find information and draft replies. Start where mistakes are easy to catch and define what should remain with people.
 
-With intelligent routing, knowledge automation, and proactive guidance, AI-powered support enables teams to deliver exceptional customer experiences while maintaining operational efficiency at scale.
+## Choose a bounded request type
+
+Draft answers from approved help articles for a common question such as finding account settings. Do not automate account recovery, refunds, or changes just because the assistant can propose a reply.
+
+## Show evidence and a handoff
+
+Give the reviewer the help article and the draft side by side. If records conflict or the request is about sensitive information, route it to the correct person. Do not send a draft simply because the model sounds confident.
+
+## Measure quality, not just speed
+
+Review factual correctness, outdated guidance, escalation quality, and edits agents had to make. Use a small trial with redacted examples and compare against existing responses before deciding what may be automated.
+
+## A useful first step
+
+Start with draft-only help for one recurring question. Keep the human response path available throughout the trial.

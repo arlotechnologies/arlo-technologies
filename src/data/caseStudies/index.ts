@@ -1,20 +1,22 @@
 import { clientProjects } from '../clientProjectsData';
+import { projectNarratives } from './projectNarratives';
 import type { CaseStudyCategory } from './types';
 
 export * from './types';
 
 /**
- * Publication allow-list. Only existing portfolio screenshots and the observed
+ * Publication allow-list. Only existing portfolio artwork and the documented
  * project scope are public. Concept studies are retained in source for review.
  */
 export const allCaseStudies = clientProjects.map((project) => ({
   slug: project.id,
   title: project.name,
-  seoTitle: `${project.name} | Client Project | Arlo Technologies`,
-  metaDescription: project.description,
+  narrative: projectNarratives[project.id],
+  seoTitle: `${project.name} | Case Study | Arlo Technologies`,
+  metaDescription: projectNarratives[project.id].focus,
   categoryLabel: project.category,
   thumbnail: project.thumbnail,
-  imageAlt: `${project.name} website screenshot`,
+  imageAlt: `${project.name} portfolio artwork`,
   liveUrl: project.websiteUrl.startsWith('https://') ? project.websiteUrl : undefined,
   publishedAt: undefined,
   lastReviewed: undefined,

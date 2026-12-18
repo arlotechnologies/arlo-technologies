@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   ...defaultMetadata,
   title: 'Contact Us || Arlo Technologies',
   description:
-    'Have a project in mind, a challenge to solve, or a vision you are ready to bring to life? Connect with the Arlo Technologies team in Hyderabad or online.',
+    'Discuss a website, application, or automation project with Arlo Technologies. Share your goals, timeline, and current setup.',
 };
 
 const ContactUs = () => {
@@ -25,10 +25,11 @@ const ContactUs = () => {
       <CTA
         className="dark:bg-background-5 bg-white"
         badgeClass="badge-green"
-        badgeText="Start the Dialogue"
-        ctaBtnText="Get Started"
-        ctaHeading="Get in Touch With Arlo Technologies."
-        description="Have an ambitious project or want to learn more about what we can build together? Reach out to our team and let's explore possibilities."
+        badgeText="Product Support"
+        ctaBtnText="Visit Support"
+        href="/support"
+        ctaHeading="Need help with something you already use?"
+        description="For account access, technical issues, or product questions, use Support so you can share the details needed to reproduce the issue."
       />
     </main>
   );

@@ -13,12 +13,11 @@ const FaqTab = () => {
           </RevealAnimation>
           <div className="space-y-3 text-center">
             <RevealAnimation delay={0.3}>
-              <h1>Commonly asked questions</h1>
+              <h1>Questions about working with Arlo</h1>
             </RevealAnimation>
             <RevealAnimation delay={0.4}>
               <p className="mx-auto max-w-[600px]">
-                By offering concise and informative responses, this section helps users find solutions without the need
-                to contact customer support, saving time
+                Get answers about project inquiries, product support, product updates, and where to find our policies.
               </p>
             </RevealAnimation>
           </div>

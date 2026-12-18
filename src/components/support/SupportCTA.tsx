@@ -11,13 +11,12 @@ const SupportCTA = () => {
           </RevealAnimation>
           <RevealAnimation delay={0.2}>
             <h2 className="text-heading-4 sm:text-heading-3 md:text-heading-2 font-normal">
-              Your Next Step Starts With a Conversation.
+              Planning a new build?
             </h2>
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
             <p className="text-secondary/80 dark:text-accent/80 text-base md:text-lg max-w-[680px] mx-auto leading-relaxed">
-              Whether you need technical support, want to explore our digital services, or have an ambitious project
-              idea, we&apos;re ready to listen and help you move forward.
+              Use the project inquiry page for a new website, application, or automation. For an issue with an existing product, use the support form above.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.4}>
@@ -25,7 +24,7 @@ const SupportCTA = () => {
               <LinkButton
                 href="/contact-us"
                 className="btn btn-pair-left btn-md w-full sm:w-auto">
-                Get Started
+                Discuss a project
               </LinkButton>
               <LinkButton
                 href="/services"

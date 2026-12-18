@@ -11,8 +11,8 @@ interface BenefitItem {
 const benefits: BenefitItem[] = [
   {
     id: 1,
-    title: 'Practical Learning',
-    description: 'Learn by working on meaningful assignments and projects.',
+    title: 'Role and deadline',
+    description: 'Read the responsibilities and check when applications close.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
@@ -22,8 +22,8 @@ const benefits: BenefitItem[] = [
   },
   {
     id: 2,
-    title: 'Skill Development',
-    description: 'Strengthen technical, creative, and professional skills.',
+    title: 'Your background',
+    description: 'Describe what you have studied or learned independently.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
@@ -33,8 +33,8 @@ const benefits: BenefitItem[] = [
   },
   {
     id: 3,
-    title: 'Beginner Friendly',
-    description: 'Start even if you have zero prior experience.',
+    title: 'Experience level',
+    description: 'Choose the level that reflects your current experience and check it against the posting.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
@@ -46,8 +46,8 @@ const benefits: BenefitItem[] = [
   },
   {
     id: 4,
-    title: 'Project Experience',
-    description: 'Apply your knowledge to practical tasks.',
+    title: 'A relevant example',
+    description: 'If useful, describe a project or exercise, what you contributed, and what you learned.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
@@ -57,8 +57,8 @@ const benefits: BenefitItem[] = [
   },
   {
     id: 5,
-    title: 'Self-Evaluation',
-    description: 'Identify your strengths and areas for improvement.',
+    title: 'Weekly availability',
+    description: 'Check the hours you can realistically commit alongside study or other work.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
@@ -69,8 +69,8 @@ const benefits: BenefitItem[] = [
   },
   {
     id: 6,
-    title: 'Feedback & Growth',
-    description: 'Improve through reviews and constructive feedback where available.',
+    title: 'Skills and interests',
+    description: 'Name the tools or areas you want to work with, and explain how they relate to the role.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
@@ -79,8 +79,8 @@ const benefits: BenefitItem[] = [
   },
   {
     id: 7,
-    title: 'Portfolio Building',
-    description: 'Develop suitable work samples to demonstrate your abilities.',
+    title: 'Why this role',
+    description: 'Explain what interests you about this posting and what you hope to learn or contribute.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
@@ -91,8 +91,8 @@ const benefits: BenefitItem[] = [
   },
   {
     id: 8,
-    title: 'Completion Certificate',
-    description: "Receive a certificate after meeting the program's completion requirements.",
+    title: 'Read the terms',
+    description: "Check compensation, work mode, duration, and any other terms listed before submitting.",
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="8" r="7" />
@@ -108,19 +108,19 @@ const Features: FC = () => {
       <div className="main-container">
         <div className="mb-12 text-center md:mb-16">
           <RevealAnimation delay={0.1}>
-            <span className="badge badge-green mb-5 !normal-case">Why Join Us</span>
+            <span className="badge badge-green mb-5 !normal-case">Application checklist</span>
           </RevealAnimation>
           <RevealAnimation delay={0.2}>
-            <h2>More Than an Internship</h2>
+            <h2>What to prepare</h2>
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
             <p className="text-secondary dark:text-accent text-xl font-medium mt-3 mb-2">
-              Your first step toward a stronger future.
+              Start with the specific posting.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.4}>
             <p className="mx-auto max-w-[680px] text-secondary/80 dark:text-accent/80">
-              Build confidence, develop practical skills, and discover your potential in a learning-focused environment.
+              Keep answers specific to the role. The posting and application form are the source for what to provide.
             </p>
           </RevealAnimation>
         </div>

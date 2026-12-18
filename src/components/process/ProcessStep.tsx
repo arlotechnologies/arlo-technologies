@@ -27,7 +27,7 @@ const processSteps: ProcessStepItem[] = [
     title: 'Define Your Vision',
     subheading: 'Turn possibilities into a clear plan.',
     description:
-      'We organise your requirements, identify priorities, define the project scope, and establish what success should look like.',
+      'We agree on the first release, what can wait, and how you will accept the work. For a storefront, a useful test is whether a shopper can find a product and complete checkout on a phone.',
     icon: 'ns-shape-8',
     whatHappens: ['Project objectives', 'Feature priorities & scope', 'Proposed milestones & deliverables'],
   },
@@ -67,7 +67,7 @@ const processSteps: ProcessStepItem[] = [
     title: 'Test & Refine',
     subheading: 'Better through thoughtful iteration.',
     description:
-      'We validate the solution against the agreed requirements, identify issues, improve usability, and refine the experience before delivery.',
+      'We exercise the agreed user journeys on the devices they need to support, then check what happens when a form fails or an integration is unavailable. Your team reviews the release before launch.',
     icon: 'ns-shape-36',
     whatHappens: ['Functional & responsive testing', 'Bug fixing & refinement', 'Accessibility & client review'],
   },
@@ -128,7 +128,7 @@ const ProcessStep = () => {
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
             <p className="text-secondary/70 dark:text-accent/70 mx-auto max-w-[720px] text-base sm:text-lg leading-relaxed">
-              Every successful digital solution starts with understanding the right problem. At Arlo Technologies, we turn ideas into action through a clear, collaborative process that brings strategy, design, engineering, and innovation together.
+              Whether you are launching a new site or replacing a manual workflow, this guide shows what we need from you, what you review along the way, and what comes back to your team at handover.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.35}>

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   ...defaultMetadata,
   title: 'Referral Program | Arlo Technologies',
   description:
-    'Good Connections Deserve Great Rewards. Introduce businesses and founders to Arlo Technologies and unlock rewards toward your subscription.',
+    'Find out how to introduce a business to Arlo Technologies and ask about referral eligibility before sharing a link.',
   alternates: {
     canonical: 'https://arlotechnologies.in/referral-program',
   },

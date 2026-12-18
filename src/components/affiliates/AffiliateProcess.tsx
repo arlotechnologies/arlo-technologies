@@ -96,7 +96,7 @@ const AffiliateProcess = () => {
             </RevealAnimation>
             <RevealAnimation delay={0.3}>
               <p className="text-secondary/80 dark:text-accent/80 text-base md:text-lg leading-relaxed">
-                A structured process from initial application to transparent commission settlement.
+                What to send in your inquiry and what to confirm before you share a link.
               </p>
             </RevealAnimation>
           </div>

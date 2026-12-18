@@ -50,12 +50,12 @@ const FeaturedResearch = () => {
           </RevealAnimation>
           <RevealAnimation delay={0.2}>
             <h2 className="text-heading-4 sm:text-heading-3 md:text-heading-2 font-normal">
-              Featured Research
+              Featured technical guides
             </h2>
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
             <p className="text-secondary/80 dark:text-accent/80 text-base sm:text-lg leading-relaxed max-w-[700px] mx-auto">
-              In-depth research guides and technical frameworks crafted by our engineering and product teams.
+              Start with a practical guide matched to the decision you need to make.
             </p>
           </RevealAnimation>
         </div>
@@ -89,7 +89,7 @@ const FeaturedResearch = () => {
                     <LinkButton
                       href={`/whitepaper/${item.slug}`}
                       className="btn btn-primary hover:btn-secondary dark:hover:btn-accent btn-sm w-full sm:w-auto">
-                      Read Whitepaper
+                      Read the guide
                     </LinkButton>
                   </div>
                 </div>

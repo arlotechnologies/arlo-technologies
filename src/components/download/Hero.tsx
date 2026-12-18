@@ -7,6 +7,7 @@ const Hero = () => {
         <RevealAnimation delay={0.1} instant>
           <h1 className="text-center font-normal">Downloads and web apps</h1>
         </RevealAnimation>
+        <p className="mx-auto mt-4 max-w-[640px] text-center">Choose a downloadable preview or open a product in your browser. Check release notes for device requirements and known limitations.</p>
       </div>
     </section>
   );

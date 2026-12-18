@@ -29,6 +29,20 @@ paperLink: '#'
 
 # From Automation to Connected Workflows
 
-Automating repetitive tasks is often the first step toward modernizing business operations. However, when individual automations are implemented without cohesive architecture, organizations end up with fragile, unmonitored scripts that break quietly.
+A connected workflow carries a task across tools without losing who owns it or what still needs doing. Moving data alone is not the same as finishing a task.
 
-This whitepaper provides founders, product managers, and operations leaders with a practical framework for mapping business processes, designing resilient multi-platform integrations, and measuring real business impact.
+## Draw the handoffs
+
+For a new enquiry, identify the event that starts the task, the record created, and who is responsible for the response. Pick one system as the authoritative source for each important field.
+
+## Handle ordinary exceptions first
+
+Write down what happens to incomplete records, duplicates, and jobs whose destination is unavailable. Keep a stable reference for each request and require review when records disagree.
+
+## Pilot and measure
+
+Run a small batch alongside the existing manual process. Compare records created, useful responses, errors, and time spent cleaning up. Only replace the old process when the new owner can see, retry, and resolve exceptions.
+
+## A useful first step
+
+A meaningful pilot is a contact form that creates one lead and shows a visible pending or failed state if it cannot complete the handoff.

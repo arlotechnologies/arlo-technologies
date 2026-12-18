@@ -1,3 +1,4 @@
+import { productOverviews } from '@/data/productOverviews';
 import SamrakshaLanding from '@/components/products/SamrakshaLanding';
 import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
@@ -5,16 +6,14 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   ...defaultMetadata,
   title: 'Samraksha – Your Documents. Your Privacy. Your Control. | Arlo Technologies',
-  description:
-    'Samraksha is a secure digital vault web application developed by Arlo Technologies to store, organize, and manage important documents in one centralized space.',
+  description: productOverviews['samraksha'].summary,
   alternates: {
     canonical: 'https://arlotechnologies.in/products/samraksha',
   },
   openGraph: {
     ...defaultMetadata.openGraph,
     title: 'Samraksha | Arlo Technologies',
-    description:
-      'A smarter way to secure what matters. Store, organize, and manage essential personal and professional documents in one centralized digital vault.',
+    description: productOverviews['samraksha'].summary,
     url: 'https://arlotechnologies.in/products/samraksha',
   },
 };

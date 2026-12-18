@@ -28,7 +28,20 @@ paperLink: '#'
 
 # From onboarding to advocacy
 
-The journey from first-time user to product advocate is central to SaaS success.  
-Companies that prioritize ongoing engagement and reinforcement of value see higher adoption, stronger retention, and more organic referrals.
+Effective onboarding gets people to an outcome they came for. Long-term engagement works best when it follows useful progress, not a fixed number of messages.
 
-By combining automated onboarding flows, behavioral insights, and community-driven incentives, SaaS teams can build predictable paths that transform users into long-term champions.
+## Define a useful first outcome
+
+A reporting application might give a new user one understandable view of their own information. Separate required setup from optional profile details and show why each requested step matters.
+
+## Guide by progress
+
+Offer examples or a next step based on what the user has completed. Allow dismissals and do not treat a tutorial view as completion. Keep the user’s settings and permissions distinct from an invitation to buy or share.
+
+## Ask for feedback at the right time
+
+Invite feedback after the person has tried the main task. Ask where effort was higher than expected. Do not fill in testimonials or outcomes on their behalf; obtain permission before sharing any feedback publicly.
+
+## A useful first step
+
+Walk through onboarding with an empty account and ask what a new user can actually accomplish without team help.

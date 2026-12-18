@@ -1,23 +1,53 @@
-import Integration from '@/components/integration/Integration';
-import CTA from '@/components/features/CTA';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import ServiceEditorialPage from '@/components/services/ServiceEditorialPage';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/integration' },
-  ...defaultMetadata,
-  title: 'Integrations & Technology Stack || Arlo Technologies',
-  description:
-    'Explore the website builders, CMS platforms, design tools, e-commerce, AI APIs, databases, and infrastructure tools supported by Arlo Technologies.',
-};
+export const metadata = generateMetadata(
+  'Software Integrations & Data Flows | Arlo Technologies',
+  'Plan how existing tools exchange records and events, with validation, permissions, retries, and handoff.',
+  '/integration',
+);
 
-const page = () => {
+const sections = [
+  {
+    title: 'Connect a website or store',
+    description: 'Define what should happen when someone submits a form, places an order, or completes a payment. The existing platform determines what its API, events, or exports can provide.',
+    details: ['Identify the source of truth for customers, orders, and status.', 'Test cancellation and duplicate-event handling as well as the happy path.'],
+  },
+  {
+    title: 'Share records between business tools',
+    description: 'Agree which tool can edit each field and how changes move to the other system. This matters when different staff use different tools to manage the same record.',
+    details: ['Map IDs, required fields, missing values, and conflicts.', 'Decide if changes need to move immediately or in batches.'],
+  },
+  {
+    title: 'Route a workflow through automation',
+    description: 'Connect an intake point to a queue for the next task. Use rules where they are reliable; when text needs interpretation, make the uncertain cases easy to review.',
+    details: ['Define what information the automation can access.', 'Keep a record of failures and give an owner a way to handle them.'],
+  },
+  {
+    title: 'Protect the rollout and handoff',
+    description: 'Review vendor access, limits, test environments and any approved third-party costs before committing to a delivery plan. Document who owns credentials and maintenance after release.',
+    details: ['Use test records and least-privilege access where the vendor supports it.', 'Agree an error-handling, replay, and rollback plan before switching traffic.'],
+    link: { href: '/services/cloud-integration', label: 'Explore the architecture and integration service' },
+  },
+];
+
+export default function IntegrationPage() {
   return (
-    <main className="bg-background-3 dark:bg-background-7">
-      <Integration />
-      <CTA />
-    </main>
+    <ServiceEditorialPage
+      eyebrow="Integrations"
+      title="Make your existing tools work together"
+      introduction="Whether you need to move one record or coordinate several systems, start by defining what moves, who owns it, and what happens when a connection fails. We’ll review vendor capabilities and access before proposing an approach."
+      sectionsTitle="Common integration projects"
+      sections={sections}
+      processTitle="What we need to assess a connection"
+      steps={[
+        'Name the source and target tools, the event that starts the work, and the team responsible for each system.',
+        'Share one representative record or workflow with sensitive details removed, plus any required update frequency.',
+        'Check available APIs, events, exports, test accounts, and limits before agreeing to a build.',
+      ]}
+      ctaTitle="Tell us what needs to move"
+      ctaDescription="Send the tools you use and a plain-language example: when a paid order arrives, create a fulfillment task for the operations team. Don’t send API keys, credentials, or live personal data."
+      ctaLabel="Discuss an integration"
+    />
   );
-};
-
-export default page;
+}

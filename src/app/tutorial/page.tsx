@@ -20,6 +20,36 @@ const guideSlugs = [
   'ui-vs-ux-why-great-digital-products-need-both',
 ];
 
+const exercises = [
+  {
+    title: 'Test one journey on your website',
+    reference: 'building-a-website-that-does-more-than-look-good',
+    steps: [
+      'Pick a task such as sending an enquiry and start from the page a visitor actually lands on.',
+      'Try the task on a narrow screen and using only the keyboard. Check that fields and errors are understandable.',
+      'Confirm the enquiry arrived at its intended destination. Record the first point where a visitor could get stuck.',
+    ],
+  },
+  {
+    title: 'Map a workflow before automating it',
+    reference: 'from-repetitive-tasks-to-intelligent-automation',
+    steps: [
+      'Write down what triggers the workflow, what information comes in, and how you know the job is finished.',
+      'Mark decisions as either a fixed rule or a judgement call. Decide who handles the exceptions.',
+      'Test one low-risk example and one failed input before connecting live data or approving writes.',
+    ],
+  },
+  {
+    title: 'Define a metric a team can act on',
+    reference: 'turning-business-data-into-better-decisions',
+    steps: [
+      'Choose a decision first, such as whether to shorten an enquiry form.',
+      'Define the event, the group of visitors, and the time window. Document what counts as a successful submission.',
+      'Record a baseline and change one thing. Review the result alongside actual enquiry quality.',
+    ],
+  },
+];
+
 export default function TutorialPage() {
   const guides = guideSlugs
     .map((slug) => blogContentProvider.getArticleBySlug(slug))
@@ -33,7 +63,22 @@ export default function TutorialPage() {
           <h1 id="guides-title">Practical engineering guides</h1>
           <p className="text-lg">Start with written guides from the Arlo Journal. Each one focuses on a decision or task you can apply to a real project.</p>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <section className="mt-10 space-y-5" aria-labelledby="guide-exercises-title">
+          <h2 id="guide-exercises-title" className="text-heading-4">Three exercises to try on your own project</h2>
+          <div className="grid gap-5 lg:grid-cols-3">
+            {exercises.map((exercise) => (
+              <article key={exercise.reference} className="space-y-4 rounded-2xl border border-stroke-1 p-6 dark:border-stroke-7">
+                <h3 className="text-heading-6">{exercise.title}</h3>
+                <ol className="list-decimal space-y-2 pl-5">
+                  {exercise.steps.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+                <Link className="inline-block underline underline-offset-4" href={`/blog/${exercise.reference}`}>Read the guide: {exercise.title.toLowerCase()}</Link>
+              </article>
+            ))}
+          </div>
+        </section>
+        <h2 className="mt-14 text-heading-4">Read a full guide</h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {guides.map((article) => <BlogCard key={article.id} article={article} />)}
         </div>
         <Link href="/blog" className="btn btn-primary btn-md mt-10">Browse all articles</Link>
