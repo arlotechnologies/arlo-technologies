@@ -12,19 +12,19 @@ const sections = [
     title: 'Route inquiries to the right team',
     description: 'Illustrative example: a growing business receives forms in a shared inbox, where repeat inquiries and unassigned requests are easy to miss.',
     details: ['Build: collect essential fields, identify possible duplicates, and suggest an owner.', 'Check: an incomplete submission still appears for review, and a staff member can correct the routing.'],
-    link: { href: '/case-study/business-process-automation-ai-agents', label: 'Read the workflow automation case study' },
+    link: { href: '/whitepaper/from-automation-to-connected-workflows', label: 'Read the connected workflows guide' },
   },
   {
     title: 'Help customers find what they need',
     description: 'Illustrative example: an online store has a growing catalog, but a visitor on a phone struggles to filter products or see what’s available.',
     details: ['Build: organize categories, product information and filters around common shopping tasks.', 'Check: shoppers can find, compare, and reach the next step without losing their place.'],
-    link: { href: '/case-study/ecommerce-website-product-discovery', label: 'Read the product discovery case study' },
+    link: { href: '/case-study/raveena-sarees', label: 'See the Raveena Sarees storefront profile' },
   },
   {
     title: 'Give customers a way to check status',
     description: 'Illustrative example: people send support emails to ask the same questions about the status of their requests.',
     details: ['Build: show the last update and next action for each request; offer an easy way to contact staff.', 'Check: users can only see their own requests, and overdue requests stay visible to the team.'],
-    link: { href: '/case-study/customer-self-service-portal', label: 'Read the self-service portal case study' },
+    link: { href: '/whitepaper/automating-customer-support-with-ai', label: 'Read the customer support automation guide' },
   },
   {
     title: 'Turn weekly exports into a useful report',
