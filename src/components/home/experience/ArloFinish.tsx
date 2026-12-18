@@ -1,5 +1,6 @@
 "use client";
 
+import HeadingAccent from "./HeadingAccent";
 import Link from "next/link";
 import { type PointerEvent, useState } from "react";
 import { StatementOrbit } from "./ArloDecorativeMotion";
@@ -60,7 +61,7 @@ export function StatementCTA() {
       <StatementOrbit />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>Where to start</p>
-        <h2 id="arlo-statement">Where does work get stuck?</h2>
+        <h2 id="arlo-statement" data-arlo-display-heading>Where does work get <HeadingAccent>stuck?</HeadingAccent></h2>
         <p className={styles.intro}>Tell us where a request is missed, repeated, or handed off without an owner. We’ll start by looking at that workflow.</p>
         <Link className={styles.cta} href="/contact-us#contact-form">
           Discuss a workflow <span aria-hidden="true">↗</span>

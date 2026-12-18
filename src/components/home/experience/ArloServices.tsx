@@ -1,5 +1,6 @@
 'use client';
 
+import HeadingAccent from './HeadingAccent';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
@@ -29,7 +30,7 @@ export default function ArloServices() {
     <section id="services" className={s.section} aria-labelledby="arlo-services-title">
       <div className={s.stage}>
         <header className={s.header}>
-          <div><p className={s.label}>Engineering services / 01–05</p><h2 id="arlo-services-title">Build around the workflow.</h2></div>
+          <div><p className={s.label}>Engineering services / 01–05</p><h2 id="arlo-services-title" data-arlo-display-heading>What we <HeadingAccent>do</HeadingAccent></h2></div>
           <p>Need to connect your inbox, business data, or internal tools? We help scope agent workflows, build software, and integrate it with the systems your team already uses.</p>
         </header>
         <div id="arlo-services-panels" className={s.frame} ref={frame}>

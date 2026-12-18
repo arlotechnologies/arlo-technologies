@@ -1,3 +1,4 @@
+import HeadingAccent from './HeadingAccent';
 import { productOverviews } from '@/data/productOverviews';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -21,7 +22,7 @@ export default function ArloProducts() {
       <div className={styles.frame}>
         <div className={styles.index}>
           <span className={styles.kicker}>Arlo products</span>
-          <h2 id="arlo-products-title">The Arlo ecosystem</h2>
+          <h2 id="arlo-products-title" data-arlo-display-heading>The Arlo <HeadingAccent>ecosystem</HeadingAccent></h2>
           <p>Sandesh AI and Sampark AI are where we’re starting with business workflows. Arlo’s other products focus on identity, personal messaging, and document organization. See each product page for availability.</p>
           <nav aria-label="Jump to a product" className={styles.navigation}>
             <ol>

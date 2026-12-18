@@ -225,3 +225,5 @@
   .statement:hover { background-image:radial-gradient(ellipse at 50% 115%,#3f60dc,#172357 40%,#080d21 74%); }
   .statement .cta:hover { background:#dce7ff; }
 }
+
+.statement { --arlo-heading-accent: #b3cdff; }

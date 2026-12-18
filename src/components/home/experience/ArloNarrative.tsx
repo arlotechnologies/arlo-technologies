@@ -1,3 +1,4 @@
+import HeadingAccent from './HeadingAccent';
 import Image from 'next/image';
 import Link from 'next/link';
 import s from './ArloNarrative.module.css';
@@ -11,7 +12,7 @@ export function MissionSection() {
         <p className={s.label}>Purpose and direction</p>
         <div className={s.split}>
           <div>
-            <h2 id="arlo-mission-title" className={`${s.display} ${s.revealWords}`}><span>Put AI to work</span>{' '}<em>where work gets stuck.</em></h2>
+            <h2 id="arlo-mission-title" data-arlo-display-heading className={`${s.display} ${s.revealWords}`}><span>Put AI to <HeadingAccent>work</HeadingAccent></span>{' '}<span>where work gets stuck.</span></h2>
             <Link href="/about" className={s.link}>About Arlo <span aria-hidden="true">↗</span></Link>
           </div>
           <div className={s.principles}>
@@ -33,7 +34,7 @@ export function ParallaxSection() {
       </div>
       <div className={s.wrap}>
         <p className={s.label}>The engineering perspective</p>
-        <h2 id="arlo-parallax-title" className={s.display}>A conversation is <em>only the start.</em></h2>
+        <h2 id="arlo-parallax-title" data-arlo-display-heading className={s.display}>A conversation is only the <HeadingAccent>start.</HeadingAccent></h2>
         <p className={s.filmText}>The value is in what happens next.</p>
       </div>
     </section>
@@ -53,7 +54,7 @@ export function InnovationSection() {
       <div className={s.wrap}>
         <p className={s.label}>The disciplines</p>
         <div className={s.split}>
-          <h2 id="arlo-innovation-title" className={s.display}>Give agents <em>a clear job.</em></h2>
+          <h2 id="arlo-innovation-title" data-arlo-display-heading className={s.display}>Give agents a clear <HeadingAccent>job.</HeadingAccent></h2>
           <p>Decide what the agent should do, what it needs to know, and when a person should take over.</p>
         </div>
         <div className={s.bento}>

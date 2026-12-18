@@ -1,0 +1,30 @@
+@font-face {
+  font-family: 'Arlo Playball';
+  src: url('/fonts/arlo-playball-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.accent {
+  display: inline-block;
+  color: var(--arlo-heading-accent, #1853c7);
+  -webkit-text-fill-color: var(--arlo-heading-accent, #1853c7);
+  font-family: 'Arlo Playball', Georgia, serif;
+  font-size: 1.11em;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: 0;
+  line-height: .92;
+  white-space: nowrap;
+  margin-inline-start: .025em;
+  padding-inline-end: .065em;
+}
+
+@media (forced-colors: active) {
+  .accent {
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}

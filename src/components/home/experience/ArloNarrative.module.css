@@ -74,3 +74,5 @@
   .halo { right:50%; top:7%; width:min(82vw,26rem); translate:50% 0; }
   .film .scrim { background:linear-gradient(0deg,#06091dea 8%,#070b2455 63%,transparent); }
 }
+
+.film { --arlo-heading-accent: #a7c7ff; }
