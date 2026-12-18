@@ -1,7 +1,6 @@
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import { cn } from '@/utils/cn';
-import CTACheckList from './CTACheckList';
-import CtaInputForm from './CtaInputForm';
+import Link from 'next/link';
 
 interface CTAProps {
   className?: string;
@@ -16,6 +15,7 @@ interface CTAProps {
   headingClass?: string;
   listTextClass?: string;
   inputFieldClass?: string;
+  href?: string;
   checkListVariant?: 'default' | 'gray';
 }
 
@@ -30,14 +30,12 @@ const CTA = ({
   badgeText,
   descriptionClass,
   headingClass,
-  listTextClass,
-  inputFieldClass,
-  checkListVariant = 'default',
+  href = '/contact-us#contact-form',
 }: CTAProps) => {
   return (
     <section className={cn('py-[50px] md:py-20 lg:py-28', className)} aria-label="cta section">
       <div className="main-container">
-        <div className="xl :gap-0 flex flex-col items-center justify-between gap-8 xl:flex-row">
+        <div className="xl:gap-0 flex flex-col items-center justify-between gap-8 xl:flex-row">
           <div className="mx-3 max-w-[649px] space-y-3 text-center sm:mx-0 md:w-full xl:text-left">
             {badgeText && (
               <RevealAnimation delay={0.3}>
@@ -59,29 +57,11 @@ const CTA = ({
               </RevealAnimation>
             </div>
           </div>
-          {/* newsletter form  */}
-          <div
-            className={cn(
-              'w-full max-w-[562px] space-y-6 lg:pl-9 xl:pl-[96px]',
-              badgeText && 'mt-[40px] space-y-6 lg:mt-[67px]',
-            )}>
-            <CtaInputForm btnClass={btnClass} ctaBtnText={ctaBtnText} inputFieldClass={inputFieldClass} />
-            <CTACheckList
-              className="gap-x-4 gap-y-5 sm:gap-x-6 sm:gap-y-0 xl:justify-start"
-              ctaCheckListData={[
-                {
-                  id: '1',
-                  text: 'No credit card required',
-                },
-                {
-                  id: '2',
-                  text: '14-Day free trial',
-                },
-              ]}
-              listTextClass={listTextClass}
-              checkListVariant={checkListVariant}
-            />
-          </div>
+          <RevealAnimation delay={0.4}>
+            <Link href={href} className={cn('btn btn-md btn-primary shrink-0 hover:btn-secondary dark:hover:btn-accent', btnClass)}>
+              {ctaBtnText && ctaBtnText.toLowerCase() !== 'get started' ? ctaBtnText : 'Contact Arlo Technologies'}
+            </Link>
+          </RevealAnimation>
         </div>
       </div>
     </section>

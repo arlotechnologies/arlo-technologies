@@ -8,8 +8,8 @@ export function getR2WebBgUrl(filename: string): string {
 export const webBgAssets = {
   // Futuristic AI & 3D Art
   futuristicRobot: getR2WebBgUrl('Futuristic Humanoid Robot.png'),
-  futuristicPortrait: getR2WebBgUrl('Futuristic Portrait.png'),
-  futuristicPrism: getR2WebBgUrl('Futuristic Prism Art.png'),
+  futuristicPortrait: '/images/arlo-editorial/v2/section/about.webp',
+  futuristicPrism: '/images/arlo-editorial/v1/service-ui-ux.webp',
   futuristicPrismAlt: getR2WebBgUrl('Futuristic Prism Art (1).png'),
   file9a18: getR2WebBgUrl('file_000000009a1882118e2c24ee70d92682.png'),
   fileC6f0: getR2WebBgUrl('file_00000000c6f082118953de0089ea83ba.png'),
@@ -19,8 +19,8 @@ export const webBgAssets = {
   godrays: getR2WebBgUrl('Godrays - 01.jpg'),
   heroGradient: getR2WebBgUrl('Hero Gradient V3 - 37 (2).png'),
   blackWhiteMesh: getR2WebBgUrl('44-white-and-black-mesh.jpg'),
-  starryNight: getR2WebBgUrl('46-starry-night-soft-gradient.jpg'),
-  fractalStripes: getR2WebBgUrl('47-fractal-phantom-gradient-stripes.jpg'),
+  starryNight: '/images/arlo-editorial/v1/service-mobile-security.webp',
+  fractalStripes: '/images/arlo-editorial/v2/section/about.webp',
 
   // Modern Photography & Digital Concept Visuals
   cottonbro: getR2WebBgUrl('pexels-cottonbro-6153354.jpg'),

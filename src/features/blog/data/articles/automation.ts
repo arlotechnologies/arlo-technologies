@@ -34,7 +34,7 @@ export const automationArticles: Article[] = [
     content: `
 ## The Illusion of Automation
 
-Every growing business eventually reaches a point where knowledge workers spend 30% to 50% of their working hours on "digital clerical work": copying data from emails into spreadsheets, generating PDF invoices, forwarding customer inquiries, or updating CRM statuses.
+Growing teams often spend part of the day on digital clerical work: copying data from emails into spreadsheets, generating PDF invoices, forwarding customer inquiries, or updating CRM statuses.
 
 The natural reaction is to adopt automation tools. However, many automation projects fail to deliver promised efficiency. 
 
@@ -137,7 +137,7 @@ When a potential client submits an inquiry form:
 * The lead is instantly assigned to the most relevant account executive based on industry specialization or timezone availability.
 
 ### 2. Time-Sensitive Response Workflows
-Studies consistently demonstrate that contacting an inbound lead within five minutes increases qualification rates by up to 300% compared to waiting an hour:
+Aim to acknowledge inquiries promptly and track what response timing means for your own follow-up process:
 * Automated confirmation emails or WhatsApp updates confirm receipt instantly.
 * A calendar booking link allows high-intent prospects to reserve a discovery conversation immediately without email ping-pong.
 
@@ -311,7 +311,7 @@ Every document modification should record:
 
 ### 5. Structured Retention & Deletion Policies
 Keeping data forever is not an asset—it is a legal liability:
-* Define statutory retention periods (e.g. retain tax and accounting records for 7 years; delete prospective candidate resumes after 12 months).
+* Define retention schedules by record type and jurisdiction with the people responsible for legal and privacy compliance.
 * Implement automated lifecycle deletion rules to minimize organizational exposure during legal discovery or security breaches.
 
 ---

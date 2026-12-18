@@ -51,8 +51,8 @@ export const sitemapCategories: SitemapCategory[] = [
         id: 'careers',
         name: 'Careers',
         href: '/career',
-        description: 'Open opportunities, remote culture, engineering values, and life at Arlo Technologies for builders and problem-solvers.',
-        badge: 'Hiring',
+        description: 'Current job and internship openings, when applications are open.',
+        badge: 'Careers',
         keywords: ['career', 'careers', 'jobs', 'hiring', 'openings', 'culture', 'work with us'],
       },
       {
@@ -72,14 +72,6 @@ export const sitemapCategories: SitemapCategory[] = [
         keywords: ['selected work', 'work', 'portfolio', 'projects', 'clients', 'case studies'],
       },
       {
-        id: 'success-stories',
-        name: 'Success Stories',
-        href: '/success-stories',
-        description: 'Real businesses, bold ideas, and meaningful progress created through long-term technical partnerships with Arlo.',
-        badge: 'Impact',
-        keywords: ['success stories', 'stories', 'testimonials', 'client results', 'partnerships', 'outcomes'],
-      },
-      {
         id: 'contact-us',
         name: 'Contact Us',
         href: '/contact-us',
@@ -96,6 +88,14 @@ export const sitemapCategories: SitemapCategory[] = [
     description:
       'Engineered products, intelligent services, and modular components designed to scale business operations and software velocity.',
     items: [
+      {
+        id: 'product-catalog',
+        name: 'Products',
+        href: '/products',
+        description: 'Explore Arlo Technologies products for identity, messaging, document storage, and business workflows.',
+        badge: 'Catalog',
+        keywords: ['products', 'apps', 'software', 'catalog'],
+      },
       {
         id: 'sanraksha',
         name: 'Sanraksha Document Vault',
@@ -140,7 +140,7 @@ export const sitemapCategories: SitemapCategory[] = [
         id: 'analytics',
         name: 'Analytics',
         href: '/analytics',
-        description: 'Real-time telemetry, user behavior metrics, performance analytics, and reporting dashboards for data-driven teams.',
+        description: 'Analytics and reporting capabilities for client projects.',
         badge: 'Insights',
         keywords: ['analytics', 'metrics', 'insights', 'dashboards', 'telemetry', 'reporting', 'data'],
       },

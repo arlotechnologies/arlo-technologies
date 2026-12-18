@@ -26,10 +26,10 @@ const products: ProductItem[] = [
     name: 'Arlo Auth',
     tagline: 'Authentication simplified. Security amplified.',
     category: 'Authentication as a Service · Identity',
-    availability: 'Developer SaaS',
+    availability: 'Contact for availability',
     description:
-      'Customer authentication and identity management platform with email OTP verification, TOTP MFA, Google & GitHub OAuth, and Auth Studio.',
-    highlights: ['Email OTP & Passwords', 'TOTP MFA (AAL2)', 'Google & GitHub OAuth', 'Arlo Auth Studio'],
+      "Arlo Technologies' authentication and identity project. Ask about current access and integration options.",
+    highlights: ['Authentication', 'Identity management'],
     href: '/products/arlo-auth',
     ctaLabel: 'View Arlo Auth',
     badgeClass: 'badge-primary',
@@ -56,7 +56,7 @@ const products: ProductItem[] = [
     name: 'Samraksha',
     tagline: 'Your Documents. Your Privacy. Your Control.',
     category: 'Digital Security · Personal Digital Vault',
-    availability: 'Web Application',
+    availability: 'Contact for availability',
     description:
       'A secure digital vault designed to help individuals store, organize and manage important documents in one centralized digital space.',
     highlights: ['Secure Document Storage', 'Smart Organization', 'Document Preview & Search', 'Expiry Management'],
@@ -86,7 +86,7 @@ const products: ProductItem[] = [
     name: 'Sampark AI',
     tagline: 'Conversations That Drive Business.',
     category: 'Artificial Intelligence · WhatsApp Automation',
-    availability: 'WhatsApp Platform',
+    availability: 'Contact for availability',
     description:
       'An AI-powered WhatsApp business automation platform to automate customer support, assist sales, and streamline business workflows.',
     highlights: ['WhatsApp AI Assistant', 'Automated Support', 'Sales Assistance', 'Follow-Up Workflows'],

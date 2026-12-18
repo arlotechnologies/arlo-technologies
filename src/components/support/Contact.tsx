@@ -7,7 +7,7 @@ import Link from 'next/link';
 import RevealAnimation from '../animation/RevealAnimation';
 import { submitForm } from '@/lib/forms/submit';
 
-const Contact = () => {
+const Contact = ({ formsAvailable }: { formsAvailable: boolean }) => {
   const [submitted, setSubmitted] = useState(false);
 
   const [error, setError] = useState('');
@@ -61,12 +61,18 @@ const Contact = () => {
           </div>
           <div className="col-span-12 lg:col-span-6">
             <RevealAnimation delay={0.5}>
-              <form onSubmit={handleSubmit} className="dark:bg-background-8 rounded-[20px] bg-white p-6 lg:p-[42px]">
+              {!formsAvailable ? (
+                <div className="dark:bg-background-8 rounded-[20px] bg-white p-6 lg:p-[42px] space-y-5">
+                  <h3 className="text-heading-5">Contact support</h3>
+                  <p>Tell us which Arlo product or service you’re using, what happened, and what you expected. Don’t include passwords or payment details.</p>
+                  <a href="mailto:contact@arlotechnologies.in?subject=Arlo%20support" className="btn btn-md btn-primary hover:btn-secondary dark:btn-accent">Email Arlo support</a>
+                </div>
+              ) : <form onSubmit={handleSubmit} className="dark:bg-background-8 rounded-[20px] bg-white p-6 lg:p-[42px]">
                 {submitted && (
                   <div className="mb-6 rounded-xl border border-primary/30 bg-primary/10 p-4 text-tagline-2 text-secondary dark:text-accent">
                     <p className="font-semibold">Support request received.</p>
                     <p className="mt-1 text-sm text-secondary/80 dark:text-accent/80">
-                      Our team will get back to you shortly. For anything urgent, reach out via our{' '}
+                      For anything urgent, reach out via our{' '}
                       <Link href="/contact-us" className="text-primary-500 underline font-medium">
                         Contact Us
                       </Link>{' '}
@@ -140,7 +146,7 @@ const Contact = () => {
                   className="btn btn-md btn-secondary hover:btn-primary dark:btn-accent w-full first-letter:uppercase before:content-none cursor-pointer">
                   Submit Support Request
                 </button>
-              </form>
+              </form>}
             </RevealAnimation>
           </div>
         </div>

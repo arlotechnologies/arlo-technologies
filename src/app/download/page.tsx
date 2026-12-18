@@ -4,8 +4,9 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/download' },
   ...defaultMetadata,
-  title: 'Download - Creative Portfolio || Arlo Technologies',
+  title: 'Downloads and web apps || Arlo Technologies',
 };
 
 const page = () => {

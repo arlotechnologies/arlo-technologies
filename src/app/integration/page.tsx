@@ -4,6 +4,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/integration' },
   ...defaultMetadata,
   title: 'Integrations & Technology Stack || Arlo Technologies',
   description:

@@ -65,7 +65,7 @@ const timelineOptions = [
   'Not sure yet',
 ];
 
-const ContactInfo = () => {
+const ContactInfo = ({ formsAvailable }: { formsAvailable: boolean }) => {
   const [formData, setFormData] = useState({
     fullname: '',
     email: '',
@@ -195,16 +195,21 @@ const ContactInfo = () => {
                   <div className="mb-8 space-y-2">
                   <h2 className="text-heading-4 sm:text-heading-3 font-normal">Tell Us What You Have in Mind.</h2>
                   <p className="text-secondary/70 dark:text-accent/70 text-tagline-1">
-                    Share a few details about your project or inquiry. Our team will get back to you within 1–2 business days.
+                    Share what you’re building, the timeline you have in mind, and where you need help.
                   </p>
                 </div>
 
-                {formSubmitted ? (
+                {!formsAvailable ? (
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a href="mailto:contact@arlotechnologies.in" className="btn btn-md btn-primary hover:btn-secondary dark:btn-accent">Email us about your project</a>
+                    <a href="tel:+919494900475" className="btn btn-md btn-outline-secondary dark:btn-outline-accent">Call Arlo</a>
+                  </div>
+                ) : formSubmitted ? (
                   <div className="rounded-2xl bg-primary-50 dark:bg-background-5 p-8 text-center space-y-4 border border-stroke-3 dark:border-stroke-7">
-                    <span className="badge badge-green !normal-case text-sm">Message Sent</span>
+                    <span className="badge badge-green !normal-case text-sm">Enquiry Received</span>
                     <h3 className="text-heading-4 font-normal">Thank you for reaching out.</h3>
                     <p className="text-secondary/80 dark:text-accent/80 text-tagline-1 max-w-[560px] mx-auto">
-                      Your enquiry has been received by the Arlo Technologies team. We will review your project requirements and respond to your work email (<strong className="font-semibold text-secondary dark:text-accent">{formData.email}</strong>) within 1–2 business days.
+                      Your enquiry has been saved. The email address on your submission is <strong className="font-semibold text-secondary dark:text-accent">{formData.email}</strong>. For urgent requests, use the direct contact details above.
                     </p>
                     <div className="pt-2">
                       <button
@@ -219,7 +224,8 @@ const ContactInfo = () => {
                   <form onSubmit={handleSubmit} className="space-y-6" aria-busy={submitting}>
                     {submitError && (
                       <p role="alert" className="text-tagline-2 font-medium text-red-500">
-                        {submitError}
+                        {submitError}{' '}
+                        <a href="mailto:contact@arlotechnologies.in" className="underline">Email us instead</a>.
                       </p>
                     )}
 

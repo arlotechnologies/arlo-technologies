@@ -13,7 +13,14 @@ export const allArticles: Article[] = [
   ...productStrategyArticles,
 ].map((article) => {
   const art = editorialArtwork('blog', article.slug);
-  return art ? { ...article, coverImage: art.src, coverImageAlt: art.alt } : article;
+  return {
+    ...article,
+    ...(art && { coverImage: art.src, coverImageAlt: art.alt }),
+    authorId: 'arlo-journal',
+    authorName: 'Arlo Journal',
+    authorRole: 'Arlo Technologies',
+    authorAvatar: '/favicon.ico',
+  };
 });
 
 // Helper mapping for categories

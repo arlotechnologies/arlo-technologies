@@ -3,11 +3,15 @@
 import { useMobileMenuContext } from '@/context/MobileMenuContext';
 
 const MobileMenuButton = () => {
-  const { openMenu } = useMobileMenuContext();
+  const { openMenu, isOpen } = useMobileMenuContext();
 
   return (
     <div className="block xl:hidden">
       <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="mobile-primary-navigation"
+        aria-expanded={isOpen}
         onClick={openMenu}
         className="bg-background-4 dark:bg-background-6 flex size-12 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full transition-all duration-200 hover:scale-105"
         aria-label="Open mobile menu">

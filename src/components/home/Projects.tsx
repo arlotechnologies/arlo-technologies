@@ -42,9 +42,9 @@ const flagshipSolutions = [
     name: 'Curated Works & Creative Portfolio',
     category: 'Client Solutions',
     description:
-      'Our complete showcase of delivered client storefronts, live web platforms, and bespoke digital experiences crafted for ambitious consumer and B2B brands.',
+      'A selection of client storefronts, business websites, and digital platforms designed by Arlo Technologies.',
     href: '/portfolio',
-    linkLabel: 'View 36+ Works',
+    linkLabel: 'View Selected Work',
     thumbnail: "/images/arlo-editorial/v1/client-raveena-sarees-1440.webp",
     badge: 'Portfolio Showcase',
   },

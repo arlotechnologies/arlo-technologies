@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     'Good Connections Deserve Great Rewards. Introduce businesses and founders to Arlo Technologies and unlock rewards toward your subscription.',
   alternates: {
-    canonical: 'https://arlotechnologies.com/referral-program',
+    canonical: 'https://arlotechnologies.in/referral-program',
   },
 };
 

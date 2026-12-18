@@ -1,29 +1,23 @@
 import CareerCTA from '@/components/career/CareerCTA';
 import CareerDetailsBody from '@/components/career/CareerDetailsBody';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import getMarkDownContent from '@/utils/getMarkDownContent';
-import getMarkDownData from '@/utils/getMarkDownData';
-import { Metadata } from 'next';
+import { getOpenCareerPositions } from '@/utils/careerOpenings';
+import { generateMetadata as makeMetadata } from '@/utils/generateMetaData';
+import { notFound } from 'next/navigation';
 
-export async function generateStaticParams() {
-  const careers = getMarkDownData('src/data/career');
-  return careers.map((career) => ({
-    slug: career.slug,
-  }));
-}
+export const dynamic = 'force-dynamic';
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  const position = getMarkDownContent('src/data/career/', slug);
-  return {
-    ...defaultMetadata,
-    title: `${position?.data?.title || 'Internship Details'} — Careers || Arlo Technologies`,
-    description: position?.data?.shortDescription || defaultMetadata.description,
-  };
+  const position = getOpenCareerPositions().find((item) => item.slug === slug);
+  if (!position) notFound();
+  return makeMetadata(`${position.title} | Careers at Arlo Technologies`, position.shortDescription, `/career/${slug}`);
 }
 
-const CareerDetails = async ({ params }: { params: Promise<{ slug: string }> }) => {
-  const slug = (await params).slug;
+export default async function CareerDetails({ params }: Props) {
+  const { slug } = await params;
+  if (!getOpenCareerPositions().some((position) => position.slug === slug)) notFound();
 
   return (
     <main className="bg-background-3 dark:bg-background-7">
@@ -31,6 +25,4 @@ const CareerDetails = async ({ params }: { params: Promise<{ slug: string }> }) 
       <CareerCTA />
     </main>
   );
-};
-
-export default CareerDetails;
+}

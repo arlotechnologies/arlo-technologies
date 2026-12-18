@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { agencyServices, retiredServiceSlugs } from './src/data/agencyServices';
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -12,7 +13,24 @@ const nextConfig: NextConfig = {
   compress: true,
   reactStrictMode: true,
   experimental: {
-    optimizePackageImports: ['framer-motion', 'gsap', 'swiper', 'react-markdown'],
+    optimizePackageImports: ['framer-motion', 'gsap', 'react-markdown'],
+  },
+  async redirects() {
+    return [
+      { source: '/hero', destination: '/', permanent: true },
+      { source: '/changelog', destination: '/blog', permanent: true },
+      { source: '/projects', destination: '/case-study', permanent: true },
+      { source: '/customer', destination: '/case-study', permanent: true },
+      { source: '/success-stories', destination: '/case-study', permanent: true },
+      { source: '/testimonial', destination: '/portfolio', permanent: true },
+      ...agencyServices.map(({ slug }) => ({
+        source: `/our-services/${slug}`, destination: `/services/${slug}`, permanent: true,
+      })),
+      ...retiredServiceSlugs.flatMap((slug) => [
+        { source: `/services/${slug}`, destination: '/services', permanent: true },
+        { source: `/our-services/${slug}`, destination: '/services', permanent: true },
+      ]),
+    ];
   },
   async headers() {
     const immutable = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];

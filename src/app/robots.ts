@@ -1,3 +1,4 @@
+import { DEFAULT_URL } from '@/utils/generateMetaData';
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
@@ -7,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/'],
     },
-    sitemap: 'https://arlotechnologies.in/sitemap.xml',
+    sitemap: `${DEFAULT_URL}/sitemap.xml`,
   };
 }

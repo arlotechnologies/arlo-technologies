@@ -1,5 +1,7 @@
 /* eslint-disable no-console */
-import { createHash } from 'node:crypto';
+import { createHmac } from 'node:crypto';
+import { getOpenCareerPositions } from '@/utils/careerOpenings';
+import { readJsonObject, RequestBodyError } from '@/lib/http/read-json-object';
 import { NextRequest, NextResponse } from 'next/server';
 import { FORM_TYPES, FormType, limits, normalizers, schemas, tables } from '@/lib/forms/schemas';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -18,9 +20,9 @@ const clientIp = (req: NextRequest) =>
   req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown';
 
 /** Salted hash so abuse can be tracked without storing raw IP addresses. */
-const hashIp = (ip: string) =>
-  createHash('sha256')
-    .update(`${process.env.RATE_LIMIT_SALT ?? 'arlo-default-salt'}:${ip}`)
+const hashIp = (ip: string, salt: string) =>
+  createHmac('sha256', salt)
+    .update(ip)
     .digest('hex')
     .slice(0, 32);
 
@@ -30,9 +32,7 @@ const isSameOrigin = (req: NextRequest) => {
     return true; // non-browser clients; rate limiting still applies
   }
   try {
-    const originHost = new URL(origin).host;
-    const host = req.headers.get('x-forwarded-host') || req.headers.get('host');
-    return Boolean(host && originHost === host);
+    return new URL(origin).origin === req.nextUrl.origin;
   } catch {
     return false;
   }
@@ -50,24 +50,18 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ typ
   }
 
   const admin = createAdminClient();
-  if (!admin) {
-    return json({ ok: false, error: 'Form service is not configured yet. Please email us directly.' }, 503);
-  }
-
-  const lengthHeader = Number(req.headers.get('content-length') ?? 0);
-  if (lengthHeader > MAX_BODY_BYTES) {
-    return json({ ok: false, error: 'Request too large.' }, 413);
+  const rateLimitSalt = process.env.RATE_LIMIT_SALT?.trim();
+  if (!admin || !rateLimitSalt) {
+    return json({ ok: false, error: 'Online forms are temporarily unavailable. Please use the email address on our Contact page.' }, 503);
   }
 
   let raw: Record<string, unknown>;
   try {
-    const parsed = await req.json();
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      throw new Error('bad body');
-    }
-    raw = parsed as Record<string, unknown>;
-  } catch {
-    return json({ ok: false, error: 'Invalid request.' }, 400);
+    raw = await readJsonObject(req, MAX_BODY_BYTES);
+  } catch (error) {
+    const status = error instanceof RequestBodyError ? error.status : 400;
+    const detail = status === 413 ? 'Request too large.' : status === 415 ? 'Expected a JSON request.' : 'Invalid request.';
+    return json({ ok: false, error: detail }, status);
   }
 
   // Honeypot: bots fill the hidden "website" field. Pretend success, store nothing.
@@ -75,7 +69,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ typ
     return json({ ok: true });
   }
 
-  const ipHash = hashIp(clientIp(req));
+  const ipHash = hashIp(clientIp(req), rateLimitSalt);
   const [max, windowSeconds] = limits[formType];
   const { data: allowed, error: limitError } = await admin.rpc('check_rate_limit', {
     p_key: `${formType}:${ipHash}`,
@@ -83,10 +77,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ typ
     p_window_seconds: windowSeconds,
   });
   if (limitError) {
-    console.error('rate limit check failed', limitError.message);
+    console.error('Form rate-limit check failed', limitError.code);
     return json({ ok: false, error: 'Service temporarily unavailable.' }, 503);
   }
-  if (allowed === false) {
+  if (allowed !== true) {
     return json({ ok: false, error: 'Too many requests. Please try again later.' }, 429, {
       'Retry-After': String(windowSeconds),
     });
@@ -96,6 +90,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ typ
   if (!result.success) {
     const fields = Object.fromEntries(result.error.issues.map((i) => [String(i.path[0] ?? 'form'), i.message]));
     return json({ ok: false, error: 'Please check the highlighted fields.', fields }, 422);
+  }
+
+  if (formType === 'career') {
+    const position = 'position' in result.data ? result.data.position : null;
+    if (!position || !getOpenCareerPositions().some((opening) => opening.title === position)) {
+      return json({ ok: false, error: 'This position is not currently open.' }, 409);
+    }
   }
 
   // Attach the logged-in user when there is one (optional).
@@ -121,8 +122,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ typ
         { ...base, status: 'subscribed', unsubscribed_at: null, subscribed_at: new Date().toISOString() },
         { onConflict: 'email', ignoreDuplicates: false },
       );
-    if (error && error.code !== '23505') {
-      console.error('newsletter insert failed', error.message);
+    if (error) {
+      console.error('Newsletter write failed', error.code);
       return json({ ok: false, error: 'Could not subscribe. Please try again.' }, 500);
     }
     return json({ ok: true });
@@ -135,7 +136,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ typ
 
   const { error } = await admin.from(table).insert(row);
   if (error) {
-    console.error(`${formType} insert failed`, error.message);
+    console.error(`Form write failed: ${formType}`, error.code);
     return json({ ok: false, error: 'Could not save your submission. Please try again.' }, 500);
   }
 

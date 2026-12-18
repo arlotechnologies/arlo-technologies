@@ -1,9 +1,25 @@
-const rawApiUrl = (process.env.NEXT_PUBLIC_ARLO_API_URL || 'https://auth.arlotechnologies.in/api/v1').replace(/\/+$/, '');
+function httpsUrl(value: string | undefined): URL | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && !url.search && !url.hash ? url : null;
+  } catch {
+    return null;
+  }
+}
 
-export const ARLO_ORIGIN = rawApiUrl.replace(/\/api\/v1$/, '');
-export const ARLO_API = rawApiUrl.endsWith('/api/v1') ? rawApiUrl : `${rawApiUrl}/api/v1`;
-export const ARLO_CLIENT_ID = process.env.NEXT_PUBLIC_ARLO_CLIENT_ID || 'arlo_pub_KxFr5O5fMQbclvtwg7qx3ol9';
+const provider = httpsUrl(process.env.NEXT_PUBLIC_ARLO_API_URL);
+const rawApiUrl = provider?.toString().replace(/\/+$/, '') ?? '';
+
+export const ARLO_ORIGIN = provider?.origin ?? '';
+export const ARLO_API = rawApiUrl
+  ? rawApiUrl.endsWith('/api/v1') ? rawApiUrl : `${rawApiUrl}/api/v1`
+  : '';
+export const ARLO_CLIENT_ID = process.env.NEXT_PUBLIC_ARLO_CLIENT_ID?.trim() ?? '';
 export const isArloConfigured = Boolean(ARLO_API && ARLO_CLIENT_ID);
+export const ARLO_PASSWORD_RESET_URL = isArloConfigured
+  ? httpsUrl(process.env.NEXT_PUBLIC_ARLO_PASSWORD_RESET_URL)?.toString() ?? null
+  : null;
 
 export interface ArloUser {
   id: string;
@@ -27,19 +43,20 @@ export interface ArloSessionResponse {
 }
 
 async function parseError(res: Response): Promise<string> {
-  const text = await res.text();
-  if (!text) {
-    return `Request failed (${res.status})`;
+  if (res.status >= 500) return 'Account service is temporarily unavailable. Please try again later.';
+  if (!res.headers.get('content-type')?.includes('application/json')) return `Account request failed (${res.status}).`;
+  const body: unknown = await res.json().catch(() => null);
+  if (body && typeof body === 'object') {
+    for (const field of ['detail', 'message', 'error_description', 'error']) {
+      const value = (body as Record<string, unknown>)[field];
+      if (typeof value === 'string' && value.length <= 240 && !/[<>]/.test(value)) return value;
+    }
   }
-  try {
-    const json = JSON.parse(text) as { detail?: string; message?: string; error?: string; error_description?: string };
-    return json.detail || json.message || json.error_description || json.error || text;
-  } catch {
-    return text;
-  }
+  return `Account request failed (${res.status}).`;
 }
 
 async function arloPost<T>(path: string, body: Record<string, unknown>, accessToken?: string): Promise<T> {
+  if (!isArloConfigured) throw new Error('Account access is currently unavailable. Contact Arlo for help.');
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (accessToken) {
     headers.Authorization = `Bearer ${accessToken}`;
@@ -49,7 +66,9 @@ async function arloPost<T>(path: string, body: Record<string, unknown>, accessTo
     headers,
     body: JSON.stringify(body),
     cache: 'no-store',
-  });
+    redirect: 'error',
+    signal: AbortSignal.timeout(8_000),
+  }).catch(() => { throw new Error('Account service is temporarily unavailable. Please try again later.'); });
   if (!res.ok) {
     throw new Error(await parseError(res));
   }
@@ -115,25 +134,31 @@ export async function refreshArloSession(refreshToken: string): Promise<ArloSess
 }
 
 export async function getCurrentUser(accessToken: string): Promise<ArloUser | null> {
+  if (!isArloConfigured) return null;
   const res = await fetch(`${ARLO_API}/auth/me`, {
     headers: { Authorization: `Bearer ${accessToken}` },
     cache: 'no-store',
-  });
-  if (!res.ok) {
-    return null;
-  }
-  const data = (await res.json()) as ArloUser | { user?: ArloUser };
-  if (typeof data === 'object' && data !== null && 'user' in data && data.user && typeof data.user === 'object') {
-    return data.user as ArloUser;
-  }
-  return data as ArloUser;
+    redirect: 'error',
+    signal: AbortSignal.timeout(8_000),
+  }).catch(() => null);
+  if (!res?.ok) return null;
+  const data: unknown = await res.json().catch(() => null);
+  if (typeof data !== 'object' || data === null) return null;
+  const user = 'user' in data ? data.user : data;
+  if (typeof user !== 'object' || user === null || !('id' in user) || !('email' in user)) return null;
+  return typeof user.id === 'string' && user.id.length > 0 && typeof user.email === 'string' && user.email.length > 0
+    ? (user as ArloUser)
+    : null;
 }
 
 export async function signOutArlo(accessToken: string): Promise<void> {
+  if (!isArloConfigured) return;
   await fetch(`${ARLO_API}/auth/logout`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${accessToken}` },
     cache: 'no-store',
+    redirect: 'error',
+    signal: AbortSignal.timeout(8_000),
   }).catch(() => {});
 }
 
@@ -156,7 +181,8 @@ export async function persistSessionOnServer(session: ArloSessionResponse): Prom
 }
 
 export async function clearServerSession(): Promise<void> {
-  await fetch('/api/auth/session', { method: 'DELETE' });
+  const response = await fetch('/api/auth/session', { method: 'DELETE' });
+  if (!response.ok) throw new Error('Could not sign out. Please try again.');
 }
 
 function base64UrlEncode(bytes: Uint8Array): string {
@@ -168,6 +194,7 @@ function base64UrlEncode(bytes: Uint8Array): string {
 }
 
 export async function startOAuthFlow(provider: 'google' | 'github', nextPath: string): Promise<void> {
+  if (!isArloConfigured) throw new Error('Account access is currently unavailable. Contact Arlo for help.');
   const verifierBytes = new Uint8Array(32);
   const stateBytes = new Uint8Array(16);
   crypto.getRandomValues(verifierBytes);

@@ -210,7 +210,7 @@ In mature production systems, leading engineering teams do not choose between RA
 ## Actionable Takeaways
 
 * **Never use fine-tuning solely as a memory bank.** Foundation models are reasoning engines, not accurate relational databases.
-* **Invest in chunking and embedding quality.** 80% of RAG failures stem from poor document parsing, bad metadata, or arbitrary chunk boundaries.
+* **Invest in chunking and embedding quality.** Poor document parsing, incomplete metadata, or arbitrary chunk boundaries can undermine retrieval quality.
 * **Validate with RAG first.** Build an MVP with hybrid search and prompt engineering before investing in fine-tuning datasets.
 `,
   },

@@ -4,6 +4,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/refund-policy' },
   ...defaultMetadata,
   title: 'Refund & Cancellation Policy || Arlo Technologies India',
   description:

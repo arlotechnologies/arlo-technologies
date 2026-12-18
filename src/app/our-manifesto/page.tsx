@@ -4,6 +4,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/our-manifesto' },
   ...defaultMetadata,
   title: 'Our Manifesto || Arlo Technologies',
   description: 'We believe the future is built, not waited for. Ideas into innovation. Technology into impact.',

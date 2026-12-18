@@ -2,23 +2,24 @@ import CareerCTA from '@/components/career/CareerCTA';
 import CareerContent from '@/components/career/CareerContent';
 import Features from '@/components/career/Features';
 import Positions from '@/components/career/Positions';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { getOpenCareerPositions } from '@/utils/careerOpenings';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Careers & Internships || Arlo Technologies',
-};
+export const dynamic = 'force-dynamic';
 
-const Career = () => {
+export const metadata = generateMetadata(
+  'Careers & Internships | Arlo Technologies',
+  'Check current openings and internship opportunities at Arlo Technologies.',
+  '/career',
+);
+
+export default function Career() {
+  const positions = getOpenCareerPositions();
   return (
     <main className="bg-background-3 dark:bg-background-5">
       <CareerContent />
-      <Features />
-      <Positions />
-      <CareerCTA />
+      <Positions positions={positions} />
+      {positions.length > 0 ? <><Features /><CareerCTA /></> : null}
     </main>
   );
-};
-
-export default Career;
+}

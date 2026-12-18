@@ -1,10 +1,10 @@
 'use client';
 import { useMobileMenuContext } from '@/context/MobileMenuContext';
-import { cn } from '@/utils/cn';
 import logoDark from '@public/images/shared/logo-dark.svg';
 import mainLogo from '@public/images/shared/main-logo.svg';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useEffect, useRef } from 'react';
 import MenuCloseButton from './MenuCloseButton';
 import MobileMenuItem from './MobileMenuItem';
 
@@ -21,27 +21,49 @@ export interface MobileMenuGroup {
 }
 
 const MobileMenu = ({ menuData }: { menuData: MobileMenuGroup[] }) => {
-  const { isOpen } = useMobileMenuContext();
+  const { isOpen, closeMenu } = useMobileMenuContext();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+      dialog.querySelector<HTMLElement>('[data-mobile-menu-close]')?.focus();
+    }
+    if (!isOpen && dialog.open) dialog.close();
+  }, [isOpen]);
+
+  useEffect(() => {
+    const desktopMedia = window.matchMedia('(min-width: 80rem)');
+    const closeOnDesktop = () => { if (desktopMedia.matches) closeMenu(); };
+    desktopMedia.addEventListener('change', closeOnDesktop);
+    return () => desktopMedia.removeEventListener('change', closeOnDesktop);
+  }, [closeMenu]);
+
   return (
-    <aside
-      className={cn(
-        'dark:bg-background-8 scroll-bar fixed top-0 right-0 z-[9999] h-screen w-full translate-x-full bg-white transition-all duration-300 sm:w-1/2 sm:rounded-l-3xl xl:hidden',
-        isOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0',
-      )}>
-      <div className="space-y-4 p-5 sm:p-8 lg:p-9">
+    <dialog
+      ref={dialogRef}
+      id="mobile-primary-navigation"
+      aria-label="Primary navigation"
+      onCancel={(event) => { event.preventDefault(); closeMenu(); }}
+      onClose={closeMenu}
+      onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}
+      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-white p-0 backdrop:bg-black/40 sm:max-w-md dark:bg-background-8 xl:hidden">
+      <nav aria-label="Mobile navigation links" className="flex h-full min-h-0 flex-col p-5 sm:p-8">
         <div className="flex items-center justify-between">
-          <Link href="/" className="inline-flex items-center">
+          <Link href="/" onClick={closeMenu} className="inline-flex items-center">
             <span className="sr-only">Arlo Technologies Home</span>
             <figure className="flex items-center h-8 w-auto">
               <Image
                 src={mainLogo}
-                alt="Arlo Technologies"
+                alt=""
                 className="block h-7 w-auto object-contain dark:hidden"
                 priority
               />
               <Image
                 src={logoDark}
-                alt="Arlo Technologies"
+                alt=""
                 className="hidden h-7 w-auto object-contain dark:block"
                 priority
               />
@@ -52,10 +74,26 @@ const MobileMenu = ({ menuData }: { menuData: MobileMenuGroup[] }) => {
         </div>
 
         {/* menu items list  */}
-        <div className="scroll-bar mt-6 h-[85vh] w-full overflow-x-hidden pb-10">
-          <p className="text-secondary dark:text-accent text-tagline-1 before:bg-stroke-4 dark:before:bg-stroke-6 relative mb-2 block font-normal before:absolute before:top-1/2 before:-right-16 before:h-px before:w-full before:-translate-y-1/2 before:content-['']">
+        <div data-lenis-prevent className="mt-6 min-h-0 flex-1 overflow-y-auto overscroll-y-contain pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <p className="text-secondary dark:text-accent text-tagline-1 mb-2 block border-b border-stroke-4 pb-2 font-normal dark:border-stroke-6">
             Menu
           </p>
+          <ul aria-label="Quick links" className="mb-4 flex flex-wrap gap-2">
+            {[
+              { href: '/services', label: 'Services' },
+              { href: '/products', label: 'Products' },
+              { href: '/contact-us', label: 'Contact' },
+            ].map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  onClick={closeMenu}
+                  className="flex min-h-11 items-center rounded-full border border-stroke-3 px-3 text-sm text-secondary hover:bg-background-2 dark:border-stroke-7 dark:text-accent dark:hover:bg-background-6">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <ul className="space-y-2">
             {menuData.map((item) => (
               <MobileMenuItem key={item.id} id={item.id} title={item.title} hasSubmenu={item.submenu.length > 0}>
@@ -65,7 +103,8 @@ const MobileMenu = ({ menuData }: { menuData: MobileMenuGroup[] }) => {
                     <li key={subItem.id}>
                       <Link
                         href={subItem.href}
-                        className="text-tagline-1 text-secondary dark:text-accent ml-4 block py-2.5 text-left font-normal transition-all duration-200">
+                        onClick={closeMenu}
+                        className="text-tagline-1 text-secondary dark:text-accent ml-4 block py-2.5 text-left font-normal transition-all duration-200 [overflow-wrap:anywhere]">
                         {subItem.label}
                       </Link>
                     </li>
@@ -75,8 +114,8 @@ const MobileMenu = ({ menuData }: { menuData: MobileMenuGroup[] }) => {
             ))}
           </ul>
         </div>
-      </div>
-    </aside>
+      </nav>
+    </dialog>
   );
 };
 

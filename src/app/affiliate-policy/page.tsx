@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     'Clear Rules. Fair Partnerships. Shared Growth. Operational guidelines and standards for participating in the Arlo Technologies Affiliate Program.',
   alternates: {
-    canonical: 'https://arlotechnologies.com/affiliate-policy',
+    canonical: 'https://arlotechnologies.in/affiliate-policy',
   },
 };
 

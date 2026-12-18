@@ -3,6 +3,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/blog' },
   ...defaultMetadata,
   title: 'The Arlo Journal — Ideas That Move Technology Forward || Arlo Technologies',
   description:

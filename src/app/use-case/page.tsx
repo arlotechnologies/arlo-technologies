@@ -5,6 +5,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/use-case' },
   ...defaultMetadata,
   title: 'Use Cases || Arlo Technologies',
 };

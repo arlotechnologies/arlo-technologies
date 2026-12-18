@@ -3,6 +3,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/legal' },
   ...defaultMetadata,
   title: 'Legal Hub & Regulatory Disclosures || Arlo Technologies India',
   description:

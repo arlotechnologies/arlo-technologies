@@ -120,7 +120,7 @@ Use proven, stable, well-documented technologies for 90% of your stack, and rese
     content: `
 ## The "Pretty Website" Trap
 
-Many businesses spend tens of thousands of dollars on award-winning visual designers, stunning animations, and 4K hero videos, only to discover that their bounce rate is over 70% and their organic search traffic is nonexistent.
+A visually polished site can still struggle if people cannot load it quickly, use it comfortably, or find it in search.
 
 A website is not an art gallery; it is a **functional digital instrument**. If it takes four seconds to load on a mobile 4G connection, if search engines cannot parse its client-side JavaScript, or if navigation is impossible for screen readers, the most beautiful design in the world will fail to generate business value.
 
@@ -167,7 +167,7 @@ Every page should have a clear, singular primary objective:
 
 ## Key Takeaways
 
-* **Speed directly impacts revenue.** A 100ms delay in page load time can reduce conversions by up to 7%.
+* **Speed directly impacts revenue.** Measure how slower pages affect task completion and conversions for your own audience.
 * **Semantic markup powers both accessibility and search engine indexing.**
 * **Design for low-bandwidth mobile connections first**, then progressively enhance for wide desktop monitors.
 `,
@@ -233,7 +233,7 @@ Hardcoding API tokens, database passwords, or private encryption keys in source 
 * Rotate production credentials on a scheduled cadence and immediately upon staff offboarding.
 
 ### 4. Automated Dependency Governance
-Over 80% of modern web application code comes from open-source third-party dependencies. An unpatched vulnerability in an npm package can compromise your entire server:
+Third-party dependencies deserve the same security review as your own code. A vulnerable package may expose the application:
 * Lock exact dependency versions using immutable lockfiles (\`package-lock.json\`).
 * Run automated software composition analysis (SCA) tools in CI/CD to block builds containing known Common Vulnerabilities and Exposures (CVEs).
 

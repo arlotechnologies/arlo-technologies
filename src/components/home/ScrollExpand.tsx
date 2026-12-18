@@ -1,13 +1,7 @@
 'use client';
 
-import { useGSAP } from '@gsap/react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image, { StaticImageData } from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-
-// Register ScrollTrigger plugin
-gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollExpandProps {
   image: StaticImageData | string;
@@ -59,56 +53,6 @@ const ScrollExpand = ({
     };
   }, [activeSrc]);
 
-  useGSAP(
-    () => {
-      const element = scrollExpandRef.current;
-      if (!element) {return;}
-
-      const isMobile = window.innerWidth < 768;
-
-      if (isMobile) {
-        gsap.set(element, { minWidth: '280px', width: '100%' });
-        return;
-      }
-
-      // Initial desktop state
-      gsap.set(element, { minWidth: '500px' });
-
-      // Create ScrollTrigger expansion
-      const scrollTrigger = ScrollTrigger.create({
-        trigger: element,
-        start: 'top 65%',
-        end: 'bottom 35%',
-        onEnter: () => {
-          gsap.to(element, {
-            minWidth: '950px',
-            duration: 0.6,
-            ease: 'power2.out',
-          });
-        },
-        onEnterBack: () => {
-          gsap.to(element, {
-            minWidth: '950px',
-            duration: 0.6,
-            ease: 'power2.out',
-          });
-        },
-        onLeaveBack: () => {
-          gsap.to(element, {
-            minWidth: '500px',
-            duration: 0.6,
-            ease: 'power2.out',
-          });
-        },
-      });
-
-      return () => {
-        scrollTrigger.kill();
-      };
-    },
-    { scope: scrollExpandRef }
-  );
-
   const handleVideoError = () => {
     if (currentSrcIndex + 1 < fallbackSources.length) {
       setCurrentSrcIndex((prev) => prev + 1);
@@ -122,7 +66,7 @@ const ScrollExpand = ({
       ref={scrollExpandRef}
       data-cursor-text="Expand"
       data-cursor-variant="explore"
-      className="group relative rounded-[20px] overflow-hidden max-h-[380px] h-[380px] min-w-[280px] md:min-w-[500px] shrink-0 border border-stroke-3/60 dark:border-stroke-7/60 bg-background-2 dark:bg-background-8 transition-shadow duration-300 hover:shadow-2xl select-none">
+      className="group relative rounded-[20px] overflow-hidden h-[clamp(17rem,70vw,23.75rem)] w-[min(84vw,31.25rem)] shrink-0 snap-start border border-stroke-3/60 dark:border-stroke-7/60 bg-background-2 dark:bg-background-8 transition-shadow duration-300 hover:shadow-2xl select-none">
       
       {/* Fallback Image */}
       {(!isVideoLoaded || hasVideoError || !activeSrc) && (
@@ -133,7 +77,7 @@ const ScrollExpand = ({
           fill
           priority
           unoptimized={typeof image === 'string'}
-          sizes="(max-width: 768px) 100vw, 950px"
+          sizes="(max-width: 595px) 84vw, 500px"
         />
       )}
 

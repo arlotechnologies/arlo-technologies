@@ -1,5 +1,4 @@
 //Referral Program Hero
-import { StarIconV2 } from '@/icons';
 import logo from '@public/images/shared/logo.svg';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -49,15 +48,8 @@ const Hero = () => {
             </RevealAnimation>
             <RevealAnimation delay={0.6} direction="left">
               <div>
-                <div className="flex items-center gap-x-1">
-                  <StarIconV2 className="size-[12px] fill-[#FA9017]" />
-                  <StarIconV2 className="size-[12px] fill-[#FA9017]" />
-                  <StarIconV2 className="size-[12px] fill-[#FA9017]" />
-                  <StarIconV2 className="size-[12px] fill-[#FA9017]" />
-                  <StarIconV2 className="size-[12px] fill-[#FA9017]" />
-                </div>
                 <p className="text-tagline-2 text-secondary dark:text-accent pt-1 font-medium">
-                  Trusted by businesses &amp; founders
+                  Arlo Technologies
                 </p>
                 <p className="text-tagline-3 text-secondary/60 dark:text-accent/60">
                   AI products, web engineering &amp; intelligent automation

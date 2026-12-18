@@ -1,5 +1,5 @@
 import { cookies } from 'next/headers';
-import { getCurrentUser, refreshArloSession, type ArloUser } from '@/lib/arlo';
+import { getCurrentUser, type ArloUser } from '@/lib/arlo';
 
 export const ARLO_ACCESS_COOKIE = 'arlo_access_token';
 export const ARLO_REFRESH_COOKIE = 'arlo_refresh_token';
@@ -27,22 +27,5 @@ export async function getServerArloUser(): Promise<{ user: ArloUser; accessToken
     }
   }
 
-  const refreshToken = cookieStore.get(ARLO_REFRESH_COOKIE)?.value;
-  if (!refreshToken) {
-    return null;
-  }
-
-  try {
-    const refreshed = await refreshArloSession(refreshToken);
-    if (!refreshed.access_token) {
-      return null;
-    }
-    const user = refreshed.user ?? (await getCurrentUser(refreshed.access_token));
-    if (!user) {
-      return null;
-    }
-    return { user, accessToken: refreshed.access_token };
-  } catch {
-    return null;
-  }
+  return null;
 }

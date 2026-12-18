@@ -9,7 +9,7 @@ const DocsContent = () => {
       <div className="main-container mb-[70px]">
         <RevealAnimation delay={0.1}>
           <div className="space-y-3 text-center">
-            <h2>Welcome to the Arlo Technologies documentation</h2>
+            <h1>Arlo Technologies documentation</h1>
             <p>Find everything you need to set up, customize, and master your Arlo Technologies platform.</p>
           </div>
         </RevealAnimation>

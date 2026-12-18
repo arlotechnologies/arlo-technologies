@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  ARLO_ORIGIN,
+  ARLO_PASSWORD_RESET_URL,
   isArloConfigured,
   persistSessionOnServer,
   signInWithEmail,
@@ -13,12 +13,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FormEvent, useState } from 'react';
-import { EMAIL_RE, EyeIcon, Field, LockIcon, MailIcon, inputClass, safeNext } from './SignupForm';
+import { safeAuthNext } from '@/lib/auth-local-path';
+import { EMAIL_RE, EyeIcon, Field, LockIcon, MailIcon, inputClass } from './SignupForm';
 
 const LoginForm = () => {
   const router = useRouter();
   const params = useSearchParams();
-  const next = safeNext(params.get('next'));
+  const next = safeAuthNext(params.get('next'));
 
   const [values, setValues] = useState({ email: '', password: '' });
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -225,11 +226,11 @@ const LoginForm = () => {
 
         <div className="flex justify-end">
           <a
-            href={`${ARLO_ORIGIN}/reset-password`}
+            href={ARLO_PASSWORD_RESET_URL ?? '/contact-us#contact-form'}
             target="_blank"
             rel="noopener noreferrer"
             className="text-primary-600 hover:text-primary-700 text-sm font-medium underline-offset-2 hover:underline">
-            Forgot password?
+            {ARLO_PASSWORD_RESET_URL ? 'Forgot password?' : 'Get account help'}
           </a>
         </div>
 

@@ -25,7 +25,7 @@ const Hero = () => {
             <RevealAnimation delay={0.3} direction="left" offset={50}>
               <li className="w-full sm:w-auto">
                 <LinkButton
-                  href="/projects"
+                  href="/case-study"
                   className="btn btn-pair-left btn-md md:btn-xl w-[90%] md:w-auto shadow-md">
                   Explore Our Work
                 </LinkButton>
@@ -51,7 +51,6 @@ const Hero = () => {
                 <div className="aspect-[2/1] overflow-hidden bg-slate-100 dark:bg-slate-800">
                   <picture>
                     <source media="(min-width: 1280px)" srcSet={project.thumbnail} />
-                    {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized screenshot, served directly */}
                     <img src={project.thumbnail.replace('-1440.webp', '-640.webp')} alt="" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} className="h-full w-full object-cover object-top" />
                   </picture>
                 </div>

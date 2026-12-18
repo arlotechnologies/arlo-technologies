@@ -1,9 +1,9 @@
-import featureAsset1 from '@public/images/ns-img-67.png';
-import featureAsset2 from '@public/images/ns-img-68.png';
-import featureAsset3 from '@public/images/ns-img-69.png';
-import featureAsset4 from '@public/images/ns-img-70.png';
-import featureAsset5 from '@public/images/ns-img-71.png';
-import featureAsset6 from '@public/images/ns-img-72.png';
+import featureAsset1 from '@public/images/arlo-editorial/v1/case-ai-products.webp';
+import featureAsset2 from '@public/images/arlo-editorial/v1/service-ai-automation.webp';
+import featureAsset3 from '@public/images/arlo-editorial/v1/service-web-engineering.webp';
+import featureAsset4 from '@public/images/arlo-editorial/v1/service-mobile-security.webp';
+import featureAsset5 from '@public/images/arlo-editorial/v1/service-ui-ux.webp';
+import featureAsset6 from '@public/images/arlo-editorial/v1/service-cloud-advisory.webp';
 import Image from 'next/image';
 import RevealAnimation from '../animation/RevealAnimation';
 
@@ -83,11 +83,11 @@ const FeatureCard = () => {
           {data.map((feature, index) => (
             <RevealAnimation delay={0.5 + index * 0.1} key={feature.id}>
               <div className="bg-background-2 dark:bg-background-5 col-span-12 space-y-6 rounded-[20px] p-6 md:col-span-6 lg:col-span-4 flex flex-col justify-between h-full">
-                <figure className="w-full max-w-[360px]">
-                  <Image src={feature.img} alt={feature.title} className="h-full w-full rounded-2xl object-cover" />
+                <figure className="aspect-[3/2] w-full overflow-hidden rounded-2xl">
+                  <Image src={feature.img} alt="" sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw" className="h-full w-full object-cover" />
                 </figure>
                 <div className="space-y-2">
-                  <h3 className="text-heading-5">{feature.title}</h3>
+                  <h2 className="text-heading-5">{feature.title}</h2>
                   <p className="text-tagline-2 text-secondary/80 dark:text-accent/80 font-medium">
                     {feature.subheading}
                   </p>

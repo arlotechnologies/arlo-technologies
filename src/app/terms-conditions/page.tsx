@@ -4,6 +4,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms-conditions' },
   ...defaultMetadata,
   title: 'Terms of Use || Arlo Technologies India',
   description:

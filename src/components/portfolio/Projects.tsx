@@ -20,6 +20,7 @@ const Projects = () => {
           <div className="grid grid-cols-12 gap-y-12 lg:gap-14">
             {clientProjects.map((project, index) => {
               const isFullWidth = index % 3 === 0;
+              const isExternal = project.websiteUrl.startsWith('https://');
               const colSpanClass = isFullWidth ? 'col-span-12' : 'col-span-12 lg:col-span-6';
               const imgHeightClass = isFullWidth
                 ? 'h-[320px] sm:h-[420px] md:max-h-[576px] xl:h-[576px]'
@@ -36,10 +37,9 @@ const Projects = () => {
                         </span>
                         <a
                           href={project.websiteUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Visit ${project.name} website`}
-                          title={`Visit ${project.name} website`}
+                          target={isExternal ? "_blank" : undefined}
+                          rel={isExternal ? "noopener noreferrer" : undefined}
+                          aria-label={isExternal ? `Visit ${project.name} website` : `View ${project.name} project`}
                           className="group/link flex items-center gap-1.5 rounded-full border border-stroke-2 dark:border-stroke-6 bg-white/80 dark:bg-background-8/80 px-3 py-1 text-tagline-2 text-secondary dark:text-accent transition-all duration-300 hover:border-secondary dark:hover:border-accent hover:shadow-sm">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -55,7 +55,7 @@ const Projects = () => {
                             <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
                             <path d="M2 12h20" />
                           </svg>
-                          <span className="text-xs font-normal">Live Site</span>
+                          <span className="text-xs font-normal">{isExternal ? "Visit website" : "View project"}</span>
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 20 20"
@@ -81,7 +81,6 @@ const Projects = () => {
                         style={project.thumbnailAspect ? { aspectRatio: project.thumbnailAspect } : undefined}>
                         <picture className="absolute inset-0 block">
                           <source media="(max-width: 767px)" srcSet={project.thumbnail.replace('-1440.webp', '-640.webp')} />
-                          {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized responsive WebP assets */}
                           <img src={project.thumbnail} alt={`${project.name} website screenshot`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" className="h-full w-full object-cover" />
                         </picture>
                       </div>
@@ -103,7 +102,7 @@ const Projects = () => {
         <RevealAnimation delay={0.6}>
           <div className="text-center">
             <LinkButton
-              href="/projects"
+              href="/case-study"
               className="btn btn-primary btn-xl w-[90%] md:w-auto shadow-md">
               See all projects
             </LinkButton>

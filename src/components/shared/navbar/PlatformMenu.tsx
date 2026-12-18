@@ -99,14 +99,16 @@ const PlatformMenu = ({
     <div>
       <div
         className={cn(
-          'fixed top-full left-1/2 z-40 h-3 w-full -translate-x-1/2 bg-transparent lg:w-[970px]',
+          'absolute top-full left-1/2 z-40 h-3 w-full -translate-x-1/2 bg-transparent lg:w-[970px]',
           menuDropdownId === 'platform-mega-menu' ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
         )}
       />
       <div
         id="platform-mega-menu"
+        inert={menuDropdownId !== 'platform-mega-menu'}
+        data-lenis-prevent
         className={cn(
-          'glass-dropdown fixed top-full left-1/2 z-50 mt-2 hidden w-full -translate-x-1/2 rounded-[24px] p-6 transition-all duration-300 lg:w-[970px] xl:block',
+          'glass-dropdown absolute top-full left-1/2 z-50 mt-2 hidden w-full -translate-x-1/2 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-y-contain rounded-[24px] p-6 transition-all duration-300 lg:w-[970px] xl:block',
           // when hover show the menu
           menuDropdownId === 'platform-mega-menu'
             ? 'translate-y-0 opacity-100'

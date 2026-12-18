@@ -110,7 +110,7 @@ const GdprContent = () => {
           {/* gdrp  */}
           <RevealAnimation delay={0.3}>
             <div className="space-y-3">
-              <h2>Arlo Technologies and the general data protection regulation (GDPR)</h2>
+              <h1>Arlo Technologies and the General Data Protection Regulation (GDPR)</h1>
               <p>
                 The General Data Protection Regulation (GDPR) is a privacy regulation enacted by the European Union (EU)
                 to strengthen the protection of individuals&apos; data. It became enforceable on May 25, 2018, and

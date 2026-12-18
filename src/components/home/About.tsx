@@ -11,7 +11,7 @@ const About = () => {
           {/* bg gradient */}
           <RevealAnimation delay={0.7} offset={100} direction="right">
             <figure className="pointer-events-none absolute -top-[125%] -right-[15%] -z-10 size-[1060px] opacity-75 rotate-[10deg] select-none md:-top-[110%] md:-right-[20%] md:rotate-[68deg] xl:-top-[142%] xl:-right-[39%]">
-              <Image src={webBgAssets.fractalStripes} alt="gradient" fill unoptimized className="object-cover" />
+              <Image src={webBgAssets.fractalStripes} alt="" fill unoptimized className="object-cover" />
             </figure>
           </RevealAnimation>
           <div className="grid grid-cols-12 items-center gap-y-8 md:gap-y-14 xl:gap-[115px]">
