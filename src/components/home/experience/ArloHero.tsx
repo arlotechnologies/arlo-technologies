@@ -39,7 +39,7 @@ export default function ArloHero() {
             <Link className={styles.primary} href="/contact-us#contact-form" onPointerMove={magnet} onPointerLeave={(e) => {
               e.currentTarget.style.removeProperty('--move-x');
               e.currentTarget.style.removeProperty('--move-y');
-            }}>Start a project <span aria-hidden="true">↗</span></Link>
+            }}>Start a project <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 12 12 4M5 4h7v7" /></svg></Link>
             <Link className={styles.secondary} href="#work">Explore our work <span aria-hidden="true">↓</span></Link>
           </div>
         </div>
