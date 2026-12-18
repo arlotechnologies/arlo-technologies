@@ -1,6 +1,7 @@
 import { productOverviews } from '@/data/productOverviews';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ProductArtMotion } from './ArloDecorativeMotion';
 import styles from './ArloProducts.module.css';
 
 const exhibit = [
@@ -43,12 +44,14 @@ export default function ArloProducts() {
               <article key={id} className={styles.card} id={`arloproduct-${id}`}>
                 <figure>
                   <div className={styles.image} style={{ backgroundColor: color }}>
-                    <Image
-                      src={`/images/arlo-editorial/v2/product/${id}.webp`}
-                      fill
-                      sizes="(max-width: 899px) calc(100vw - 40px), (max-width: 1400px) 58vw, 800px"
-                      alt=""
-                    />
+                    <ProductArtMotion>
+                      <Image
+                        src={`/images/arlo-editorial/v2/product/${id}.webp`}
+                        fill
+                        sizes="(max-width: 899px) calc(100vw - 40px), (max-width: 1400px) 58vw, 800px"
+                        alt=""
+                      />
+                    </ProductArtMotion>
                   </div>
                   <figcaption className={styles.caption}>
                     <span>{number(index)} / {caption}</span>

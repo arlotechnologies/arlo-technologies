@@ -29,7 +29,7 @@
 .primary:focus-visible, .secondary:focus-visible { outline: 2px solid var(--arlo-ink,#101927); outline-offset: 4px; }
 .stage { position: absolute; width: min(48vw, 43rem); height: min(48vw, 43rem); right: -2%; top: 53%; translate: 0 -50%; pointer-events: none; perspective: 900px; }
 .plinth { position: absolute; inset: 59% 7% 0; border-radius: 50%; background: radial-gradient(ellipse at center, color-mix(in srgb,var(--arlo-accent,#0b63e5) 24%,transparent), transparent 65%); transform: scaleY(.42); }
-.tilt, .sculpture { position: absolute; inset: 0; transform-style: preserve-3d; }
+.tilt, .spin, .sculpture { position: absolute; inset: 0; transform-style: preserve-3d; }
 .tilt { transform: rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)); transition: transform 380ms cubic-bezier(.2,.75,.35,1); }
 .sculpture { transform: rotateX(-22deg) rotateY(-29deg) rotateZ(-19deg); }
 .ring {
@@ -61,4 +61,28 @@
   .tilt, .primary { transition: none; }
   .tilt { transform: none; }
   .primary { translate: none; }
+}
+
+.motionToggle {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1rem, 2.8vw, 2.75rem);
+  z-index: 2;
+  min-height: 44px;
+  border: 1px solid var(--arlo-line);
+  border-radius: 999px;
+  padding-inline: .9rem;
+  background: var(--arlo-paper);
+  color: var(--arlo-ink);
+  font-size: .8rem;
+  font-weight: 620;
+  cursor: pointer;
+}
+.motionToggle:hover { border-color: var(--arlo-accent); }
+@media (max-width: 900px) {
+  .motionToggle { position: relative; align-self: center; inset: auto; margin-top: -.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin { transform: none !important; }
+  .motionToggle { display: none; }
 }
