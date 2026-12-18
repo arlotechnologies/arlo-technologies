@@ -101,7 +101,12 @@ const LegalHubContent = () => {
               In accordance with Rule 3 of the Information Technology (Intermediary Guidelines and Digital Media Ethics
               Code) Rules, 2021 and Section 4 of the Consumer Protection (E-Commerce) Rules, 2020:
             </p>
-            <div className="overflow-x-auto">
+            <div
+              role="region"
+              aria-label="Statutory corporate disclosures table"
+              tabIndex={0}
+              data-lenis-prevent
+              className="w-full max-w-full overflow-x-auto">
               <table className="w-full text-left text-xs border border-stroke-3 dark:border-stroke-7 rounded-2xl overflow-hidden">
                 <tbody className="divide-y divide-stroke-3 dark:divide-stroke-7 text-secondary/80 dark:text-accent/80 font-mono">
                   <tr>
