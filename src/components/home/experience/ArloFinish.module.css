@@ -1,0 +1,211 @@
+.ecosystem,
+.statement,
+.signature {
+  color: var(--arlo-ink, currentColor);
+  background: var(--arlo-paper, transparent);
+}
+
+.ecosystem {
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  border-block: 1px solid var(--arlo-line, #8885);
+}
+
+.ecosystemHead,
+.inner {
+  width: min(90%, 78rem);
+  margin-inline: auto;
+}
+
+.ecosystemHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .7rem 1.5rem;
+  margin-block-end: 1.4rem;
+}
+
+.eyebrow {
+  margin: 0 0 .7rem;
+  color: var(--arlo-muted, currentColor);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.ecosystemHead h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+
+.pause,
+.cta {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.pause {
+  padding: .4rem .75rem;
+  border: 1px solid var(--arlo-line, #8885);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: .8rem;
+}
+
+.pause:focus-visible,
+.cta:focus-visible {
+  outline: 2px solid var(--arlo-accent, currentColor);
+  outline-offset: 4px;
+}
+
+.mask {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: sweep 44s linear infinite;
+}
+
+@media (hover: hover) {
+  .mask:hover .track { animation-play-state: paused; }
+}
+
+.track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.tools {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tools li {
+  display: flex;
+  width: max(9.5rem, 12.5vw);
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  color: var(--arlo-ink, currentColor);
+  font-size: .95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.logo {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  background: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+@keyframes sweep {
+  to { transform: translateX(-50%); }
+}
+
+.statement {
+  padding-block: clamp(5rem, 12vw, 11rem);
+  border-block-end: 1px solid var(--arlo-line, #8885);
+}
+
+.statement h2 {
+  max-width: 11ch;
+  margin: 0;
+  font-size: clamp(3.25rem, 10vw, 9.5rem);
+  line-height: .91;
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: 45ch;
+  margin-block: 1.5rem;
+  color: var(--arlo-muted, currentColor);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .7rem 1.25rem;
+  border: 1px solid var(--arlo-line, #8885);
+  border-radius: 999px;
+  color: inherit;
+  font-weight: 600;
+}
+
+.cta span {
+  color: var(--arlo-accent, currentColor);
+}
+
+.cta:hover {
+  border-color: var(--arlo-accent, currentColor);
+}
+
+.signature {
+  padding: .6rem 4vw clamp(.7rem, 2vw, 1.8rem);
+  overflow: hidden;
+  border-block-start: 1px solid var(--arlo-line, #8885);
+}
+
+.signature svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+  font-family: inherit;
+  font-size: 376px;
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pause, .tools[aria-hidden="true"] {
+    display: none;
+  }
+
+  .mask {
+    mask-image: none;
+  }
+
+  .track {
+    width: min(90%, 78rem);
+    margin-inline: auto;
+    animation: none;
+  }
+
+  .tools {
+    flex-wrap: wrap;
+    gap: .65rem 1.25rem;
+  }
+
+  .tools li {
+    width: auto;
+    justify-content: start;
+  }
+}
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .statement:hover {background-image:radial-gradient(48rem 24rem at var(--cta-x,85%) var(--cta-y,30%),color-mix(in srgb,var(--arlo-accent) 13%,transparent),transparent 72%)}
+}
+.signature svg{color:#e8f3ff}
+@supports (animation-timeline:view()) {
+ @media(prefers-reduced-motion:no-preference) {
+  .signature svg{animation:arloWordmark linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+ }
+}
+@keyframes arloWordmark {from {opacity:.4;transform:translateY(12%)} to {opacity:1;transform:translateY(0)}}

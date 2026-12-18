@@ -1,3 +1,4 @@
+import HomeFooterSignature from '@/components/home/experience/HomeFooterSignature';
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import { FooterOneData } from '@/interface';
 import darkLogo from '@public/images/shared/dark-logo.svg';
@@ -24,7 +25,7 @@ const Footer = () => {
         <div className="pt-16 xl:pt-[90px]">
           {/* Final CTA Block */}
           <RevealAnimation delay={0.2}>
-            <MotionPanel className="rounded-3xl bg-secondary-50 dark:bg-background-7 border border-stroke-1/10 p-8 sm:p-10 lg:p-12 mb-16 flex flex-col md:flex-row items-center justify-between gap-8">
+            <MotionPanel data-default-site-cta className="rounded-3xl bg-secondary-50 dark:bg-background-7 border border-stroke-1/10 p-8 sm:p-10 lg:p-12 mb-16 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="space-y-3 max-w-[700px] text-center md:text-left">
                 <h3 className="text-heading-5 sm:text-heading-4 text-white font-normal">
                   Have an Idea Worth Building?
@@ -205,6 +206,7 @@ const Footer = () => {
           </RevealAnimation>
         </div>
       </div>
+      <HomeFooterSignature />
     </footer>
   );
 };

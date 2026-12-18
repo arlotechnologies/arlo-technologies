@@ -1,0 +1,3 @@
+Technology logo artwork is from Simple Icons: https://github.com/simple-icons/simple-icons/tree/develop/icons
+Artwork license: https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md (CC0-1.0; trademark rights excluded).
+The marques identify development tools, not endorsements or partnerships. Existing public/images/icons assets verified byte-for-byte against upstream: TypeScript, Next.js, Supabase, Cloudflare, Vercel, Firebase, WordPress. Figma is bundled unchanged from upstream (blob 6a06daa63a3dbf788f637dfe4bdc1c4a8e169d7e). Icons rendered using a monochrome adaptive foreground.
