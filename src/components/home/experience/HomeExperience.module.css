@@ -35,3 +35,14 @@
 :global(body:has([data-arlo-home]) [data-arlo-header][data-scrolled="false"] [data-arlo-logo="on-dark"]) { display: block; }
 :global(body:has([data-arlo-home]) [data-arlo-header][data-scrolled="false"] nav > ul > li > :is(a,button)) { color: #e2ecff; }
 :global(body:has([data-arlo-home]) [data-arlo-header][data-scrolled="false"] nav > ul > li > :is(a,button):hover) { background: #a4b6fd24; color:#fff; }
+
+.page {
+  --arlo-heading-accent: #1853c7;
+}
+:global(.dark) .page {
+  --arlo-heading-accent: #9abfff;
+}
+.page h2[data-arlo-display-heading] {
+  letter-spacing: -.045em;
+  line-height: 1.04;
+}

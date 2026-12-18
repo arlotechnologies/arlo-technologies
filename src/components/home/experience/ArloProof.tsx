@@ -1,3 +1,4 @@
+import HeadingAccent from './HeadingAccent';
 import { getAllCaseStudies } from '@/data/caseStudies';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -50,7 +51,7 @@ export function ProcessSection() {
       <div className={`${styles.inner} ${styles.process}`}>
         <header className={styles.processHeading}>
           <p className={styles.eyebrow}>Engineering process</p>
-          <h2 id="arlo-process-title">Start with one workflow.</h2>
+          <h2 id="arlo-process-title" data-arlo-display-heading>Start with one <HeadingAccent>workflow.</HeadingAccent></h2>
         </header>
         <ol className={styles.stages}>
           {stages.map(([title, body], i) => (
@@ -66,7 +67,7 @@ export function TrustSection() {
   return (
     <section id="trust" aria-labelledby="arlo-trust-title" className={`${styles.band} ${styles.lineBand}`}>
       <div className={`${styles.inner} ${styles.split}`}>
-        <header><p className={styles.eyebrow}>Trust &amp; impact</p><h2 id="arlo-trust-title">See what we’ve built.</h2></header>
+        <header><p className={styles.eyebrow}>Trust &amp; impact</p><h2 id="arlo-trust-title" data-arlo-display-heading>See what we’ve <HeadingAccent>built.</HeadingAccent></h2></header>
         <div className={styles.trust}>
           <p>Our client projects cover commerce, logistics, education, publishing, and scientific supply. See what we built, who it serves, and what the public work shows.</p>
           <Link href="/case-study" className={styles.link}>Read the case studies <span aria-hidden="true">↗</span></Link>

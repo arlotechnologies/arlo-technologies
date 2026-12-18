@@ -1,5 +1,6 @@
 'use client';
 
+import HeadingAccent from './HeadingAccent';
 import { useInView } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -94,7 +95,7 @@ export default function ArloHero() {
       <div className={styles.inner}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}><span /> Agentic AI &amp; software engineering</p>
-          <h1 id="hero-title" className={styles.title}>AI that moves <em>work forward.</em></h1>
+          <h1 id="hero-title" className={styles.title}>AI that moves <em>work <HeadingAccent>forward.</HeadingAccent></em></h1>
           <p className={styles.intro}>We’re building an ecosystem of AI products to help businesses understand customer requests, decide what happens next, and take the next step with people in control.</p>
           <div className={styles.actions}>
             <Link className={styles.primary} href="/products" onPointerMove={magnet} onPointerLeave={(event) => {

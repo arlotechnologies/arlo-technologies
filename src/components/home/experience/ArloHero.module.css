@@ -122,3 +122,6 @@
   .primary { translate: none; }
   .motionToggle { display: none; }
 }
+
+.hero { --arlo-heading-accent: #9abfff; }
+.title { letter-spacing: -.054em; line-height: .97; }
