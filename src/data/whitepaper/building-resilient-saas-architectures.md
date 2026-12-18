@@ -28,7 +28,20 @@ paperLink: '#'
 
 # Building resilient SaaS architectures
 
-Reliability is essential for SaaS success.  
-As platforms scale, systems must withstand failures, traffic spikes, and operational uncertainty. Resilient architectures distribute workloads, automate recovery, and ensure that no single point of failure disrupts the customer experience.
+Resilience starts with knowing what the application must still do when one part fails. Not every feature needs the same recovery plan.
 
-With strong observability, automated rollback systems, and cloud-native patterns, SaaS teams can deliver reliable performance to users worldwide—even in unpredictable conditions.
+## Rank critical journeys
+
+Identify the actions users cannot safely lose, such as confirming a completed transaction. For each, state how long the service can be unavailable and how much recent data can be lost without unacceptable impact.
+
+## Contain common failures
+
+Use time limits between services and keep delayed requests from blocking unrelated work. Retry only where it is safe, and choose a fallback that tells users what succeeded and what remains queued.
+
+## Rehearse recovery
+
+In a non-production environment, restore a backup and validate key records against what the application should show. Simulate a dependency becoming unavailable and check that status, logs, and instructions agree. Keep an owner and a runbook for each critical journey.
+
+## A useful first step
+
+Test that an accepted form survives a later notification failure; sending the notification again should not create a second record.

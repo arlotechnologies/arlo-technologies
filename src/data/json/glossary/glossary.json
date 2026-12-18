@@ -43,7 +43,8 @@
       {
         "id": "b-2",
         "title": "Backup",
-        "description": "A separate copy of data that can help restore information after accidental deletion, corruption, or system failure."
+        "description": "A separate copy of information that can be restored if the original becomes unavailable. A backup is useful only if it includes what you need and can be restored.",
+        "example": "Restore a test copy after a simulated accidental deletion to check which records can be recovered."
       },
       {
         "id": "b-3",
@@ -80,7 +81,8 @@
       {
         "id": "c-4",
         "title": "Conversion Rate",
-        "description": "The percentage of visitors or users who complete a desired action, such as submitting a form or making a purchase."
+        "description": "The share of a defined group who complete a target action during a specified period. The denominator might be visits, visitors, accounts, or another group depending on the question.",
+        "example": "If 10 out of 100 eligible visitors submit an enquiry, the visitor-to-enquiry conversion rate in that window is 10%."
       }
     ]
   },
@@ -107,7 +109,8 @@
       {
         "id": "d-4",
         "title": "Digital Transformation",
-        "description": "The use of digital technology to improve business processes, customer experiences, and how an organisation operates."
+        "description": "Changing how a business operates using technology, redesigned processes, and new responsibilities. Installing a tool is not enough on its own.",
+        "example": "Replace requests scattered across email with a shared workflow that gives each request an owner and a visible status."
       }
     ]
   },
@@ -210,7 +213,8 @@
       {
         "id": "h-3",
         "title": "Human-in-the-Loop",
-        "description": "A design approach in which people review, approve, correct, or guide automated or AI-driven decisions."
+        "description": "A design where a person reviews, decides, or intervenes at a specified point in an otherwise automated process.",
+        "example": "A support assistant drafts a reply from approved documents; a staff member verifies it and chooses whether to send it."
       },
       {
         "id": "h-4",
@@ -242,7 +246,8 @@
       {
         "id": "i-4",
         "title": "Information Architecture",
-        "description": "The organisation and labelling of content so people can find information and navigate a product effectively."
+        "description": "The structure and naming of information so people can find, understand, and navigate it.",
+        "example": "Group help articles by task, such as signing in or billing, instead of using internal team names."
       }
     ]
   },
@@ -276,7 +281,8 @@
       {
         "id": "k-1",
         "title": "Key Performance Indicator (KPI)",
-        "description": "A measurable indicator used to assess progress toward an important goal."
+        "description": "A metric chosen to track progress towards a specific goal, with a definition, time window, and intended decision.",
+        "example": "A service team tracks verified enquiries per week to decide whether its contact flow is working."
       },
       {
         "id": "k-2",
@@ -303,7 +309,8 @@
       {
         "id": "l-1",
         "title": "Latency",
-        "description": "The time taken for a request, action, or data transfer to produce a response."
+        "description": "The delay from the start of a request to a response or outcome. State where measurement starts and ends when comparing results.",
+        "example": "Measure how long it takes after someone presses Submit for the form to show that their enquiry was accepted."
       },
       {
         "id": "l-2",
@@ -345,7 +352,8 @@
       {
         "id": "m-4",
         "title": "Minimum Viable Product (MVP)",
-        "description": "An initial version of a product designed to test important assumptions with the smallest useful set of features."
+        "description": "The smallest version that lets a real user receive value and lets the team test a specific assumption. Essential safeguards are not optional just because the scope is small.",
+        "example": "A booking pilot handles one service and one location securely before adding staff calendars or additional locations."
       }
     ]
   },
@@ -384,7 +392,8 @@
       {
         "id": "o-1",
         "title": "Observability",
-        "description": "The ability to understand a system's internal behaviour using signals such as logs, metrics, and traces."
+        "description": "The ability to reason about what a system is doing from signals it emits, such as logs, metrics, and traces.",
+        "example": "Follow one failed enquiry through the website and the record store to find where it stopped."
       },
       {
         "id": "o-2",
@@ -448,7 +457,8 @@
       {
         "id": "q-3",
         "title": "Queue",
-        "description": "A structure that holds tasks or messages until they can be processed."
+        "description": "A holding area for work that can be processed later. A queue lets a producer submit work without waiting for its consumer to finish immediately.",
+        "example": "Store a request to send a confirmation email after the enquiry record has been safely created."
       },
       {
         "id": "q-4",
@@ -465,17 +475,20 @@
       {
         "id": "r-1",
         "title": "RAG (Retrieval-Augmented Generation)",
-        "description": "An AI architecture that retrieves relevant information from a source and supplies it to a generative model to help produce context-aware responses."
+        "description": "A pattern that retrieves relevant source material and passes it to a generative model to inform its answer. Retrieval does not guarantee the answer is correct.",
+        "example": "A support assistant retrieves an approved policy, then drafts an answer that a reviewer can check against that policy."
       },
       {
         "id": "r-2",
         "title": "Rate Limiting",
-        "description": "A mechanism that restricts how frequently a user, application, or service can make requests."
+        "description": "Restricting how often a caller can take an action or request a resource over a period.",
+        "example": "A form limits repeated submissions and tells the visitor to try again after the wait instead of creating duplicate jobs."
       },
       {
         "id": "r-3",
         "title": "Responsive Design",
-        "description": "An approach to web design that adapts layouts and content to different screen sizes and device capabilities."
+        "description": "Designing layouts and interactions to adapt to different screen widths, input methods, and content needs.",
+        "example": "On a narrow phone, a three-column grid becomes a single column without hiding the contact button."
       },
       {
         "id": "r-4",
@@ -529,7 +542,8 @@
       {
         "id": "t-3",
         "title": "Two-Factor Authentication (2FA)",
-        "description": "An authentication method requiring two distinct types of evidence to verify identity."
+        "description": "Signing in by proving identity with two different types of evidence, such as something you know and something you have.",
+        "example": "The sign-in process checks your password and asks you to confirm access to a registered device."
       },
       {
         "id": "t-4",
@@ -600,7 +614,8 @@
       {
         "id": "w-1",
         "title": "Webhook",
-        "description": "An automated notification sent from one application to another when a specified event occurs."
+        "description": "A message that an external system sends to a defined endpoint when an event happens. The receiver normally confirms or processes it separately from the original event.",
+        "example": "A payment service tells an order system that a transaction changed state, without waiting for the order system to poll."
       },
       {
         "id": "w-2",
@@ -671,7 +686,8 @@
       {
         "id": "z-1",
         "title": "Zero Trust",
-        "description": "A security approach that does not automatically trust a user or device simply because it is inside a network. Access is evaluated according to identity, context, and policy."
+        "description": "An approach to access that verifies each request against policy instead of trusting it solely because of network location. Access should be limited to what the request needs.",
+        "example": "A service checks the user and their permission before showing a document, even if the request comes from the office network."
       },
       {
         "id": "z-2",

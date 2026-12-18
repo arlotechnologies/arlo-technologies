@@ -63,7 +63,7 @@ Reliable agents maintain both short-term memory (in-context conversation traject
 
 ## Where Agents Outperform Traditional Automation
 
-Traditional rule-based automation (such as static Zapier or Make triggers) is inherently brittle. If an upstream webhook changes its payload format or an unexpected exception occurs, the entire workflow halts.
+Rule-based automation is often easier to test when the steps and inputs are predictable. When inputs vary, start by validating them and deciding how exceptions should be handled. Use a model only where interpreting the variation adds value.
 
 * **Fuzzy Input Handling:** Agents can interpret unstructured emails, messy customer forms, or ambiguous requests that break rigid regex rules.
 * **Dynamic Recovery:** When an API returns a non-200 error code, an agent can inspect the response message, alter its query parameters, and retry with corrected arguments.
@@ -183,7 +183,7 @@ Fine-tuning modifies the model's learned weights through supervised learning (SF
 
 ## When to Choose RAG
 
-RAG is almost always the correct starting point for knowledge-intensive products:
+Retrieval is a useful starting point when current or private information must be supplied at answer time:
 * **Constantly Changing Data:** E-commerce catalogs, corporate knowledge wikis, internal policy manuals, or financial market reports that update hourly or daily.
 * **Auditability & Citations:** Regulated industries (legal, healthcare, finance) where users require verifiable links back to original documents.
 * **Access Control & Permissions:** When users should only see information they are authorized to access; RAG allows filtering at the retrieval stage.
@@ -464,7 +464,7 @@ Low Risk / Reversible ───────────> Automated Execution wit
 Any action that permanently modifies external state—such as issuing refunds over $500, executing real estate deeds, or canceling enterprise service contracts—must require explicit human sign-off.
 
 ### 2. Low-Confidence Predictions
-When an AI classification or extraction confidence score falls below a verified threshold (e.g. <90%), the system should gracefully escalate the item to a human queue rather than making an ungrounded guess.
+Send ambiguous, incomplete, or high-impact cases to a human queue. Only use numeric confidence as one escalation signal if you have checked how it behaves on representative examples; a confident-looking score does not establish correctness.
 
 ### 3. Regulated & High-Impact Decisions
 Under regulations like the EU AI Act and GDPR (Article 22), individuals have the legal right not to be subject to solely automated decisions that produce legal or similarly significant effects.

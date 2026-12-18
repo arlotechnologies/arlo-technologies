@@ -9,6 +9,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import LinkButton from '@/components/ui/button/LinkButton';
 import { useRef, useState } from 'react';
+import ThemeToggle from '../ThemeToggle';
 import MobileMenu from '../mobile-menu/MobileMenu';
 import MobileMenuButton from '../mobile-menu/MobileMenuButton';
 import CompanyMenu from './CompanyMenu';
@@ -145,16 +146,17 @@ const Navbar = () => {
               </li>
             </ul>
           </nav>
-          <div className="hidden items-center justify-center xl:flex">
-            <LinkButton
-              href="/signup"
-              className="btn btn-md btn-primary shadow-sm hover:shadow-md transition-all">
-              Get started
-            </LinkButton>
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <ThemeToggle />
+            <div className="hidden xl:block">
+              <LinkButton
+                href="/signup"
+                className="btn btn-md btn-primary shadow-sm hover:shadow-md transition-all">
+                Get started
+              </LinkButton>
+            </div>
+            <MobileMenuButton />
           </div>
-
-          {/* mobile menu ham burger icon  */}
-          <MobileMenuButton />
         </div>
         {/* mobile menu component */}
       </header>

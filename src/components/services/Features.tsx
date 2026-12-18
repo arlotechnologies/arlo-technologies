@@ -1,11 +1,11 @@
 import Image from 'next/image';
 
 const capabilities = [
-  { title: 'Web engineering', text: 'Responsive websites and applications built around the people who will use them.', file: 'service-web-engineering' },
-  { title: 'UI and UX design', text: 'Clear user journeys, reusable interface components, and prototypes you can test.', file: 'service-ui-ux' },
-  { title: 'AI and automation', text: 'Connected workflows that reduce repetitive work without hiding the steps that need human review.', file: 'service-ai-automation' },
-  { title: 'Mobile and offline security', text: 'Mobile experiences that can work offline and keep sensitive information close to the device.', file: 'service-mobile-security' },
-  { title: 'Cloud architecture', text: 'Infrastructure designed around your current workload and what it will need as it grows.', file: 'service-cloud-advisory' },
+  { title: 'Web engineering', text: 'Define the key pages and tasks first, then build responsive layouts, forms, and publishing workflows around them. For a store, agree how checkout, stock, and order handling should work.', file: 'service-web-engineering' },
+  { title: 'UI and UX design', text: 'Map a task from first click to completion. Test a prototype against that task; hand off reusable components and the empty, error, and success states that need to be built.', file: 'service-ui-ux' },
+  { title: 'AI and automation', text: 'Pick one repetitive process, map input and output, then decide which steps can run on rules and which need review. Test ambiguous inputs and failures before expanding.', file: 'service-ai-automation' },
+  { title: 'Mobile and offline security', text: 'Design the screens and data flows around real phone use. When offline access matters, decide what stays on-device, what syncs later, and what happens if edits conflict.', file: 'service-mobile-security' },
+  { title: 'Cloud architecture', text: 'Choose hosting around the application, data, and team operating it. Plan environment separation, backups, monitoring, and how to roll back a release before cutover.', file: 'service-cloud-advisory' },
 ];
 
 export default function Features() {

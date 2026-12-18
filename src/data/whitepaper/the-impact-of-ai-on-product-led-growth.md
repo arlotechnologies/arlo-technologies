@@ -28,7 +28,20 @@ paperLink: '#'
 
 # The impact of AI on product-led growth
 
-AI is accelerating the evolution of product-led growth.  
-Instead of static onboarding and generic in-product flows, modern SaaS products use AI to personalize every interaction based on user behavior and intent.
+AI features contribute to product growth only if they help people complete a meaningful task. Start by defining what successful use looks like.
 
-This creates smarter, self-serve journeys that improve activation, deepen engagement, and increase conversion — the core pillars of a successful PLG strategy.
+## Choose a user outcome
+
+Pick a task such as finding the right document or turning manual notes into a usable summary. Decide how users will recognise a correct answer and recover if the result is poor.
+
+## Check value and cost together
+
+Compare helpful outcomes against a transparent baseline. Track time saved with quality, customer feedback, and the support effort needed to recover from mistakes. Limit the trial until privacy requirements and fallback paths are understood.
+
+## Use a controlled rollout
+
+Give a limited group access, keep a non-AI option for necessary tasks, and review examples before expanding. Make clear when output is generated and can be wrong.
+
+## A useful first step
+
+Do not equate feature clicks or model requests with product growth. Record what the user was able to finish.

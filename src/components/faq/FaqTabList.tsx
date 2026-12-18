@@ -10,7 +10,7 @@ const FaqTabList = () => {
           General
         </Tab>
         <Tab index={1} variant="desktop">
-          Changelog
+          Product updates
         </Tab>
         <Tab index={2} variant="desktop">
           Privacy
@@ -24,7 +24,7 @@ const FaqTabList = () => {
           General
         </Tab>
         <Tab index={1} variant="mobile">
-          Changelog
+          Product updates
         </Tab>
         <Tab index={2} variant="mobile">
           Privacy

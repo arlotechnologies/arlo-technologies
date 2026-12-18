@@ -14,7 +14,7 @@ const whitepaperFaqs = [
     id: 'faq-2',
     question: '2. Why should I read your whitepapers?',
     answer:
-      'Because better decisions start with better understanding. Our research aims to help you explore new opportunities, compare technical approaches, understand potential risks, and discover practical ways to solve real-world technology challenges.',
+      'Use the guide that matches a concrete decision, such as choosing a backend or deciding how to handle an automation failure. Start with the suggested first step before changing a live workflow.',
   },
   {
     id: 'faq-3',
@@ -26,7 +26,7 @@ const whitepaperFaqs = [
     id: 'faq-4',
     question: '4. Are your whitepapers free to access?',
     answer:
-      'Access depends on the individual publication. Where a whitepaper is marked as free, you can explore it without a purchase. Any registration or access requirements will be clearly stated on the relevant publication page.',
+      'You can read the guides in this library directly in your browser. A separate download will be shown only when one is available.',
   },
   {
     id: 'faq-5',

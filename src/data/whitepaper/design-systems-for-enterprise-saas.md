@@ -28,7 +28,20 @@ paperLink: '#'
 
 # Design systems for enterprise SaaS
 
-Design systems are essential for scaling enterprise SaaS products.  
-As platforms grow into multi-module ecosystems, the need for consistent interfaces becomes increasingly critical. A unified design system ensures teams build faster, reduce repeated work, and maintain predictable experiences for end users.
+A design system earns its place when repeated experiences behave consistently across products and teams. It should make the right behaviour easier to implement.
 
-By combining reusable components, automated documentation, and strict accessibility standards, design systems eliminate UI drift and strengthen product identity. This approach empowers product, design, and engineering teams to collaborate more efficiently and deliver enterprise-grade experiences across all surfaces.
+## Start with shared controls
+
+Inventory buttons, fields, dialogs, and tables that appear often. Record how they should behave when loading, when unavailable, and when an error needs attention. Choose tokens that describe intent rather than individual screens.
+
+## Write usage rules
+
+Document when to choose each component, which states it supports, and how focus and errors should appear. Include real content lengths and a compact viewport so a single polished mockup does not define the standard.
+
+## Roll out with a feedback loop
+
+Migrate one high-use journey first. Compare the design reference and live result, including keyboard operation and understandable labels. Use the review to refine the component before wider adoption.
+
+## A useful first step
+
+Start with the recurring interface problem that causes the most rework, not with the largest library you could build.

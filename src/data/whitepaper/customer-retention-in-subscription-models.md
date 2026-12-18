@@ -28,9 +28,20 @@ paperLink: '#'
 
 # Customer retention in subscription models
 
-Retention is the core engine of subscription-based businesses.  
-While acquiring users is costly, keeping them engaged and active produces compounding returns that drive sustainable SaaS growth. As customer expectations increase, platforms must deliver consistent value and personalized experiences to keep subscribers loyal.
+Retention work starts by finding when customers stop receiving useful value. A reminder cannot fix a broken feature or an onboarding promise the product does not meet.
 
-Modern SaaS teams are using automation to streamline onboarding, reinforce product value, and intervene early when usage patterns decline. Predictive models help surface at-risk customers, allowing teams to act before churn occurs. Automated lifecycle messaging — paired with intelligent recommendations — encourages deeper engagement and boosts feature adoption.
+## Make a first-value map
 
-By investing in proactive retention strategies, subscription companies strengthen long-term relationships, improve recurring revenue stability, and build products that customers rely on year after year.
+Choose the earliest task that demonstrates the product’s intended value. Track where new customers stop, and compare the same time since signup rather than combining old and new accounts.
+
+## Distinguish reasons for lapse
+
+Separate payment-recovery cases from voluntary cancellations and inactive accounts that still pay. Read available feedback before deciding whether the next change should be product, support, or billing.
+
+## Pilot one improvement
+
+Try a clearer setup step or remove one barrier to the initial task. Review completed tasks, support requests, and customer feedback. If users become more active but still cannot get the outcome they bought, revisit the product issue.
+
+## A useful first step
+
+Choose one friction point with direct evidence. Avoid broad campaigns that treat every quiet account as the same problem.

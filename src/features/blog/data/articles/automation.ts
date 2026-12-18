@@ -226,7 +226,7 @@ The most personalized message in the world is useless if it lands in the spam fo
 * **SPF (Sender Policy Framework):** Declares which IP addresses are authorized to send mail on behalf of your domain.
 * **DKIM (DomainKeys Identified Mail):** Cryptographically signs emails to prove they were not altered in transit.
 * **DMARC (Domain-based Message Authentication):** Instructs receiving servers what to do if an email fails SPF or DKIM checks.
-* **One-Click Unsubscribe:** Enforce explicit, friction-free unsubscribe headers. Forcing users to log in to unsubscribe will guarantee they mark your domain as spam.
+* **One-Click Unsubscribe:** Enforce explicit, friction-free unsubscribe headers. Do not make people sign in just to unsubscribe. A clear unsubscribe flow reduces friction and makes it easier to respect their preferences.
 
 ---
 
@@ -242,7 +242,7 @@ Automated emails should read like human correspondence:
 ## Key Takeaways
 
 * **Trigger messages based on user behavior, not the calendar.**
-* **Authenticate sending domains with SPF, DKIM, and DMARC to guarantee inbox placement.**
+* **Authenticate your sending domain.** SPF, DKIM, and DMARC help receiving systems assess whether a message is authorised; they do not guarantee inbox placement.
 * **Keep copy concise, empathetic, and focused on helping the recipient succeed.**
 `,
   },

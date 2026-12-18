@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { MotionItem, MotionLink, MotionPanel, MotionStagger } from '@/components/shared/motion/MotionPrimitives';
 import LinkButton from '@/components/ui/button/LinkButton';
 import { footerData } from '../navbar/data';
-import ThemeToggle from '../ThemeToggle';
 import FooterDivider from './FooterDivider';
 import FooterLeftGradient from './FooterLeftGradient';
 import FooterRightGradient from './FooterRightGradient';
@@ -206,7 +205,6 @@ const Footer = () => {
           </RevealAnimation>
         </div>
       </div>
-      <ThemeToggle />
     </footer>
   );
 };

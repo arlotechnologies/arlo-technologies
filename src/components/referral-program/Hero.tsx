@@ -11,12 +11,12 @@ const Hero = () => {
         <div className="text-center">
           <RevealAnimation delay={0.1}>
             <h1 className="lg:text-heading-2">
-              Good Connections Deserve Great Rewards.
+              Introduce a business to Arlo
             </h1>
           </RevealAnimation>
           <RevealAnimation delay={0.2}>
             <p className="mx-auto max-w-[760px] pt-4 text-base sm:text-lg md:text-xl text-secondary/80 dark:text-accent/80 leading-relaxed font-normal">
-              Know a friend, colleague, founder, or business that could benefit from Arlo Technologies? Introduce them to our products and solutions. When an eligible referral becomes a paying customer, you can unlock rewards toward your own subscription.
+              Know a business that needs a website, application, or automation? Ask Arlo how to make the introduction and whether the referral is eligible before you send a link.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
@@ -24,20 +24,20 @@ const Hero = () => {
               <Link
                 href="/contact-us"
                 className="btn btn-primary hover:btn-secondary dark:hover:btn-accent btn-lg md:btn-xl mx-auto w-full md:mx-0 md:w-auto">
-                <span>Get My Referral Link</span>
+                <span>Ask about a referral</span>
               </Link>
             </div>
           </RevealAnimation>
           <RevealAnimation delay={0.35}>
             <p className="text-tagline-2 text-secondary/70 dark:text-accent/70 font-medium">
-              Share what works. Get rewarded for the connection.
+              Make an introduction with the business’s permission.
             </p>
           </RevealAnimation>
         </div>
         <div className="space-y-[14px] text-center">
           <RevealAnimation delay={0.4}>
             <p className="text-secondary dark:text-accent mb-3 text-lg md:text-xl font-medium">
-              One introduction. More value for both sides.
+              For businesses exploring software, websites, or automation
             </p>
           </RevealAnimation>
           <div className="flex items-start justify-center gap-4">

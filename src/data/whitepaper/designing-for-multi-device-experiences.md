@@ -28,7 +28,20 @@ paperLink: '#'
 
 # Designing for multi-device experiences
 
-Multi-device usability has become a key expectation in modern SaaS.  
-Users move fluidly between desktop, mobile, tablets, and even emerging device types — expecting consistent, responsive experiences everywhere.
+A multi-device product should preserve the user’s task, not force the same layout onto every screen.
 
-Strong design systems, shared components, and automated testing help SaaS teams maintain performance and visual consistency across all devices, enabling seamless and productive user journeys.
+## Choose the task before the layout
+
+Pick a representative journey such as reviewing an order or opening a saved item. List the information needed at each step and whether the user must resume it later on another device.
+
+## Design for constraints
+
+Keep essential controls usable on a narrow screen and when text is enlarged. Show a clear state when information is stale, unavailable, or waiting to sync. Do not imply routine background sync if a feature works only on its original device.
+
+## Test with interruptions
+
+Start on a small phone, interrupt the journey, then resume or find the same item on a larger screen as applicable. Also try keyboard-only use with focus visible. Record what was preserved, what was lost, and how the user can recover.
+
+## A useful first step
+
+A reliable handoff respects the person’s expectation of where their information is stored and what actually follows them to another device.

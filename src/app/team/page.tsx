@@ -16,7 +16,11 @@ export default function TeamPage() {
         <div className="max-w-3xl space-y-5">
           <span className="badge badge-green">The studio</span>
           <h1 id="studio-title">Design and engineering at Arlo Technologies</h1>
-          <p className="text-lg">We work on websites, software products, and automation. Start by telling us what you want to build or improve.</p>
+          <p className="text-lg">Arlo is a design and engineering studio based in Hyderabad. We plan, design, and build websites, software products, and automation around the work your customers or team need to do.</p>
+          <section className="space-y-2" aria-labelledby="studio-collaboration">
+            <h2 id="studio-collaboration" className="text-heading-5">What to bring to a first conversation</h2>
+            <p>An existing link, screenshot, or rough description is enough. Tell us who uses it, what slows them down, and any deadline or tool we need to work around. We can then discuss what a first release should include.</p>
+          </section>
           <div className="flex flex-wrap gap-3">
             <Link href="/case-study" className="btn btn-primary btn-md">See selected work</Link>
             <Link href="/contact-us" className="btn btn-md btn-white dark:btn-transparent">Contact Arlo</Link>

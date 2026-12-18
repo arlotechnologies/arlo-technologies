@@ -27,8 +27,8 @@ const About = () => {
                     </RevealAnimation>
                     <RevealAnimation delay={0.4}>
                       <p className="text-accent/60">
-                        Arlo Technologies transforms ambitious concepts into intelligent software, enterprise platforms,
-                        and secure digital products through deep engineering expertise, AI automation, and human-centered craft.
+                        Arlo Technologies designs and builds websites, applications, and automation. Bring us a storefront that
+                        needs clearer product discovery, a workflow that relies on manual follow-ups, or an idea you want to test before committing to a full build.
                       </p>
                     </RevealAnimation>
                   </div>

@@ -8,9 +8,9 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 
 export const metadata: Metadata = {
   ...defaultMetadata,
-  title: 'Sitemap | Explore the Arlo Technologies Ecosystem',
+  title: 'Site Directory | Arlo Technologies',
   description:
-    'Discover everything Arlo Technologies has to offer—from intelligent products and digital solutions to practical resources, customer support, and company information.',
+    'Find Arlo services, products, client work, the Journal, support, and policies by topic.',
   alternates: {
     canonical: 'https://arlotechnologies.in/sitemap',
   },
@@ -33,7 +33,7 @@ const SitemapPage = () => {
                   Can&apos;t Find What You&apos;re Looking For?
                 </h2>
                 <p className="text-secondary/70 dark:text-accent/70 text-tagline-1 max-w-[620px] mx-auto">
-                  Our team is available to assist you. Whether you need technical documentation, custom solution pricing, or enterprise consultation, we&apos;re here to help.
+                  For an existing product or project, start with Support. For a new project, use Contact and tell us what you need to build.
                 </p>
               </div>
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -1,42 +1,28 @@
+import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 const faqData = [
   {
-    id: 1,
-    question: 'What is privacy in the digital world?',
-    answer:
-      'Your online presence can disclose a wealth of personal information—your habits, whereabouts, and even your identity. Safeguarding your privacy is crucial in thwarting identity theft, avoiding unwanted surveillance, and preventing the misuse of your private information.',
+    "id": 1,
+    "question": "Where can I read the website privacy policy?",
+    "answer": "The Privacy Policy is the source for details about information handled through this site and the contact options for privacy questions.",
+    "link": "/privacy-policy",
+    "linkLabel": "Read the Privacy Policy"
   },
   {
-    id: 2,
-    question: 'Why is online privacy important?',
-    answer:
-      'Your online presence can disclose a wealth of personal information—your habits, whereabouts, and even your identity. Safeguarding your privacy is crucial in thwarting identity theft, avoiding unwanted surveillance, and preventing the misuse of your private information.',
+    "id": 2,
+    "question": "Where are privacy notices for a specific product?",
+    "answer": "Open the product page and look for its privacy or legal information. Check the notice for the product you use rather than assuming all Arlo products work the same way.",
+    "link": "/products",
+    "linkLabel": "Find your product"
   },
   {
-    id: 3,
-    question: 'How can I protect my privacy online?',
-    answer:
-      'Your online presence can disclose a wealth of personal information—your habits, whereabouts, and even your identity. Safeguarding your privacy is crucial in thwarting identity theft, avoiding unwanted surveillance, and preventing the misuse of your private information.',
-  },
-  {
-    id: 4,
-    question: 'Are my messages really private?',
-    answer:
-      'Your online presence can disclose a wealth of personal information—your habits, whereabouts, and even your identity. Safeguarding your privacy is crucial in thwarting identity theft, avoiding unwanted surveillance, and preventing the misuse of your private information.',
-  },
-  {
-    id: 5,
-    question: 'What data do websites collect about me?',
-    answer:
-      'Your online presence can disclose a wealth of personal information—your habits, whereabouts, and even your identity. Safeguarding your privacy is crucial in thwarting identity theft, avoiding unwanted surveillance, and preventing the misuse of your private information.',
-  },
-  {
-    id: 6,
-    question: 'What is a privacy policy?',
-    answer:
-      'Your online presence can disclose a wealth of personal information—your habits, whereabouts, and even your identity. Safeguarding your privacy is crucial in thwarting identity theft, avoiding unwanted surveillance, and preventing the misuse of your private information.',
-  },
+    "id": 3,
+    "question": "What should I avoid sharing in a support request?",
+    "answer": "Leave out passwords, one-time codes, secret keys, and private documents. If a screenshot helps explain the issue, remove personal or confidential information first.",
+    "link": "/support",
+    "linkLabel": "Get help safely"
+  }
 ];
 
 const PrivacyTab = () => {
@@ -58,7 +44,12 @@ const PrivacyTab = () => {
             iconType="arrow">
             {item.question}
           </AccordionTrigger>
-          <AccordionContent value={item.id.toString()}>{item.answer}</AccordionContent>
+          <AccordionContent value={item.id.toString()}>
+            {item.answer}
+            <Link href={item.link} className="mt-3 block w-fit font-medium underline underline-offset-4">
+              {item.linkLabel}
+            </Link>
+          </AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

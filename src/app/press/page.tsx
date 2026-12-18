@@ -18,12 +18,13 @@ export default function PressPage() {
           <h1 id="press-title">Press and media inquiries</h1>
           <p className="text-lg">
             Arlo Technologies is a software studio working on websites, digital products, and automation.
-            For press questions, company information, or permission to use brand assets, contact Arlo directly.
+            For interviews, company information, or permission to use brand assets, contact Arlo directly. Include your publication or organisation, the topic, what you need, and your deadline.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/contact-us" className="btn btn-primary btn-md">Contact Arlo</Link>
+            <Link href="/contact-us" className="btn btn-primary btn-md">Send a media inquiry</Link>
             <Link href="/about" className="btn btn-md btn-white dark:btn-transparent">About the company</Link>
             <Link href="/case-study" className="btn btn-md btn-white dark:btn-transparent">Selected work</Link>
+            <Link href="/brandkit" className="btn btn-md btn-white dark:btn-transparent">Open the brand kit</Link>
           </div>
         </div>
       </section>

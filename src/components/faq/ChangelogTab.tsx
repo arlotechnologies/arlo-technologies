@@ -1,42 +1,28 @@
+import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
-export const faqData = [
+const faqData = [
   {
-    id: 1,
-    question: 'What is a changelog?',
-    answer:
-      'We diligently update the changelog each time we roll out new features, implement enhancements, or address bugs. This process usually occurs on a biweekly or monthly schedule, ensuring that our users are always informed about the latest improvements and fixes.',
+    "id": 1,
+    "question": "Where can I read what Arlo is sharing?",
+    "answer": "The Arlo Journal is a place to read articles and company updates. For a feature or fix in a specific release, ask Support about the product and version.",
+    "link": "/blog",
+    "linkLabel": "Read the Arlo Journal"
   },
   {
-    id: 2,
-    question: 'How often is the changelog updated?',
-    answer:
-      'We diligently update the changelog each time we roll out new features, implement enhancements, or address bugs. This process usually occurs on a biweekly or monthly schedule, ensuring that our users are always informed about the latest improvements and fixes.',
+    "id": 2,
+    "question": "How do I report an issue after an update?",
+    "answer": "Send Support the product name, version, device or browser, and the steps that reproduce the problem. Include what changed after the update, if you know it.",
+    "link": "/support",
+    "linkLabel": "Contact Support"
   },
   {
-    id: 3,
-    question: 'Where can I view the latest changelog?',
-    answer:
-      'We diligently update the changelog each time we roll out new features, implement enhancements, or address bugs. This process usually occurs on a biweekly or monthly schedule, ensuring that our users are always informed about the latest improvements and fixes.',
-  },
-  {
-    id: 4,
-    question: 'Am I get notified when something changes?',
-    answer:
-      'We diligently update the changelog each time we roll out new features, implement enhancements, or address bugs. This process usually occurs on a biweekly or monthly schedule, ensuring that our users are always informed about the latest improvements and fixes.',
-  },
-  {
-    id: 5,
-    question: 'What types of updates are included?',
-    answer:
-      'We diligently update the changelog each time we roll out new features, implement enhancements, or address bugs. This process usually occurs on a biweekly or monthly schedule, ensuring that our users are always informed about the latest improvements and fixes.',
-  },
-  {
-    id: 6,
-    question: 'Are minor fixes always included in the changelog?',
-    answer:
-      'We diligently update the changelog each time we roll out new features, implement enhancements, or address bugs. This process usually occurs on a biweekly or monthly schedule, ensuring that our users are always informed about the latest improvements and fixes.',
-  },
+    "id": 3,
+    "question": "What if a change is not listed?",
+    "answer": "Ask Support about the specific product and version. A change missing from the changelog does not tell you whether it is available in your account.",
+    "link": "/support",
+    "linkLabel": "Ask about a release"
+  }
 ];
 
 const ChangelogTab = () => {
@@ -58,7 +44,12 @@ const ChangelogTab = () => {
             iconType="arrow">
             {item.question}
           </AccordionTrigger>
-          <AccordionContent value={item.id.toString()}>{item.answer}</AccordionContent>
+          <AccordionContent value={item.id.toString()}>
+            {item.answer}
+            <Link href={item.link} className="mt-3 block w-fit font-medium underline underline-offset-4">
+              {item.linkLabel}
+            </Link>
+          </AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

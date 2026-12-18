@@ -4,7 +4,7 @@ export default function CareerContent() {
       <div className="main-container">
         <div className="mx-auto max-w-3xl space-y-5">
           <h1>Careers at Arlo Technologies</h1>
-          <p>Find current openings and internship opportunities. When applications are open, each posting lists its requirements, terms, and deadline.</p>
+          <p>Check current openings and internships below. Read the posting for the role’s work, eligibility, location, and application deadline before applying.</p>
           <a href="#open-positions" className="btn btn-primary">Check current openings</a>
         </div>
       </div>

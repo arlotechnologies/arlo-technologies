@@ -11,8 +11,8 @@ interface WhyArloItem {
 const reasons: WhyArloItem[] = [
   {
     id: 1,
-    title: 'Built Around Your Goals',
-    description: 'We start with your vision and create solutions aligned with your objectives.',
+    title: 'Scope before development',
+    description: 'Agree on the users, priority workflow, and first-release scope before committing to a build.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="12" r="10" />
@@ -23,8 +23,8 @@ const reasons: WhyArloItem[] = [
   },
   {
     id: 2,
-    title: 'AI-Powered Possibilities',
-    description: 'We explore intelligent technologies that simplify workflows and unlock new opportunities.',
+    title: 'Automation where it helps',
+    description: 'Start with the repetitive task. Use a straightforward rule when it works, and keep a human review step where mistakes would matter.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2v4" />
@@ -40,8 +40,8 @@ const reasons: WhyArloItem[] = [
   },
   {
     id: 3,
-    title: 'Design That Feels Natural',
-    description: 'We create intuitive digital experiences that make complex technology easier to use.',
+    title: 'Design around the next action',
+    description: 'Help visitors find the right product, understand an unfamiliar service, or complete an enquiry without guessing what comes next.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 20h9" />
@@ -51,8 +51,8 @@ const reasons: WhyArloItem[] = [
   },
   {
     id: 4,
-    title: 'Engineering for Growth',
-    description: 'We build with scalability, reliability, and long-term improvement in mind.',
+    title: 'Plan for handover',
+    description: 'Agree on who owns the code, hosting and accounts, and what your team needs to update the site or troubleshoot a problem.',
     icon: ({ className }) => (
       <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
@@ -100,7 +100,7 @@ const WhyArlo: FC = () => {
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
             <p className="text-secondary dark:text-accent text-xl font-medium">
-              Innovation With Intention.
+              What you can expect from working with us.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.4}>

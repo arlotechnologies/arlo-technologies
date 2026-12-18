@@ -11,13 +11,12 @@ const AffiliateCTA = () => {
           </RevealAnimation>
           <RevealAnimation delay={0.2}>
             <h2 className="text-heading-3 md:text-heading-2 font-normal">
-              Let&apos;s Grow Something Meaningful Together.
+              Tell us about your audience
             </h2>
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
             <p className="text-secondary/80 dark:text-accent/80 text-base md:text-lg max-w-[640px] mx-auto leading-relaxed">
-              Help businesses explore smarter ways to build, automate, and grow. Reach out to our partnerships team
-              to discuss affiliate collaboration, product tiers, and attribution terms.
+              Send your public channel link, the type of content you publish, and the product or service you want to cover. Read the Affiliate Policy for the programme rules.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.4}>
@@ -25,7 +24,7 @@ const AffiliateCTA = () => {
               <LinkButton
                 href="/contact-us"
                 className="btn btn-pair-left btn-lg w-full sm:w-auto">
-                Apply to Become an Affiliate
+                Ask about joining
               </LinkButton>
               <LinkButton
                 href="/affiliate-policy"

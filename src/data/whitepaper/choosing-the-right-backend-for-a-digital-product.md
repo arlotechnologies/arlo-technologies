@@ -29,6 +29,20 @@ paperLink: '#'
 
 # Choosing the Right Backend for a Digital Product
 
-Every modern digital product needs authentication, persistent data storage, business logic execution, and API integration. Yet the options available today—from bespoke microservices to serverless functions and full-featured Backend-as-a-Service platforms—can be overwhelming.
+Choose backend tooling around the first product journeys and the team that will operate them. A feature list is not a substitute for testing what must work.
 
-This whitepaper walks product creators through a structured evaluation methodology, helping you weigh development velocity against operational sovereignty, predict infrastructure costs, and choose a stack built to scale alongside your ambition.
+## Write down the requirements
+
+List data relationships, access rules, file needs, and expected publishing or notification behaviour. Make distinctions such as whether the application needs accounts or whether a simple enquiry form is enough.
+
+## Prototype the riskiest task
+
+Try one representative flow with synthetic data. Check that access rules hold, errors are understandable, and data can be exported. Compare who will maintain backups, updates, and incident handling for each option.
+
+## Record why you chose it
+
+Write down the tradeoffs and when you would reconsider them. Capture quantities in a usage forecast rather than relying on entry pricing. Keep migration pathways visible while avoiding needless complexity in the first release.
+
+## A useful first step
+
+Pick the simplest option the team can securely operate once real users and their information are involved.

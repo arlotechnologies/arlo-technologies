@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: 'Technical Guides & Whitepapers | Arlo Technologies',
   alternates: { canonical: '/whitepaper' },
   description:
-    'Explore practical research, technical perspectives, and implementation-focused guides from Arlo Technologies. Ideas that inform, research that moves technology forward.',
+    'Read practical browser-based guides on software architecture, workflow automation, product design, security, and operating AI systems.',
 };
 
 const page = () => {

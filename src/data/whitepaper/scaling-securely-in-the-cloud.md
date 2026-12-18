@@ -28,8 +28,20 @@ paperLink: '#'
 
 # Scaling securely in the cloud
 
-Security and trust remain the cornerstone of every high-performing SaaS product.  
-As platforms scale across regions and handle greater volumes of data, automation becomes critical to maintaining strong security without slowing innovation.
+Before adding infrastructure, list what needs protecting and which teams and services need to touch it. New capacity should not obscure who controls access.
 
-This whitepaper explores how leading SaaS teams secure their cloud environments, streamline compliance, enforce governance through automated policies, and build customer confidence while expanding globally.  
-By pairing cloud-native automation with intelligent monitoring, companies can scale faster — and far more safely — than ever before.
+## Set a baseline
+
+Inventory environments, storage, and service identities. Keep production credentials out of development. Assign an owner to each sensitive service and start with the narrow permissions its task needs.
+
+## Plan the operational checks
+
+Decide which signals should prompt a human review, who responds, and how changes are tracked. Set aside time to rehearse restoration and access removal in a safe environment.
+
+## Review each scaling step
+
+As workloads grow, test that core access rules, backups, and monitoring still work at the required pace. Follow contracts and applicable requirements rather than inferring that a cloud feature alone satisfies them.
+
+## A useful first step
+
+When adding a new background job, record why it needs each permission and check that a failure cannot interrupt unrelated services.

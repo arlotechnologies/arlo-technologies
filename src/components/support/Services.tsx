@@ -15,12 +15,11 @@ const Services = () => {
           </RevealAnimation>
           <div className="space-y-3">
             <RevealAnimation delay={0.2}>
-              <h2 className="mx-auto max-w-[810px]">Support Tailored to Your Questions and Needs.</h2>
+              <h2 className="mx-auto max-w-[810px]">Choose how to get help</h2>
             </RevealAnimation>
             <RevealAnimation delay={0.3}>
               <p className="mx-auto max-w-[620px]">
-                Choose the channel that fits your enquiry—from direct conversations and structured technical requests
-                to self-serve documentation.
+                Check product guidance, report a technical issue, or contact us about a new project.
               </p>
             </RevealAnimation>
           </div>
@@ -39,17 +38,17 @@ const Services = () => {
                   </div>
                 </div>
                 <div className="space-y-3 text-center flex-1">
-                  <span className="text-tagline-3 uppercase tracking-wider text-secondary/60 dark:text-accent/60 font-semibold">Live Chat</span>
-                  <h3 className="text-heading-5">Real Conversations. Clear Answers.</h3>
+                  <span className="text-tagline-3 uppercase tracking-wider text-secondary/60 dark:text-accent/60 font-semibold">Project inquiries</span>
+                  <h3 className="text-heading-5">Discuss a new project</h3>
                   <p className="text-secondary/80 dark:text-accent/80 text-sm leading-relaxed">
-                    Have a question about our services or solutions? Connect with our team to discuss your needs, explore possibilities, and find the right direction.
+                    Tell us what you want to build or improve, who will use it, and when you need it.
                   </p>
                 </div>
                 <div className="text-center pt-2">
                   <LinkButton
                     href="/contact-us"
                     className="btn btn-white hover:btn-secondary dark:btn-transparent dark:hover:btn-accent btn-md w-full">
-                    Start a Conversation
+                    Contact Arlo
                   </LinkButton>
                 </div>
               </div>
@@ -67,17 +66,17 @@ const Services = () => {
                   </div>
                 </div>
                 <div className="space-y-3 text-center flex-1">
-                  <span className="text-tagline-3 uppercase tracking-wider text-secondary/60 dark:text-accent/60 font-semibold">Support Ticket</span>
-                  <h3 className="text-heading-5">Every Request Deserves Attention.</h3>
+                  <span className="text-tagline-3 uppercase tracking-wider text-secondary/60 dark:text-accent/60 font-semibold">Product support</span>
+                  <h3 className="text-heading-5">Report an issue</h3>
                   <p className="text-secondary/80 dark:text-accent/80 text-sm leading-relaxed">
-                    Submit your question, describe the issue you&apos;re facing, and give our team the context needed to understand your request and work toward a resolution.
+                    Include the product, device or browser, steps to reproduce the issue, and any error message. Leave out passwords and access tokens.
                   </p>
                 </div>
                 <div className="text-center pt-2">
                   <LinkButton
                     href="#ticket-form"
                     className="btn btn-white hover:btn-secondary dark:btn-transparent dark:hover:btn-accent btn-md w-full">
-                    Submit a Ticket
+                    Go to support form
                   </LinkButton>
                 </div>
               </div>
@@ -95,17 +94,17 @@ const Services = () => {
                   </div>
                 </div>
                 <div className="space-y-3 text-center flex-1">
-                  <span className="text-tagline-3 uppercase tracking-wider text-secondary/60 dark:text-accent/60 font-semibold">Knowledge Base</span>
-                  <h3 className="text-heading-5">Find Answers. Build Confidence.</h3>
+                  <span className="text-tagline-3 uppercase tracking-wider text-secondary/60 dark:text-accent/60 font-semibold">Self-service</span>
+                  <h3 className="text-heading-5">Read the documentation</h3>
                   <p className="text-secondary/80 dark:text-accent/80 text-sm leading-relaxed">
-                    Explore tutorials, product guides, frequently asked questions, and practical resources designed to help you understand technology and solve common challenges.
+                    Look for available guides before troubleshooting an integration or changing a setting.
                   </p>
                 </div>
                 <div className="text-center pt-2">
                   <LinkButton
                     href="/documentation"
                     className="btn btn-white hover:btn-secondary dark:btn-transparent dark:hover:btn-accent btn-md w-full">
-                    Explore Resources
+                    Open documentation
                   </LinkButton>
                 </div>
               </div>

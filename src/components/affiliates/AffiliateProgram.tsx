@@ -13,17 +13,16 @@ const AffiliateProgram = () => {
             <div className="mx-auto max-w-[760px] space-y-4 text-center">
               <span className="badge badge-green mb-2">Partner With Arlo</span>
               <h1 className="text-heading-3 sm:text-heading-2 md:text-heading-1 font-normal">
-                Turn Your Influence Into Opportunity.
+                The Arlo affiliate programme
               </h1>
               <p className="text-secondary/80 dark:text-accent/80 text-base md:text-lg max-w-[680px] mx-auto leading-relaxed">
-                Help businesses discover smarter ways to build, automate, and grow. Partner with Arlo Technologies to
-                introduce relevant products to your audience and earn commissions on eligible, successfully attributed sales.
+                Tell us who your audience is, where you publish, and which Arlo products or services fit. Check the Affiliate Policy before applying or publishing an offer.
               </p>
               <div className="mt-7 md:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <LinkButton
                   href="/contact-us"
                   className="btn btn-pair-left btn-xl w-full sm:w-auto">
-                  Apply to Become an Affiliate
+                  Ask about joining
                 </LinkButton>
                 <LinkButton
                   href="/affiliate-policy"
@@ -46,13 +45,12 @@ const AffiliateProgram = () => {
           <div className="max-w-[830px] space-y-4">
             <RevealAnimation delay={0.3}>
               <h2 className="text-heading-4 sm:text-heading-3 font-normal">
-                More than a link. A partnership built around value.
+                Where an affiliate recommendation makes sense
               </h2>
             </RevealAnimation>
             <RevealAnimation delay={0.4}>
               <p className="text-secondary/80 dark:text-accent/80 text-base md:text-lg leading-relaxed">
-                We believe affiliate marketing works best when it is rooted in genuine relevance and technical substance.
-                We collaborate with affiliates who take pride in recommending tools and services that genuinely empower their audience.
+                Show how a product fits a problem your audience already faces. A tutorial, a comparison, or an explanation of your own use is more useful than a bare link.
               </p>
             </RevealAnimation>
             <RevealAnimation delay={0.5}>

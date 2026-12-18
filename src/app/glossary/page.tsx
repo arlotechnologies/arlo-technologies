@@ -5,11 +5,11 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/glossary' },
   ...defaultMetadata,
-  title: 'Productivity Glossary — The Language of Getting More Done || Arlo Technologies',
+  alternates: { canonical: '/glossary' },
+  title: 'Software, AI & Product Glossary | Arlo Technologies',
   description:
-    'Explore the concepts, tools, and technologies powering modern productivity. From artificial intelligence and automation to APIs, cloud computing, and zero-trust security.',
+    'Plain-language definitions and examples for software, AI, automation, and product design. Browse technical terms from API to zero trust.',
 };
 
 const page = () => {

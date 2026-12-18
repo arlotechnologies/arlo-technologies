@@ -11,15 +11,16 @@ import Link from 'next/link';
 import { useState } from 'react';
 import RevealAnimation from '../animation/RevealAnimation';
 import { submitForm } from '@/lib/forms/submit';
+import { officeLocation } from '@/data/officeLocation';
 
 const contactInfoCards = [
   {
     id: 1,
     icon: homeIcon,
     title: 'Visit Our Office',
-    address: 'No. 5, Dwarka Nagar, Kothapet, Hyderabad, Telangana 500035, India.',
+    address: officeLocation.address,
     actionLabel: 'Get Directions',
-    actionLink: 'https://www.google.com/maps/search/?api=1&query=No.+5,+Dwarka+Nagar,+Kothapet,+Hyderabad,+Telangana+500035,+India',
+    actionLink: officeLocation.directionsUrl,
     gradient: gradientOne,
     gradientClass: 'top-[-187px] left-[174px] -rotate-[78deg]',
   },
@@ -112,18 +113,18 @@ const ContactInfo = ({ formsAvailable }: { formsAvailable: boolean }) => {
             </RevealAnimation>
             <RevealAnimation delay={0.2}>
               <h1 className="text-heading-3 sm:text-heading-2 md:text-heading-1 font-normal leading-tight">
-                Every Great Idea Starts With a Conversation.
+                Discuss your project with Arlo
               </h1>
             </RevealAnimation>
             <RevealAnimation delay={0.3}>
               <p className="text-secondary/70 dark:text-accent/70 text-tagline-1 max-w-[720px] mx-auto">
-                Have a project in mind, a challenge to solve, or a vision you&apos;re ready to bring to life? We&apos;d love to hear from you. Tell us what you&apos;re working on, and let&apos;s explore how Arlo Technologies can help you take the next step.
+                Tell us what you want to build or improve, who it needs to serve, and what would make the project a success. If you have a public link or an example, include it.
               </p>
             </RevealAnimation>
             <RevealAnimation delay={0.4}>
               <div className="pt-2">
                 <a href="#contact-form" className="btn btn-md btn-primary hover:btn-secondary dark:btn-accent">
-                  Let&apos;s Talk
+                  Go to project inquiries
                 </a>
               </div>
             </RevealAnimation>
@@ -193,9 +194,9 @@ const ContactInfo = ({ formsAvailable }: { formsAvailable: boolean }) => {
               <RevealAnimation delay={0.3}>
                 <div className="dark:bg-background-6 w-full rounded-4xl bg-white p-6 md:p-9 lg:p-11 shadow-sm border border-stroke-3 dark:border-stroke-7">
                   <div className="mb-8 space-y-2">
-                  <h2 className="text-heading-4 sm:text-heading-3 font-normal">Tell Us What You Have in Mind.</h2>
+                  <h2 className="text-heading-4 sm:text-heading-3 font-normal">What are you working on?</h2>
                   <p className="text-secondary/70 dark:text-accent/70 text-tagline-1">
-                    Share what you’re building, the timeline you have in mind, and where you need help.
+                    Share your goal, the current setup, and any timeline, budget, or integration constraints. Do not include passwords or private access details.
                   </p>
                 </div>
 

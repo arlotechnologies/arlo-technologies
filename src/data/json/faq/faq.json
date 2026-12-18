@@ -1,22 +1,32 @@
 [
   {
     "id": 1,
-    "question": "What is the primary role of a business agency?",
-    "answer": "A business agency helps companies grow by offering strategic services like branding, digital marketing, business consulting, and customer experience optimization. Their goal is to improve performance and scalability."
+    "question": "What can Arlo Technologies build?",
+    "answer": "Arlo works on websites, web applications, mobile apps, and automation. Tell us what people need to do, which systems are already in use, and what would make the work a success."
   },
   {
     "id": 2,
-    "question": "What kinds of services should I anticipate from a business agency?",
-    "answer": "Typical services include market research, brand strategy, SEO and content marketing, web development, paid advertising, and ongoing performance analytics to track growth and ROI."
+    "question": "What should I send for a first project discussion?",
+    "answer": "Share the problem, who is affected, the timeline you have in mind, and constraints such as budget, existing software, or data handling. A short brief or a public link is enough to start."
   },
   {
     "id": 3,
-    "question": "How often should I consider updating my website?",
-    "answer": "A website should be reviewed every 6–12 months for performance, design trends, SEO updates, and new technology. Major updates are recommended at least every 2–3 years to stay competitive."
+    "question": "Can you help with an existing website or application?",
+    "answer": "Yes, you can ask about improving or extending an existing build. Include the current stack if you know it, a public link if available, and examples of what is not working. Do not send credentials."
   },
   {
     "id": 4,
-    "question": "Why is digital marketing essential for modern businesses?",
-    "answer": "Digital marketing allows businesses to reach targeted audiences, build brand awareness, and drive conversions through channels like social media, email marketing, SEO, and PPC."
+    "question": "Can I ask for an estimate before deciding?",
+    "answer": "Yes. An estimate depends on the work involved, especially integrations, migrations, and content. Share the essentials first so we can discuss what can be estimated and what still needs to be checked."
+  },
+  {
+    "id": 5,
+    "question": "How do I get help with something I already use?",
+    "answer": "Go to Support for account, product, and technical issues. Include the product name, device or browser, what you expected to happen, and the error or steps you can reproduce."
+  },
+  {
+    "id": 6,
+    "question": "Where can I see examples before reaching out?",
+    "answer": "Browse the portfolio and case studies. Look for a project with a similar audience, workflow, or technical constraint, then mention it in your inquiry."
   }
 ]

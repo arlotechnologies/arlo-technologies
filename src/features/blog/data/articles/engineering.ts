@@ -77,7 +77,7 @@ As technologist Dan McKinley famously noted in *Choose Boring Technology*, every
 
 If you spend your innovation tokens on your database, your build tool, your hosting infrastructure, and your state management library, you will have no innovation tokens left for the only thing your customers actually care about: **your product's core business value**.
 
-Use proven, stable, well-documented technologies for 90% of your stack, and reserve your creative energy for solving your customers' unique problems.
+Prefer stable, documented tools for routine parts of the stack. Adopt a less familiar tool only when you can name the specific product requirement it serves and how your team will operate it.
 
 ---
 
@@ -239,8 +239,8 @@ Third-party dependencies deserve the same security review as your own code. A vu
 
 ### 5. Input Sanitization & Parameterized Queries
 Never concatenate raw user input into database queries or HTML templates:
-* Use modern ORMs or prepared statements that eliminate SQL injection vectors.
-* Sanitize all rendered user strings to prevent Cross-Site Scripting (XSS).
+* Use parameterised queries for user-supplied values. Using an ORM does not make hand-written queries safe automatically.
+* Keep user text as text. For content that intentionally includes HTML, use a maintained sanitiser and allow only the markup the feature needs.
 
 ---
 
@@ -327,7 +327,7 @@ Never retry a failed network request immediately in a tight loop. Use exponentia
 If a network disconnects while processing a payment API call, retrying could accidentally charge the customer twice. Pass a unique **Idempotency Key** with every mutation request so the server recognizes duplicate attempts and processes the transaction exactly once.
 
 ### 3. Handle Webhook Signatures
-Always cryptographically verify the HMAC signature on incoming webhooks (e.g. Stripe, WhatsApp Cloud API) to ensure the payload actually originated from the verified provider and was not forged by an attacker.
+Verify incoming webhooks using the provider’s documented signing method before changing state. Check how the provider recommends handling duplicate events and when it retries delivery.
 
 ---
 

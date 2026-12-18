@@ -37,13 +37,14 @@ const LegalPageLayout = ({
   children,
 }: LegalPageLayoutProps) => {
   const pathname = usePathname();
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'unavailable'>('idle');
 
-  const handleCopyLink = () => {
-    if (typeof window !== 'undefined') {
-      navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('unavailable');
     }
   };
 
@@ -97,6 +98,7 @@ const LegalPageLayout = ({
                     <Link
                       key={link.href}
                       href={link.href}
+                      aria-current={isActive ? 'page' : undefined}
                       className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
                         isActive
                           ? 'bg-primary-500 text-white shadow-xs'
@@ -146,15 +148,20 @@ const LegalPageLayout = ({
                     type="button"
                     onClick={handleCopyLink}
                     className="inline-flex items-center gap-1.5 text-secondary/70 dark:text-accent/70 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-                    <span>{copied ? '✓ Link Copied' : '🔗 Copy Document Link'}</span>
+                    <span>Copy document link</span>
                   </button>
                   <button
                     type="button"
                     onClick={handlePrint}
                     className="inline-flex items-center gap-1.5 text-secondary/70 dark:text-accent/70 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-                    <span>🖨️ Print / PDF</span>
+                    <span>Print or save PDF</span>
                   </button>
                 </div>
+
+                <p role="status" className={copyStatus === 'idle' ? 'sr-only' : 'text-xs text-secondary/70 dark:text-accent/70'}>
+                  {copyStatus === 'copied' && 'Link copied.'}
+                  {copyStatus === 'unavailable' && 'Copy the link from your browser address bar.'}
+                </p>
 
                 {/* Statutory Contact Box */}
                 <div className="p-4 rounded-2xl bg-background-2 dark:bg-background-8 border border-stroke-3 dark:border-stroke-7 text-xs space-y-2">
@@ -175,7 +182,7 @@ const LegalPageLayout = ({
           </aside>
 
           {/* Main Legal Content */}
-          <main className="lg:col-span-8 space-y-8">{children}</main>
+          <article className="min-w-0 space-y-8 lg:col-span-8">{children}</article>
         </div>
       </div>
     </div>

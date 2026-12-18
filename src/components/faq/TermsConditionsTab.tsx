@@ -1,42 +1,28 @@
+import Link from 'next/link';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 const faqData = [
   {
-    id: 1,
-    question: 'What are terms & conditions?',
-    answer:
-      'Accepting the Terms & Conditions ensures that you understand your rights, responsibilities, and our policies while using our services. It protects both you and our platform.',
+    "id": 1,
+    "question": "Where can I read the website terms?",
+    "answer": "Start with the full Terms of Use. For a specific engagement or product, also check the terms that apply to that project or product.",
+    "link": "/terms-conditions",
+    "linkLabel": "Read the Terms of Use"
   },
   {
-    id: 2,
-    question: 'Why do i need to accept the terms & conditions?',
-    answer:
-      'Accepting the Terms & Conditions ensures that you understand your rights, responsibilities, and our policies while using our services. It protects both you and our platform.',
+    "id": 2,
+    "question": "Where can I find the refund or cancellation rules?",
+    "answer": "Read the Refund Policy and check the agreement or order for your purchase. If you need help, have the order or project reference ready.",
+    "link": "/refund-policy",
+    "linkLabel": "Read the Refund Policy"
   },
   {
-    id: 3,
-    question: 'Can the terms & conditions change?',
-    answer:
-      'Accepting the Terms & Conditions ensures that you understand your rights, responsibilities, and our policies while using our services. It protects both you and our platform.',
-  },
-  {
-    id: 4,
-    question: 'What happens if I violate the terms & conditions?',
-    answer:
-      'Accepting the Terms & Conditions ensures that you understand your rights, responsibilities, and our policies while using our services. It protects both you and our platform.',
-  },
-  {
-    id: 5,
-    question: 'Where can I read the full terms & conditions?',
-    answer:
-      'Accepting the Terms & Conditions ensures that you understand your rights, responsibilities, and our policies while using our services. It protects both you and our platform.',
-  },
-  {
-    id: 6,
-    question: 'What kind of activities are prohibited under your terms?',
-    answer:
-      'Accepting the Terms & Conditions ensures that you understand your rights, responsibilities, and our policies while using our services. It protects both you and our platform.',
-  },
+    "id": 3,
+    "question": "Where are the company disclosures and other policies?",
+    "answer": "The Legal Hub links to the core policy pages and lists the published company disclosures and contact details.",
+    "link": "/legal",
+    "linkLabel": "Open the Legal Hub"
+  }
 ];
 
 const TermsConditionsTab = () => {
@@ -58,7 +44,12 @@ const TermsConditionsTab = () => {
             iconType="arrow">
             {item.question}
           </AccordionTrigger>
-          <AccordionContent value={item.id.toString()}>{item.answer}</AccordionContent>
+          <AccordionContent value={item.id.toString()}>
+            {item.answer}
+            <Link href={item.link} className="mt-3 block w-fit font-medium underline underline-offset-4">
+              {item.linkLabel}
+            </Link>
+          </AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

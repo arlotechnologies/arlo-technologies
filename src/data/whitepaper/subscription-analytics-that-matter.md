@@ -31,7 +31,20 @@ paperLink: '#'
 
 # Subscription analytics that matter
 
-Subscription analytics help SaaS companies understand the real drivers behind growth.  
-Metrics like churn, activation, feature adoption, and lifetime value reveal patterns that guide both product and revenue decisions.
+A subscription report is useful when a team can explain each number and decide what to change. Choose a decision first, then define the metric.
 
-By automating data collection and applying intelligence to key segments, SaaS teams gain deeper insight into user behavior and can make faster, more informed decisions that support sustainable expansion.
+## Separate activity from payment
+
+Define activation as a task completed, not merely a login. Specify whether subscriber counts include free trials, pending payments, or paused accounts. Use separate views for product use and paid customer status.
+
+## Compare like with like
+
+Compare cohorts that began in the same period or on the same plan. Measure retention at the same point in each group’s life. Show the group size and keep cancellations distinct from payment recovery where the data allows.
+
+## Investigate before you act
+
+For a retention dip, first check event tracking, payment events, and when the affected plan changed. Read account notes or ask customers only through permitted channels. Prioritise the issue the evidence supports rather than assuming churn has one cause.
+
+## A useful first step
+
+On your next dashboard, put the metric definition and the decision it supports next to the chart.

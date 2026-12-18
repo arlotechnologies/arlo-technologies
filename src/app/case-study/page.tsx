@@ -7,7 +7,7 @@ import Link from 'next/link';
 export const metadata: Metadata = {
   ...defaultMetadata,
   title: 'Client Projects | Arlo Technologies',
-  description: 'Browse selected websites and digital platforms from the Arlo Technologies portfolio.',
+  description: 'Read five Arlo Technologies case studies on ecommerce, logistics, education, publishing and scientific supply.',
   alternates: { canonical: 'https://arlotechnologies.in/case-study' },
 };
 
@@ -20,7 +20,7 @@ export default function CaseStudyPage() {
         <div className="space-y-4">
           <span className="badge badge-green">Portfolio</span>
           <h1 id="client-projects">Selected client projects</h1>
-          <p>Explore websites and digital platforms from the Arlo Technologies portfolio.</p>
+          <p>See who each project serves, how it presents its offer, and what other teams can learn from it.</p>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
@@ -33,7 +33,8 @@ export default function CaseStudyPage() {
               <div className="space-y-2 p-5">
                 <p className="text-xs uppercase tracking-wide">{project.categoryLabel}</p>
                 <h2 className="text-heading-6"><Link href={`/case-study/${project.slug}`} className="hover:underline">{project.title}</Link></h2>
-                <p className="text-sm">{project.metaDescription}</p>
+                <p className="text-sm">{project.narrative.focus}</p>
+                <Link href={`/case-study/${project.slug}`} aria-label={`Read the ${project.title} case study`} className="inline-block pt-2 text-sm font-semibold underline underline-offset-4">Read case study</Link>
               </div>
             </article>
           ))}

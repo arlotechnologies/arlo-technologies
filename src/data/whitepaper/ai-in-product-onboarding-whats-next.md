@@ -28,7 +28,20 @@ paperLink: '#'
 
 # AI in product onboarding: What's Next?
 
-AI is reshaping the onboarding experience for SaaS platforms.  
-Instead of static checklists, modern onboarding systems deliver personalized paths that adjust to user behavior and intent. Recommendations surface at critical moments, helping users reach value faster.
+An AI assistant can help a new user find an appropriate next step, but it needs a conventional path to fall back to.
 
-By integrating automation, predictive insights, and real-time behavioral analysis, SaaS teams can reduce friction, increase activation rates, and create onboarding journeys that continuously learn and improve over time.
+## Map states without storewide access
+
+Identify a few onboarding states such as new account, setup started, and first task complete. Use the minimum information needed to recommend a relevant next action.
+
+## Link to approved help
+
+Use controlled guidance for account changes and pricing. If the assistant cannot establish the correct answer, link to documentation or show a support route rather than inventing an instruction.
+
+## Test understanding and choice
+
+Check that users can dismiss suggestions, continue without AI, and undo changes where supported. Observe whether they can finish onboarding without needing to work around the recommendation layer.
+
+## A useful first step
+
+Compare one suggested step against a simple contextual link. Keep the smaller solution if it works just as well.

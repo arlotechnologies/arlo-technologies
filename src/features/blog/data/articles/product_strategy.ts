@@ -176,7 +176,7 @@ Conversely, an application can feature breathtaking 3D animations and award-winn
 
 The bridge connecting UI and UX is a robust, tokenized **Design System**:
 * Standardized spacing scales (4px, 8px, 16px, 24px, 32px) ensure visual rhythm.
-* Pre-tested component states (default, hover, active, focus, disabled) guarantee that interactive affordances are unambiguous.
+* Test default, focus, active, and disabled states in the flow where customers use them. Clear states help people recognise what can be clicked or changed, but real task testing is still needed.
 * Accessible color tokens maintain WCAG AA compliance across both light and dark display modes.
 
 ---
@@ -375,7 +375,7 @@ When architecting business intelligence portals:
     content: `
 ## The $260 Billion Cart Abandonment Problem
 
-According to extensive research by the Baymard Institute, the average global e-commerce cart abandonment rate hovers at nearly **70%**. That means seven out of every ten shoppers who add a product to their cart leave the store without completing their purchase.
+Cart abandonment can reflect browsing as well as checkout problems. Start with your own funnel: distinguish shoppers who added an item from those who opened checkout, then review where payment errors, delivery costs, or unclear fields interrupt the purchase.
 
 While some abandonment is natural window shopping, over half of abandoned carts are caused by completely preventable **UX friction points**: unexpected shipping fees at the final step, mandatory account registration, confusing navigation, and complicated payment forms.
 

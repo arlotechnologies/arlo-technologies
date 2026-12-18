@@ -9,20 +9,20 @@ const Steps = () => {
     {
       id: 'step-1',
       stepNumber: 1,
-      title: 'Get Your Referral Link.',
-      description: 'Request or generate your unique referral link to easily share Arlo Technologies with your network.',
+      title: 'Ask how to record a referral',
+      description: 'Tell Arlo which product or service the business needs, and ask how to record the introduction.',
     },
     {
       id: 'step-2',
       stepNumber: 2,
-      title: 'Bring Someone Into the Arlo Ecosystem.',
+      title: 'Make the introduction',
       description: 'Introduce founders, businesses, or teams looking for intelligent solutions, software, or workflow automation.',
     },
     {
       id: 'step-3',
       stepNumber: 3,
-      title: 'Unlock Your Reward.',
-      description: 'When an eligible referral subscribes to an active plan, rewards are credited directly toward your subscription.',
+      title: 'Check referral eligibility',
+      description: 'Confirm whether the introduction qualifies and how any benefit would be applied.',
     },
   ];
 
@@ -40,7 +40,7 @@ const Steps = () => {
             </RevealAnimation>
             <RevealAnimation delay={0.2}>
               <p className="text-secondary/70 dark:text-accent/70 max-w-[600px] mx-auto text-base md:text-lg" itemProp="description">
-                A transparent, step-by-step process designed to reward genuine connections.
+                Check the process before you share a link or promise a benefit.
               </p>
             </RevealAnimation>
           </div>

@@ -6,7 +6,8 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   alternates: { canonical: '/brandkit' },
   ...defaultMetadata,
-  title: 'Brand Kit - Creative Portfolio || Arlo Technologies',
+  title: 'Arlo Technologies Brand Kit | Official Logos and Colours',
+  description: 'Download approved Arlo logo formats and find colour, placement, and press contact guidance.',
 };
 
 const page = () => {
