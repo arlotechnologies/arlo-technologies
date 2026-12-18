@@ -59,7 +59,7 @@ const LegalPageLayout = ({
         {/* Header Hero */}
         <div className="mx-auto max-w-4xl text-center space-y-4 mb-10 md:mb-14">
           <RevealAnimation delay={0.1}>
-            <span className="badge badge-cyan uppercase tracking-wider text-xs font-mono">{badge}</span>
+            <span className="badge badge-cyan max-w-full uppercase tracking-wider text-xs font-mono !whitespace-normal [overflow-wrap:anywhere]">{badge}</span>
           </RevealAnimation>
 
           <RevealAnimation delay={0.2}>

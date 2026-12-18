@@ -148,8 +148,29 @@ const BlogArticleView: React.FC<BlogArticleViewProps> = ({ article }) => {
                   <TableOfContents headings={headings} />
                 </div>
 
-                <div className="details-body prose prose-lg dark:prose-invert max-w-none">
-                  <ReactMarkdown rehypePlugins={[[rehypeSlug]]}>
+                <div className="details-body prose prose-lg dark:prose-invert min-w-0 max-w-none [overflow-wrap:anywhere]">
+                  <ReactMarkdown
+                    rehypePlugins={[[rehypeSlug]]}
+                    components={{
+                      pre: ({ node: _node, ...props }) => (
+                        <pre
+                          {...props}
+                          tabIndex={0}
+                          aria-label="Scrollable code example"
+                          data-lenis-prevent
+                          className="w-full max-w-full overflow-x-auto [overflow-wrap:normal]" />
+                      ),
+                      table: ({ node: _node, ...props }) => (
+                        <div
+                          role="region"
+                          aria-label="Scrollable article table"
+                          tabIndex={0}
+                          data-lenis-prevent
+                          className="w-full max-w-full overflow-x-auto">
+                          <table {...props} />
+                        </div>
+                      ),
+                    }}>
                     {article.content}
                   </ReactMarkdown>
                 </div>
