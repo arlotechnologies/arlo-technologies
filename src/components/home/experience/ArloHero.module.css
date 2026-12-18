@@ -28,26 +28,35 @@
 .secondary:hover { text-decoration: underline; text-underline-offset: .28em; }
 .primary:focus-visible, .secondary:focus-visible { outline: 2px solid var(--arlo-ink,#101927); outline-offset: 4px; }
 .stage { position: absolute; width: min(48vw, 43rem); height: min(48vw, 43rem); right: -2%; top: 53%; translate: 0 -50%; pointer-events: none; perspective: 900px; }
-.plinth { position: absolute; inset: 59% 7% 0; border-radius: 50%; background: radial-gradient(ellipse at center, color-mix(in srgb,var(--arlo-accent,#0b63e5) 24%,transparent), transparent 65%); transform: scaleY(.42); }
-.tilt, .spin, .sculpture { position: absolute; inset: 0; transform-style: preserve-3d; }
-.tilt { transform: rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)); transition: transform 380ms cubic-bezier(.2,.75,.35,1); }
-.sculpture { transform: rotateX(-22deg) rotateY(-29deg) rotateZ(-19deg); }
-.ring {
+.visual { position: absolute; inset: 0; }
+.plinth {
   position: absolute;
-  inset: 27% 11%;
-  border: clamp(6px, 1.1vw, 16px) solid color-mix(in srgb,var(--arlo-accent,#0b63e5) 58%,#fff);
-  border-top-color: color-mix(in srgb,var(--arlo-accent,#0b63e5) 25%,#fff);
-  border-right-color: color-mix(in srgb,var(--arlo-accent,#0b63e5) 88%,#fff);
-  border-bottom-color: color-mix(in srgb,var(--arlo-accent,#0b63e5) 80%,#07172b);
-  border-left-color: color-mix(in srgb,var(--arlo-accent,#0b63e5) 67%,#fff);
+  inset: 58% 12% 2%;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px #ffffff75, 0 0 0 1px color-mix(in srgb,var(--arlo-accent,#0b63e5) 22%,transparent);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--arlo-accent,#0b63e5) 20%, transparent), transparent 67%);
+  transform: scaleY(.39);
+}
+.fallback, .canvasHost { position: absolute; inset: 0; transition: opacity 240ms ease; }
+.fallback img { object-fit: contain; }
+.canvasHost { opacity: 0; }
+.canvasHost canvas { display: block; width: 100%; height: 100%; }
+.stage[data-scene="webgl"] .canvasHost { opacity: 1; }
+.stage[data-scene="webgl"] .fallback { opacity: 0; }
+.formLabel {
+  position: absolute;
+  left: clamp(.25rem,2vw,1.5rem);
+  bottom: .45rem;
+  color: var(--arlo-muted);
+  font-size: .66rem;
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
 }
 @keyframes enter { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 @media(max-width: 900px) {
   .inner { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 0; gap: .75rem; padding-block: 8rem 2rem; }
   .stage { position: relative; width: min(83vw, 27rem); height: min(62vw, 21rem); right: auto; top: auto; translate: none; align-self: center; }
-  .ring { inset-block: 24%; }
+  .formLabel { left: .3rem; bottom: .2rem; font-size: .57rem; }
 }
 @media(max-width: 400px) {
   .inner { width: calc(100% - 2.25rem); }
@@ -58,15 +67,15 @@
 }
 @media(prefers-reduced-motion: reduce) {
   .copy { animation: none; }
-  .tilt, .primary { transition: none; }
-  .tilt { transform: none; }
+  .primary, .canvasHost, .fallback { transition: none; }
   .primary { translate: none; }
 }
 
 .motionToggle {
+  pointer-events: auto;
   position: absolute;
   right: 0;
-  bottom: clamp(1rem, 2.8vw, 2.75rem);
+  bottom: 0;
   z-index: 2;
   min-height: 44px;
   border: 1px solid var(--arlo-line);
@@ -80,9 +89,9 @@
 }
 .motionToggle:hover { border-color: var(--arlo-accent); }
 @media (max-width: 900px) {
-  .motionToggle { position: relative; align-self: center; inset: auto; margin-top: -.4rem; }
+  .canvasHost, .fallback { inset-block-end: .95rem; }
+  .motionToggle { right: .1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .spin { transform: none !important; }
   .motionToggle { display: none; }
 }
