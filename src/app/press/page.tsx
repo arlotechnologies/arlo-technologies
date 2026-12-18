@@ -1,24 +1,32 @@
-import Awards from '@/components/press/Awards';
-import Client from '@/components/press/Client';
-import Hero from '@/components/press/Hero';
-import SaasInnovation from '@/components/press/SaasInnovation';
 import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   ...defaultMetadata,
-  title: 'Press - Creative Portfolio || Arlo Technologies',
+  title: 'Press & Media | Arlo Technologies',
+  description: 'Find company background, selected work, and a contact point for media inquiries.',
+  alternates: { canonical: 'https://arlotechnologies.in/press' },
 };
 
-const page = () => {
+export default function PressPage() {
   return (
-    <main className="bg-background-12 dark:bg-background-5">
-      <Hero />
-      <Client />
-      <SaasInnovation />
-      <Awards />
+    <main className="bg-background-1 dark:bg-background-7 min-h-screen">
+      <section className="main-container pt-32 pb-20 md:pt-44" aria-labelledby="press-title">
+        <div className="max-w-3xl space-y-5">
+          <span className="badge badge-green">Company</span>
+          <h1 id="press-title">Press and media inquiries</h1>
+          <p className="text-lg">
+            Arlo Technologies is a software studio working on websites, digital products, and automation.
+            For press questions, company information, or permission to use brand assets, contact Arlo directly.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/contact-us" className="btn btn-primary btn-md">Contact Arlo</Link>
+            <Link href="/about" className="btn btn-md btn-white dark:btn-transparent">About the company</Link>
+            <Link href="/case-study" className="btn btn-md btn-white dark:btn-transparent">Selected work</Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
-};
-
-export default page;
+}

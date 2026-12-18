@@ -5,6 +5,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/process' },
   ...defaultMetadata,
   title: 'Our Process || Arlo Technologies',
   description:

@@ -46,7 +46,8 @@ const BlogContent = ({ blog }: { blog: matter.GrayMatterFile<string> }) => {
             <Image
               src={blog.data.thumbnail as string | StaticImageData}
               className="h-full w-full object-cover object-center"
-              alt="blog-details-cover"
+              alt={typeof blog.data.thumbnailAlt === 'string' ? blog.data.thumbnailAlt : ''}
+              unoptimized={typeof blog.data.thumbnail === 'string' && blog.data.thumbnail.startsWith('/images/arlo-editorial/')}
               width={1200}
               height={700}
             />

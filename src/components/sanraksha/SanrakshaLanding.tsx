@@ -1,5 +1,6 @@
 'use client';
 
+import EditorialArtwork from '@/components/shared/EditorialArtwork';
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -343,6 +344,8 @@ export default function SanrakshaLanding() {
           </div>
         </div>
       </section>
+
+      <EditorialArtwork kind="product" slug="sanraksha" />
 
       {/* 2. OVERVIEW / DIGITAL VAULT */}
       <section className="py-20 sm:py-28 bg-white dark:bg-background-6">

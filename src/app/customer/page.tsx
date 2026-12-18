@@ -1,22 +1,5 @@
-import CTA from '@/components/customer/CTA';
-import Hero from '@/components/customer/Hero';
-import SuccessStories from '@/components/customer/SuccessStories';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { permanentRedirect } from 'next/navigation';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Customers - Creative Portfolio || Arlo Technologies',
-};
-
-const page = () => {
-  return (
-    <main className="bg-background-3 dark:bg-background-7">
-      <Hero />
-      <SuccessStories />
-      <CTA />
-    </main>
-  );
-};
-
-export default page;
+export default function FormerMarketingPage() {
+  permanentRedirect('/case-study');
+}

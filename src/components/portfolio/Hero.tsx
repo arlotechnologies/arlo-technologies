@@ -1,9 +1,8 @@
-import { heroVideoCards } from '@/data/heroVideos';
+import { clientProjects } from '@/data/clientProjectsData';
+import Link from 'next/link';
 import RevealAnimation from '../animation/RevealAnimation';
 import LinkButton from '../ui/button/LinkButton';
-import HeroVideoCard from './HeroVideoCard';
 import LineExpand from './LineExpand';
-import ScrollExpand from './ScrollExpand';
 
 const Hero = () => {
   return (
@@ -26,7 +25,7 @@ const Hero = () => {
             <RevealAnimation delay={0.3} direction="left" offset={50}>
               <li className="w-full sm:w-auto">
                 <LinkButton
-                  href="/projects"
+                  href="/case-study"
                   className="btn btn-pair-left btn-md md:btn-xl w-[90%] md:w-auto shadow-md">
                   Explore Our Work
                 </LinkButton>
@@ -44,67 +43,25 @@ const Hero = () => {
           </ul>
         </div>
       </div>
-
-      {/* Hero Video Carousel / Showcase Strip */}
-      <RevealAnimation delay={0.2} offset={90}>
-        <div className="w-full relative">
-          <div className="scroll-bar flex items-center justify-start xl:justify-center gap-4 overflow-x-auto overflow-y-hidden py-4 px-4 sm:px-6 cursor-grab active:cursor-grabbing select-none">
-            {/* Video Card 1 */}
-            <HeroVideoCard
-              videoSrc={heroVideoCards[0].videoSrc}
-              fallbackSources={heroVideoCards[0].fallbackSources}
-              poster={heroVideoCards[0].poster}
-              alt={heroVideoCards[0].alt}
-            />
-
-            {/* Video Card 2 */}
-            <HeroVideoCard
-              videoSrc={heroVideoCards[1].videoSrc}
-              fallbackSources={heroVideoCards[1].fallbackSources}
-              poster={heroVideoCards[1].poster}
-              alt={heroVideoCards[1].alt}
-            />
-
-            {/* Video Card 3 */}
-            <HeroVideoCard
-              videoSrc={heroVideoCards[2].videoSrc}
-              fallbackSources={heroVideoCards[2].fallbackSources}
-              poster={heroVideoCards[2].poster}
-              alt={heroVideoCards[2].alt}
-            />
-
-            {/* Center Featured ScrollExpand Video Card */}
-            <ScrollExpand
-              image={heroVideoCards[3].poster}
-              videoSrc={heroVideoCards[3].videoSrc}
-              fallbackSources={heroVideoCards[3].fallbackSources}
-            />
-
-            {/* Video Card 5 */}
-            <HeroVideoCard
-              videoSrc={heroVideoCards[4].videoSrc}
-              fallbackSources={heroVideoCards[4].fallbackSources}
-              poster={heroVideoCards[4].poster}
-              alt={heroVideoCards[4].alt}
-            />
-
-            {/* Video Card 6 */}
-            <HeroVideoCard
-              videoSrc={heroVideoCards[5].videoSrc}
-              fallbackSources={heroVideoCards[5].fallbackSources}
-              poster={heroVideoCards[5].poster}
-              alt={heroVideoCards[5].alt}
-            />
-
-            {/* Video Card 7 */}
-            <HeroVideoCard
-              videoSrc={heroVideoCards[6].videoSrc}
-              fallbackSources={heroVideoCards[6].fallbackSources}
-              poster={heroVideoCards[6].poster}
-              alt={heroVideoCards[6].alt}
-            />
-          </div>
-        </div>
+      <RevealAnimation delay={0.2} offset={40}>
+        <ul aria-label="Selected client project previews" className="main-container grid grid-cols-1 gap-5 md:grid-cols-3">
+          {clientProjects.slice(0, 3).map((project, index) => (
+            <li key={project.id} className="min-w-0">
+              <Link href={`/case-study/${project.id}`} className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 dark:border-slate-700 dark:bg-slate-900">
+                <div className="aspect-[2/1] overflow-hidden bg-slate-100 dark:bg-slate-800">
+                  <picture>
+                    <source media="(min-width: 1280px)" srcSet={project.thumbnail} />
+                    <img src={project.thumbnail.replace('-1440.webp', '-640.webp')} alt="" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} className="h-full w-full object-cover object-top" />
+                  </picture>
+                </div>
+                <div className="px-5 py-4">
+                  <p className="font-semibold !text-slate-900 dark:!text-white">{project.name}</p>
+                  <p className="text-sm !text-slate-600 dark:!text-slate-300">{project.category}</p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </RevealAnimation>
     </section>
   );

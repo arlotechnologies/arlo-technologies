@@ -1,56 +1,33 @@
-import { IService } from '@/interface';
-import getMarkDownData from '@/utils/getMarkDownData';
-import RevealAnimation from '../animation/RevealAnimation';
-import LinkButton from '../ui/button/LinkButton';
+import { agencyServices } from '@/data/agencyServices';
+import Link from 'next/link';
 
-const Services = () => {
-  const servicesData = getMarkDownData<IService & { [key: string]: unknown }>('src/data/services').slice(0, 6);
-
+export default function Services() {
   return (
-    <section className="pt-32 pb-14 sm:pt-36 md:pt-42 md:pb-16 lg:pb-[88px] xl:pt-[180px] xl:pb-[100px]">
-      <div className="main-container">
-        <div className="mb-[70px] space-y-5 text-center">
-          <RevealAnimation delay={0.2}>
-            <span className="badge badge-yellow-v2">Our Services</span>
-          </RevealAnimation>
-          <div className="space-y-3">
-            <RevealAnimation delay={0.3}>
-              <h2 className="mx-auto max-w-[878px]">Global Brands &amp; Growing Ventures Partner With Arlo.</h2>
-            </RevealAnimation>
-            <RevealAnimation delay={0.4}>
-              <p className="mx-auto max-w-[700px]">
-                We engineer bespoke digital solutions, enterprise platforms, and intelligent products tailored to transform ambitious ideas into measurable business impact.
-              </p>
-            </RevealAnimation>
+    <>
+      <section className="pt-32 pb-16 lg:pt-44 lg:pb-20" aria-labelledby="services-heading">
+        <div className="main-container">
+          <div className="mx-auto max-w-3xl space-y-6 text-center">
+            <h1 id="services-heading">Software Engineering &amp; AI Services</h1>
+            <p>Arlo Technologies helps teams design and build websites, web and mobile applications, and automation that fits their workflow.</p>
+            <Link href="/contact-us#contact-form" className="btn btn-primary">Discuss your project</Link>
           </div>
         </div>
-        <div className="grid grid-cols-12 gap-y-5 md:gap-8 xl:gap-8">
-          {servicesData.map((service, index) => (
-            <RevealAnimation key={service.slug} delay={0.5 + index * 0.1}>
-              <div className="col-span-12 md:col-span-6 xl:col-span-4">
-                <div className="bg-background-3 dark:bg-background-7 grid items-center justify-center space-y-6 rounded-[20px] px-6 py-8 text-center transition-transform duration-500 ease-in-out hover:translate-y-[-10px]">
-                  <div className="flex items-center justify-center">
-                    <span className={`${service.icon} text-secondary dark:text-accent text-[52px]`} />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="text-heading-5 line-clamp-1">{service.title}</h3>
-                    <p className="mx-auto line-clamp-3 max-w-[361px]">{service.description}</p>
-                  </div>
-                  <div>
-                    <LinkButton
-                      href={`/services/${service.slug}`}
-                      className="btn btn-white dark:btn-transparent dark:hover:btn-accent hover:btn-secondary btn-md">
-                      Read more
-                    </LinkButton>
-                  </div>
-                </div>
-              </div>
-            </RevealAnimation>
-          ))}
+      </section>
+      <section className="pb-16 lg:pb-24" aria-labelledby="advisory-heading">
+        <div className="main-container">
+          <h2 id="advisory-heading">Architecture and project planning</h2>
+          <ul className="mt-8 grid list-none gap-5 sm:grid-cols-2">
+            {agencyServices.map(({ slug, title, description }) => (
+              <li key={slug} className="rounded-2xl border border-slate-200 p-6 dark:border-slate-700">
+                <h3 className="text-xl font-semibold">
+                  <Link href={`/services/${slug}`} className="hover:underline">{title}</Link>
+                </h3>
+                <p className="mt-2">{description}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
-};
-
-export default Services;
+}

@@ -1,20 +1,5 @@
-import Content from '@/components/change-log/content';
-import Hero from '@/components/change-log/hero';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { permanentRedirect } from 'next/navigation';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Changelog - Creative Portfolio || Arlo Technologies',
-};
-
-const Changelog = () => {
-  return (
-    <main className="bg-background-3 dark:bg-background-7">
-      <Hero />
-      <Content />
-    </main>
-  );
-};
-
-export default Changelog;
+export default function FormerChangelog() {
+  permanentRedirect('/blog');
+}

@@ -13,8 +13,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ChangeEvent, FormEvent, ReactNode, useState } from 'react';
 
-/** Only same-site relative paths are allowed as post-signup destinations. */
-export const safeNext = (value: string | null) => (value && value.startsWith('/') && !value.startsWith('//') ? value : '/account');
+import { safeAuthNext } from '@/lib/auth-local-path';
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -114,7 +113,7 @@ type Values = { name: string; email: string; password: string; confirm: string }
 const SignupForm = () => {
   const router = useRouter();
   const params = useSearchParams();
-  const next = safeNext(params.get('next'));
+  const next = safeAuthNext(params.get('next'));
 
   const [values, setValues] = useState<Values>({ name: '', email: '', password: '', confirm: '' });
   const [terms, setTerms] = useState(false);

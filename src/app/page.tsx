@@ -1,11 +1,10 @@
 import About from '@/components/home/About';
 import Blog from '@/components/home/Blog';
-import CTA from '@/components/home/CTA';
+import CTA from '@/components/shared/cta/CTA';
 import Hero from '@/components/home/Hero';
 import Process from '@/components/home/Process';
 import Projects from '@/components/home/Projects';
 import Services from '@/components/home/Services';
-import Testimonial from '@/components/home/Testimonial';
 import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
@@ -34,9 +33,8 @@ const HomePage = () => {
       <Projects />
       <Services />
       <Process />
-      <Testimonial />
       <Blog />
-      <CTA />
+      <CTA badgeText="Contact Arlo" ctaHeading="Have a project in mind?" description="Tell us what you want to build and where you need help." ctaBtnText="Discuss a project" />
     </main>
   );
 };

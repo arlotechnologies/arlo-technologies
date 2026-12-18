@@ -4,6 +4,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy-policy' },
   ...defaultMetadata,
   title: 'Privacy Policy || Arlo Technologies India',
   description:

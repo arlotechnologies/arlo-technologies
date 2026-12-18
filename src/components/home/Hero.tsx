@@ -8,24 +8,24 @@ import ScrollExpand from './ScrollExpand';
 const heroTechCards = [
   {
     id: 'hero-card-1',
-    image: webBgAssets.futuristicRobot,
+    image: "/images/arlo-editorial/v1/service-ai-automation.webp",
     title: 'Autonomous AI Agents',
     badge: 'AI & Automation',
     alt: 'Autonomous AI agents and intelligent workflow automation',
   },
   {
     id: 'hero-card-2',
-    image: webBgAssets.ditherGradient,
+    image: "/images/arlo-editorial/v1/service-cloud-advisory.webp",
     title: 'Cloud-Native Systems',
     badge: 'Cloud Platforms',
     alt: 'Resilient cloud-native systems and scalable microservices',
   },
   {
     id: 'hero-card-3',
-    image: webBgAssets.starryNight,
+    image: "/images/arlo-editorial/v1/service-mobile-security.webp",
     title: 'Sanraksha Secure Vault',
     badge: 'Local-First Security',
-    alt: 'Sanraksha zero-knowledge encrypted offline document vault',
+    alt: 'Editorial illustration of offline mobile storage',
   },
   {
     id: 'hero-card-4',
@@ -36,21 +36,21 @@ const heroTechCards = [
   },
   {
     id: 'hero-card-5',
-    image: webBgAssets.heroGradient,
+    image: "/images/arlo-editorial/v1/service-web-engineering.webp",
     title: 'High-Performance Web Platforms',
     badge: 'Modern Web',
     alt: 'High-performance Next.js and React full-stack applications',
   },
   {
     id: 'hero-card-6',
-    image: webBgAssets.futuristicPortrait,
+    image: "/images/arlo-editorial/v1/service-ui-ux.webp",
     title: 'Human-Centered UI/UX Systems',
     badge: 'Design Craft',
     alt: 'Enterprise UI/UX design systems and product conversion flows',
   },
   {
     id: 'hero-card-7',
-    image: webBgAssets.godrays,
+    image: "/images/arlo-editorial/v1/case-industry-solutions.webp",
     title: 'Scalable APIs & Infrastructure',
     badge: 'Mission-Critical Scale',
     alt: 'Scalable APIs, real-time analytics, and secure integrations',
@@ -59,13 +59,13 @@ const heroTechCards = [
 
 const Hero = () => {
   return (
-    <section className="relative overflow-hidden pt-[150px] pb-16 lg:pt-[234px] lg:pb-[100px]" id="hero">
+    <section className="relative overflow-hidden pt-[112px] pb-16 sm:pt-[150px] lg:pt-[234px] lg:pb-[100px]" id="hero">
       <LineExpand />
-      <div className="main-container mb-[80px] lg:mb-[100px]">
-        <div className="space-y-12 text-center">
+      <div className="main-container mb-10 sm:mb-[80px] lg:mb-[100px]">
+        <div className="space-y-8 text-center sm:space-y-12">
           <div className="space-y-4">
             <RevealAnimation delay={0.2}>
-              <h1 className="mx-auto w-full max-w-[920px]">
+              <h1 className="mx-auto w-full max-w-[920px] [overflow-wrap:anywhere]">
                 Intelligent Software. Scalable Systems. Engineered for Impact.
               </h1>
             </RevealAnimation>
@@ -111,26 +111,30 @@ const Hero = () => {
       {/* Hero Showcase Carousel Strip */}
       <RevealAnimation delay={0.2} offset={90}>
         <div className="w-full relative">
-          <div className="scroll-bar flex items-center justify-start xl:justify-center gap-4 overflow-x-auto overflow-y-hidden py-4 px-4 sm:px-6 cursor-grab active:cursor-grabbing select-none">
+          <div
+            role="region"
+            aria-label="Arlo capabilities showcase"
+            tabIndex={0}
+            data-lenis-prevent
+            className="flex w-full min-w-0 snap-x snap-proximity scroll-px-4 items-center gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 py-4 [justify-content:safe_center] [scrollbar-width:thin] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-500 sm:scroll-px-6 sm:px-6">
             {/* Card 1 */}
             <figure
               data-cursor-text="Explore"
               data-cursor-variant="explore"
-              className="group relative h-[380px] w-[260px] min-w-[260px] max-w-[260px] shrink-0 overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
+              className="group relative h-[clamp(17rem,70vw,23.75rem)] w-[min(78vw,16.25rem)] shrink-0 snap-start overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
               <Image
                 src={heroTechCards[0].image}
                 alt={heroTechCards[0].alt}
                 fill
-                priority
                 unoptimized
-                sizes="260px"
-                className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                sizes="(max-width: 334px) 78vw, 260px"
+                className="size-full object-contain bg-stone-100 object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-primary-300">
                   {heroTechCards[0].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[0].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[0].title}</p>
               </div>
             </figure>
 
@@ -138,21 +142,20 @@ const Hero = () => {
             <figure
               data-cursor-text="Explore"
               data-cursor-variant="explore"
-              className="group relative h-[380px] w-[260px] min-w-[260px] max-w-[260px] shrink-0 overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
+              className="group relative h-[clamp(17rem,70vw,23.75rem)] w-[min(78vw,16.25rem)] shrink-0 snap-start overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
               <Image
                 src={heroTechCards[1].image}
                 alt={heroTechCards[1].alt}
                 fill
-                priority
                 unoptimized
-                sizes="260px"
+                sizes="(max-width: 334px) 78vw, 260px"
                 className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-primary-300">
                   {heroTechCards[1].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[1].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[1].title}</p>
               </div>
             </figure>
 
@@ -160,21 +163,20 @@ const Hero = () => {
             <figure
               data-cursor-text="Security"
               data-cursor-variant="explore"
-              className="group relative h-[380px] w-[260px] min-w-[260px] max-w-[260px] shrink-0 overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
+              className="group relative h-[clamp(17rem,70vw,23.75rem)] w-[min(78vw,16.25rem)] shrink-0 snap-start overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
               <Image
                 src={heroTechCards[2].image}
                 alt={heroTechCards[2].alt}
                 fill
-                priority
                 unoptimized
-                sizes="260px"
+                sizes="(max-width: 334px) 78vw, 260px"
                 className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-emerald-300">
                   {heroTechCards[2].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[2].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[2].title}</p>
               </div>
             </figure>
 
@@ -187,21 +189,20 @@ const Hero = () => {
             <figure
               data-cursor-text="Explore"
               data-cursor-variant="explore"
-              className="group relative h-[380px] w-[260px] min-w-[260px] max-w-[260px] shrink-0 overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
+              className="group relative h-[clamp(17rem,70vw,23.75rem)] w-[min(78vw,16.25rem)] shrink-0 snap-start overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
               <Image
                 src={heroTechCards[4].image}
                 alt={heroTechCards[4].alt}
                 fill
-                priority
                 unoptimized
-                sizes="260px"
+                sizes="(max-width: 334px) 78vw, 260px"
                 className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-primary-300">
                   {heroTechCards[4].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[4].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[4].title}</p>
               </div>
             </figure>
 
@@ -209,21 +210,20 @@ const Hero = () => {
             <figure
               data-cursor-text="Explore"
               data-cursor-variant="explore"
-              className="group relative h-[380px] w-[260px] min-w-[260px] max-w-[260px] shrink-0 overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
+              className="group relative h-[clamp(17rem,70vw,23.75rem)] w-[min(78vw,16.25rem)] shrink-0 snap-start overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
               <Image
                 src={heroTechCards[5].image}
                 alt={heroTechCards[5].alt}
                 fill
-                priority
                 unoptimized
-                sizes="260px"
+                sizes="(max-width: 334px) 78vw, 260px"
                 className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-primary-300">
                   {heroTechCards[5].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[5].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[5].title}</p>
               </div>
             </figure>
 
@@ -231,21 +231,20 @@ const Hero = () => {
             <figure
               data-cursor-text="Explore"
               data-cursor-variant="explore"
-              className="group relative h-[380px] w-[260px] min-w-[260px] max-w-[260px] shrink-0 overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
+              className="group relative h-[clamp(17rem,70vw,23.75rem)] w-[min(78vw,16.25rem)] shrink-0 snap-start overflow-hidden rounded-[20px] border border-stroke-3/50 dark:border-stroke-7/50 bg-background-2 dark:bg-background-8 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary-500/50 hover:shadow-2xl select-none">
               <Image
                 src={heroTechCards[6].image}
                 alt={heroTechCards[6].alt}
                 fill
-                priority
                 unoptimized
-                sizes="260px"
+                sizes="(max-width: 334px) 78vw, 260px"
                 className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5 text-white">
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-primary-300">
                   {heroTechCards[6].badge}
                 </span>
-                <p className="text-sm font-medium mt-1 leading-snug">{heroTechCards[6].title}</p>
+                <p className="text-sm font-medium mt-1 leading-snug !text-white">{heroTechCards[6].title}</p>
               </div>
             </figure>
           </div>

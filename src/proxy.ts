@@ -2,54 +2,42 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getCurrentUser, isArloConfigured, refreshArloSession } from '@/lib/arlo';
 import { ARLO_ACCESS_COOKIE, ARLO_REFRESH_COOKIE, sessionCookieOptions } from '@/lib/arlo-server';
 
-/** Validates/refreshes the Arlo Auth session cookie and gates /account behind login. */
+/** Authenticated pages see the renewed access token on the same request. */
 export async function proxy(request: NextRequest) {
-  if (!isArloConfigured) {
-    return NextResponse.next();
-  }
+  if (!request.nextUrl.pathname.startsWith('/account')) return NextResponse.next();
 
-  const response = NextResponse.next({ request });
-  const accessToken = request.cookies.get(ARLO_ACCESS_COOKIE)?.value;
-  const refreshToken = request.cookies.get(ARLO_REFRESH_COOKIE)?.value;
+  if (isArloConfigured) {
+    const accessToken = request.cookies.get(ARLO_ACCESS_COOKIE)?.value;
+    if (accessToken && await getCurrentUser(accessToken)) return NextResponse.next();
 
-  let isAuthenticated = false;
-
-  if (accessToken) {
-    const user = await getCurrentUser(accessToken);
-    if (user) {
-      isAuthenticated = true;
-    }
-  }
-
-  if (!isAuthenticated && refreshToken) {
-    try {
-      const refreshed = await refreshArloSession(refreshToken);
-      if (refreshed.access_token) {
-        isAuthenticated = true;
-        const accessMaxAge =
-          typeof refreshed.expires_in === 'number' && refreshed.expires_in > 0 ? refreshed.expires_in : 60 * 15;
-        response.cookies.set(ARLO_ACCESS_COOKIE, refreshed.access_token, sessionCookieOptions(accessMaxAge));
-        if (refreshed.refresh_token) {
-          response.cookies.set(ARLO_REFRESH_COOKIE, refreshed.refresh_token, sessionCookieOptions(60 * 60 * 24 * 30));
+    const refreshToken = request.cookies.get(ARLO_REFRESH_COOKIE)?.value;
+    if (refreshToken) {
+      try {
+        const session = await refreshArloSession(refreshToken);
+        if (session.access_token && await getCurrentUser(session.access_token)) {
+          request.cookies.set(ARLO_ACCESS_COOKIE, session.access_token);
+          if (session.refresh_token) request.cookies.set(ARLO_REFRESH_COOKIE, session.refresh_token);
+          const response = NextResponse.next({ request: { headers: new Headers(request.headers) } });
+          const age = typeof session.expires_in === 'number' && Number.isFinite(session.expires_in) && session.expires_in > 0
+            ? Math.max(1, Math.min(Math.floor(session.expires_in), 60 * 60))
+            : 60 * 15;
+          response.cookies.set(ARLO_ACCESS_COOKIE, session.access_token, sessionCookieOptions(age));
+          if (session.refresh_token) {
+            response.cookies.set(ARLO_REFRESH_COOKIE, session.refresh_token, sessionCookieOptions(60 * 60 * 24 * 30));
+          }
+          return response;
         }
+      } catch {
+        // Redirect to sign-in without clearing cookies on a transient provider outage.
       }
-    } catch {
-      response.cookies.delete(ARLO_ACCESS_COOKIE);
-      response.cookies.delete(ARLO_REFRESH_COOKIE);
     }
   }
 
-  if (!isAuthenticated && request.nextUrl.pathname.startsWith('/account')) {
-    const url = request.nextUrl.clone();
-    url.pathname = '/login';
-    url.search = `?next=${encodeURIComponent(request.nextUrl.pathname)}`;
-    return NextResponse.redirect(url);
-  }
-
-  return response;
+  const url = request.nextUrl.clone();
+  url.pathname = '/login';
+  url.search = '';
+  url.searchParams.set('next', request.nextUrl.pathname);
+  return NextResponse.redirect(url);
 }
 
-export const config = {
-  // Only run where auth matters; static assets, images and the R2 media route skip it.
-  matcher: ['/account/:path*', '/login', '/signup', '/auth/:path*'],
-};
+export const config = { matcher: ['/account/:path*'] };

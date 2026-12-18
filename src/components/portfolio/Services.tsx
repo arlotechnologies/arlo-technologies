@@ -1,13 +1,12 @@
 import Image from 'next/image';
 import RevealAnimation from '../animation/RevealAnimation';
 import LinkButton from '../ui/button/LinkButton';
-import { webBgAssets } from '@/data/webBgImages';
 
 const servicesList = [
   {
     title: 'Web Design & Front-End Development',
     subtitle: 'High-performance Next.js & React architectures with modern interactivity',
-    image: webBgAssets.futuristicRobot,
+    image: '/images/arlo-editorial/v1/service-web-engineering.webp',
     alt: 'Web design and front-end development architecture',
     colSpan: 'col-span-12 sm:col-span-6 lg:col-span-4',
     figureClass: 'w-full overflow-hidden rounded-2xl h-[220px]',
@@ -15,7 +14,7 @@ const servicesList = [
   {
     title: 'UI/UX Design for SaaS & Products',
     subtitle: 'Intuitive design systems, complex data dashboards, and conversion flows',
-    image: webBgAssets.futuristicPrism,
+    image: '/images/arlo-editorial/v1/service-ui-ux.webp',
     alt: 'UI and UX product design systems',
     colSpan: 'col-span-12 sm:col-span-6 lg:col-span-4',
     figureClass: 'w-full overflow-hidden rounded-2xl h-[220px]',
@@ -23,7 +22,7 @@ const servicesList = [
   {
     title: 'Brand Identity & Visual Direction',
     subtitle: 'Memorable brand positioning, typography systems, and digital guidelines',
-    image: webBgAssets.heroGradient,
+    image: '/images/arlo-editorial/v1/service-ui-ux.webp',
     alt: 'Brand identity design and digital guidelines',
     colSpan: 'col-span-12 sm:col-span-6 lg:col-span-4',
     figureClass: 'w-full overflow-hidden rounded-2xl h-[220px]',
@@ -31,7 +30,7 @@ const servicesList = [
   {
     title: 'Framer, Webflow & Modern Platforms',
     subtitle: 'Rapid go-to-market execution with clean responsive interactions',
-    image: webBgAssets.futuristicPortrait,
+    image: '/images/arlo-editorial/v1/service-web-engineering.webp',
     alt: 'Modern web platforms and CMS development',
     colSpan: 'col-span-12 sm:col-span-6 lg:col-span-4',
     figureClass: 'w-full overflow-hidden rounded-2xl h-[220px]',
@@ -39,7 +38,7 @@ const servicesList = [
   {
     title: 'Art Direction & Strategic Technology Consulting',
     subtitle: 'End-to-end guidance from conceptualization through enterprise scaling and AI integration',
-    image: webBgAssets.godrays,
+    image: '/images/arlo-editorial/v1/service-cloud-advisory.webp',
     alt: 'Art direction and strategic technology consulting',
     colSpan: 'col-span-12 lg:col-span-8',
     figureClass: 'w-full overflow-hidden rounded-2xl h-[220px]',

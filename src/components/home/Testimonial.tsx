@@ -1,5 +1,4 @@
 import { testimonialsData } from '@/data/testimonialsData';
-import Image from 'next/image';
 import Marquee from 'react-fast-marquee';
 import RevealAnimation from '../animation/RevealAnimation';
 
@@ -32,17 +31,9 @@ const Testimonial = () => {
                   className="bg-background-2 dark:bg-background-5 dark:hover:bg-background-8 ml-6 min-w-xs space-y-6 rounded-[20px] p-8 backdrop-blur-[22px] transition-colors duration-300 ease-linear hover:bg-white sm:min-w-md sm:space-y-8 md:min-w-[722px] md:space-y-10 md:p-14">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <figure className="size-12 overflow-hidden rounded-full bg-(image:--color-gradient-1) md:size-[84px]">
-                        <Image
-                          src={item.avatar}
-                          alt={item.name}
-                          width={100}
-                          height={100}
-                          quality={100}
-                          unoptimized={typeof item.avatar === 'string'}
-                          className="h-full w-full object-cover"
-                        />
-                      </figure>
+                      <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-slate-100 text-sm font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-100 md:size-[84px] md:text-xl">
+                        {item.name.split(/\s+/).slice(0, 3).map((word) => word[0]).join('').toUpperCase()}
+                      </span>
                       <div className="space-y-1">
                         <h3 className="text-tagline-2 lg:text-tagline-1 font-medium">{item.name}</h3>
                         <p className="text-tagline-3 text-secondary/60 dark:text-accent/60">{item.role}</p>

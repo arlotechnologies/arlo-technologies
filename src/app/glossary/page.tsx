@@ -5,6 +5,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/glossary' },
   ...defaultMetadata,
   title: 'Productivity Glossary — The Language of Getting More Done || Arlo Technologies',
   description:

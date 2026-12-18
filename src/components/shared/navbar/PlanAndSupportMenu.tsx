@@ -51,7 +51,7 @@ const PlanAndSupportMenu = ({
     <div>
       <div
         className={cn(
-          'fixed top-full left-1/2 z-40 h-3 w-full -translate-x-1/2 bg-transparent lg:w-[972px]',
+          'absolute top-full left-1/2 z-40 h-3 w-full -translate-x-1/2 bg-transparent lg:w-[972px]',
           menuDropdownId === 'plan-and-support-mega-menu'
             ? 'pointer-events-auto opacity-100'
             : 'pointer-events-none opacity-0',
@@ -59,8 +59,10 @@ const PlanAndSupportMenu = ({
       />
       <div
         id="plan-and-support-mega-menu"
+        inert={menuDropdownId !== 'plan-and-support-mega-menu'}
+        data-lenis-prevent
         className={cn(
-          'glass-dropdown fixed top-full left-1/2 z-50 mt-2 w-full -translate-x-1/2 rounded-[24px] p-6 transition-all duration-300 lg:w-[972px]',
+          'glass-dropdown absolute top-full left-1/2 z-50 mt-2 w-full -translate-x-1/2 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-y-contain rounded-[24px] p-6 transition-all duration-300 lg:w-[972px]',
           menuDropdownId === 'plan-and-support-mega-menu'
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none translate-y-2.5 opacity-0',
@@ -85,11 +87,11 @@ const PlanAndSupportMenu = ({
           <div className="col-span-4">
             <p className="text-tagline-2 text-secondary/60 dark:text-accent/60 mb-2 p-3 font-medium">Featured</p>
             <article className="border-stroke-1 group/blog w-full space-y-3 rounded-[30px] border p-2 dark:border-white/10">
-              <Link href="/blog/ai-trends-to-watch-in-2025" className="block">
+              <Link href="/blog/ai-agents-explained-from-smart-assistants-to-autonomous-workflows" className="block">
                 <figure className="relative h-[160px] w-full overflow-hidden rounded-3xl">
                   <Image
                     src={webBgAssets.starryNight}
-                    alt="Featured"
+                    alt=""
                     fill
                     unoptimized
                     className="h-full w-full rounded-3xl object-cover transition-transform duration-500 ease-in-out group-hover/blog:scale-105"
@@ -97,13 +99,13 @@ const PlanAndSupportMenu = ({
                 </figure>
               </Link>
               <div className="space-y-7 p-2">
-                <Link href="/blog/ai-trends-to-watch-in-2025" className="block">
+                <Link href="/blog/ai-agents-explained-from-smart-assistants-to-autonomous-workflows" className="block">
                   <p className="text-tagline-2 text-secondary dark:text-accent font-normal">
-                    The 2025 client interaction analysis
+                    AI Agents Explained
                   </p>
                 </Link>
                 <Link
-                  href="/blog/ai-trends-to-watch-in-2025"
+                  href="/blog/ai-agents-explained-from-smart-assistants-to-autonomous-workflows"
                   className="group-hover/blog:bg-primary-500 bg-secondary ring-background-12 dark:ring-background-7 relative flex h-9.5 w-16 items-center justify-center space-y-5 overflow-hidden rounded-[40px] px-5 py-2 ring-[6px] transition-all duration-500 ease-in-out">
                   <figure className="relative size-6 items-center justify-center overflow-hidden">
                     <Image

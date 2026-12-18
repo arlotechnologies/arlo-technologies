@@ -1,74 +1,28 @@
-import { IBlogPost } from '@/interface';
-import { webBgAssets } from '@/data/webBgImages';
-import getMarkDownData from '@/utils/getMarkDownData';
-import RevealAnimation from '../animation/RevealAnimation';
-import BlogCardV2 from '../shared/card/BlogCardV2';
-import BlogCardV3 from '../shared/card/BlogCardV3';
+import BlogCard from '@/features/blog/components/BlogCard';
+import { blogContentProvider } from '@/features/blog/services/blogContentProvider';
 import LinkButton from '../ui/button/LinkButton';
 
-const rawBlogs = getMarkDownData<IBlogPost & { [key: string]: unknown }>('src/data/blogs').slice(7, 10);
+export default function Blog() {
+  const articles = blogContentProvider.filterArticles().slice(0, 3);
+  if (articles.length === 0) {
+    return null;
+  }
 
-const homeBlogImages = [
-  webBgAssets.futuristicRobot,
-  webBgAssets.futuristicPrism,
-  webBgAssets.heroGradient,
-];
-
-const blogs = rawBlogs.map((b, i) => ({
-  ...b,
-  thumbnail: homeBlogImages[i] || b.thumbnail,
-}));
-
-const Blog = () => {
   return (
-    <section className="pt-16 pb-16 md:pt-20 md:pb-20 lg:pt-[90px] lg:pb-[90px] xl:pt-[100px] xl:pb-[100px]">
+    <section className="py-16 md:py-24" aria-labelledby="journal-highlights">
       <div className="main-container">
-        <div className="mb-10 space-y-5 text-center md:mb-[70px]">
-          <RevealAnimation delay={0.2}>
-            <span className="badge badge-green">Journal</span>
-          </RevealAnimation>
-          <div className="space-y-3">
-            <RevealAnimation delay={0.3}>
-              <h2>Thoughts &amp; ideas</h2>
-            </RevealAnimation>
-            <RevealAnimation delay={0.4}>
-              <p className="mx-auto max-w-[492px]">
-                A collection of thoughts, experiments, and insights around design, technology, and creativity.
-              </p>
-            </RevealAnimation>
-          </div>
+        <div className="mb-10 space-y-3 text-center">
+          <span className="badge badge-green">Journal</span>
+          <h2 id="journal-highlights">Ideas from the Arlo Journal</h2>
+          <p>Practical notes on engineering, product design, and automation.</p>
         </div>
-        <div>
-          <div className="grid grid-cols-12 items-start gap-y-12 lg:gap-8">
-            <RevealAnimation delay={0.5}>
-              <div className="col-span-12 lg:col-span-5 xl:col-span-6">
-                <BlogCardV2 blog={blogs[0]} className="dark:bg-background-8 bg-white" />
-              </div>
-            </RevealAnimation>
-
-            <div className="col-span-12 space-y-8 lg:col-span-7 xl:col-span-6">
-              <RevealAnimation delay={0.6}>
-                <BlogCardV3 blog={blogs[1]} className="dark:bg-background-8 bg-white" />
-              </RevealAnimation>
-
-              <RevealAnimation delay={0.7}>
-                <BlogCardV3 blog={blogs[2]} className="dark:bg-background-8 bg-white" />
-              </RevealAnimation>
-            </div>
-          </div>
-          <RevealAnimation delay={0.8}>
-            <div className="mt-10 flex justify-center md:mt-14">
-              <LinkButton
-                href="/blog"
-                className="btn btn-primary btn-md inline-block w-[90%] md:w-auto shadow-md">
-                Visit our blog
-              </LinkButton>
-            </div>
-          </RevealAnimation>
+        <div className="grid gap-6 md:grid-cols-3">
+          {articles.map((article) => <BlogCard key={article.id} article={article} />)}
+        </div>
+        <div className="mt-10 text-center">
+          <LinkButton href="/blog" className="btn btn-primary btn-md">Read the Arlo Journal</LinkButton>
         </div>
       </div>
     </section>
   );
-};
-
-export default Blog;
+}

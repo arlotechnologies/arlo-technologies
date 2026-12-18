@@ -9,7 +9,7 @@ import Navbar from '@/components/shared/navbar/Navbar';
 import { interTight } from '@/utils/font';
 import { generateMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
-import { ReactNode, Suspense } from 'react';
+import { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -31,16 +31,14 @@ export default function RootLayout({
         <Preloader />
         <CustomCursor />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-          <Suspense>
-            <SmoothScrollProvider>
-              <ScrollProgress />
-              <SiteChrome
-                top={<Navbar />}
-                bottom={<Footer />}>
-                {children}
-              </SiteChrome>
-            </SmoothScrollProvider>
-          </Suspense>
+          <SmoothScrollProvider>
+            <ScrollProgress />
+            <SiteChrome
+              top={<Navbar />}
+              bottom={<Footer />}>
+              {children}
+            </SiteChrome>
+          </SmoothScrollProvider>
         </ThemeProvider>
       </body>
     </html>

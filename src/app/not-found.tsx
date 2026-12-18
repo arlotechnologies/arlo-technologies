@@ -19,7 +19,7 @@ const NotFound = () => {
             <div className="bg-background-3 dark:bg-background-5 dark:border-background-9 relative flex flex-col items-center justify-center overflow-hidden rounded-4xl border-[10px] border-white py-10 pr-2.5 text-center md:py-20 lg:py-[100px]">
               <RevealAnimation delay={0.2} direction="right" offset={200}>
                 <figure className="hero-gradient-2 pointer-events-none absolute -top-[45%] -right-[68%] -z-0 h-full w-full -rotate-[68deg] opacity-70 select-none sm:-top-[65%] sm:-right-[48%]">
-                  <Image src={gradient6} alt="gradient" className="rotate-180" />
+                  <Image src={gradient6} alt="" className="rotate-180" />
                 </figure>
               </RevealAnimation>
               <RevealAnimation delay={0.3}>
@@ -29,12 +29,11 @@ const NotFound = () => {
               </RevealAnimation>
               <RevealAnimation delay={0.4}>
                 <h2 className="pt-6 pb-3">
-                  Opps! <br />
-                  Lost in the page?
+                  Page not found
                 </h2>
               </RevealAnimation>
               <RevealAnimation delay={0.5}>
-                <p className="mb-10 md:mb-14">Don’t worry, we’ll help you find your way</p>
+                <p className="mb-10 md:mb-14">This link may have moved or no longer be available.</p>
               </RevealAnimation>
               <RevealAnimation delay={0.6} instant>
                 <div>

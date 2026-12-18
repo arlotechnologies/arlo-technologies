@@ -1,26 +1,37 @@
-import AnalyticsCTA from '@/components/analytics/AnalyticsCTA';
-import AnalyticsDetails from '@/components/analytics/AnalyticsDetails';
-import AnalyticsHero from '@/components/analytics/AnalyticsHero';
-import AnalyticsTestimonial from '@/components/analytics/AnalyticsTestimonial';
+import BlogCard from '@/features/blog/components/BlogCard';
+import { blogContentProvider } from '@/features/blog/services/blogContentProvider';
 import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   ...defaultMetadata,
-  title: 'Analytics || Arlo Technologies',
-  description:
-    'Transform scattered information into meaningful insights with Arlo Technologies. Explore data, understand performance, and make informed decisions through intelligent analytics solutions.',
+  title: 'Analytics & Reporting Design | Arlo Technologies',
+  description: 'Discuss an analytics project: data sources, reporting workflows, and clear software dashboards.',
+  alternates: { canonical: 'https://arlotechnologies.in/analytics' },
 };
 
-const page = () => {
+export default function AnalyticsPage() {
+  const guide = blogContentProvider.getArticleBySlug('turning-business-data-into-better-decisions');
   return (
-    <main className="bg-background-3 dark:bg-background-7">
-      <AnalyticsHero />
-      <AnalyticsDetails />
-      <AnalyticsTestimonial />
-      <AnalyticsCTA />
+    <main className="bg-background-1 dark:bg-background-7 min-h-screen">
+      <section className="main-container grid gap-10 pt-32 pb-20 md:grid-cols-[1.45fr_1fr] md:pt-44" aria-labelledby="analytics-title">
+        <div className="max-w-3xl space-y-5">
+          <span className="badge badge-green">Services</span>
+          <h1 id="analytics-title">Analytics and reporting design</h1>
+          <p className="text-lg">
+            Start with the decisions your team needs to make. We can help define useful measures,
+            connect the right data sources, and design reports that show what changed and where to look next.
+          </p>
+          <ul className="list-inside list-disc space-y-2">
+            <li>Identify the data you have and where it comes from.</li>
+            <li>Define measures and agree who should see them.</li>
+            <li>Design reporting and dashboards around the work people do.</li>
+          </ul>
+          <Link href="/contact-us" className="btn btn-primary btn-md">Discuss an analytics project</Link>
+        </div>
+        {guide && <BlogCard article={guide} />}
+      </section>
     </main>
   );
-};
-
-export default page;
+}

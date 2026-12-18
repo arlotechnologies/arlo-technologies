@@ -13,7 +13,7 @@ const FaqTab = () => {
           </RevealAnimation>
           <div className="space-y-3 text-center">
             <RevealAnimation delay={0.3}>
-              <h2>Commonly asked questions</h2>
+              <h1>Commonly asked questions</h1>
             </RevealAnimation>
             <RevealAnimation delay={0.4}>
               <p className="mx-auto max-w-[600px]">

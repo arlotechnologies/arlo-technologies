@@ -26,19 +26,20 @@ const defaultMetadata: Metadata = {
   },
 };
 
-const generateMetadata = (title?: string, description?: string, canonicaUrl?: string, imageUrl?: string): Metadata => {
+const generateMetadata = (title?: string, description?: string, canonicalUrl?: string, imageUrl?: string): Metadata => {
+  const canonical = canonicalUrl ? new URL(canonicalUrl, DEFAULT_URL).href : undefined;
   return {
     ...defaultMetadata,
     title: title ?? defaultMetadata.title,
     description: description ?? defaultMetadata.description,
     alternates: {
-      canonical: canonicaUrl,
+      canonical,
     },
     openGraph: {
       ...defaultMetadata.openGraph,
       title: title ?? defaultMetadata.openGraph?.title,
       description: description ?? defaultMetadata.openGraph?.description,
-      url: canonicaUrl ?? defaultMetadata.openGraph?.url,
+      url: canonical ?? defaultMetadata.openGraph?.url,
       images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630 }] : defaultMetadata.openGraph?.images,
     },
     twitter: {

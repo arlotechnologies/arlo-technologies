@@ -1,3 +1,4 @@
+import { editorialArtwork } from '@/data/editorialArtwork';
 import { Article } from '../types/blog';
 import { aiArticles } from './articles/ai';
 import { automationArticles } from './articles/automation';
@@ -10,7 +11,17 @@ export const allArticles: Article[] = [
   ...engineeringArticles,
   ...automationArticles,
   ...productStrategyArticles,
-];
+].map((article) => {
+  const art = editorialArtwork('blog', article.slug);
+  return {
+    ...article,
+    ...(art && { coverImage: art.src, coverImageAlt: art.alt }),
+    authorId: 'arlo-journal',
+    authorName: 'Arlo Journal',
+    authorRole: 'Arlo Technologies',
+    authorAvatar: '/favicon.ico',
+  };
+});
 
 // Helper mapping for categories
 export const allCategories: string[] = [

@@ -1,11 +1,10 @@
 import About from '@/components/portfolio/About';
 import Blog from '@/components/portfolio/Blog';
-import CTA from '@/components/portfolio/CTA';
+import CTA from '@/components/shared/cta/CTA';
 import Hero from '@/components/portfolio/Hero';
 import Process from '@/components/portfolio/Process';
 import Projects from '@/components/portfolio/Projects';
 import Services from '@/components/portfolio/Services';
-import Testimonial from '@/components/portfolio/Testimonial';
 import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
@@ -34,9 +33,8 @@ const PortfolioPage = () => {
       <Projects />
       <Services />
       <Process />
-      <Testimonial />
       <Blog />
-      <CTA />
+      <CTA badgeText="Contact Arlo" ctaHeading="Have a project in mind?" description="Tell us what you want to build and where you need help." ctaBtnText="Discuss a project" />
     </main>
   );
 };

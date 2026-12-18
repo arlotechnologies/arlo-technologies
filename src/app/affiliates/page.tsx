@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     'Turn Your Influence Into Opportunity. Partner with Arlo Technologies to introduce relevant digital products and earn commissions on eligible attributed sales.',
   alternates: {
-    canonical: 'https://arlotechnologies.com/affiliates',
+    canonical: 'https://arlotechnologies.in/affiliates',
   },
 };
 

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     'Discover everything Arlo Technologies has to offer—from intelligent products and digital solutions to practical resources, customer support, and company information.',
   alternates: {
-    canonical: 'https://arlotechnologies.com/sitemap',
+    canonical: 'https://arlotechnologies.in/sitemap',
   },
 };
 

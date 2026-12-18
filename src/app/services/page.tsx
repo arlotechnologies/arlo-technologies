@@ -1,32 +1,20 @@
 import Features from '@/components/services/Features';
 import Services from '@/components/services/Services';
 import Solutions from '@/components/services/Solutions';
-import CTA from '@/components/shared/cta/CTA';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Services - Creative Portfolio || Arlo Technologies',
-};
+export const metadata = generateMetadata(
+  'Software Engineering & AI Services | Arlo Technologies',
+  'Explore Arlo Technologies services for custom web and mobile development, product design, automation, and cloud integration.',
+  '/services',
+);
 
-const page = () => {
+export default function ServicesPage() {
   return (
     <main className="bg-background-1 dark:bg-background-6">
       <Services />
       <Features />
       <Solutions />
-      <CTA
-        className="dark:bg-background-6 bg-white"
-        badgeClass="hidden"
-        ctaHeading="Build a complete website using the"
-        spanText="assistance"
-        description="Start your free trial today and see your ideas come to life easily and creatively."
-        btnClass="hover:btn-secondary dark:hover:btn-accent"
-        ctaBtnText="Get started"
-      />
     </main>
   );
-};
-
-export default page;
+}

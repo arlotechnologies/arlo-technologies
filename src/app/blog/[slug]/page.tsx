@@ -1,138 +1,75 @@
-import BlogContent from '@/components/blog-details/BlogContent';
 import BlogArticleView from '@/features/blog/components/BlogArticleView';
 import { blogContentProvider } from '@/features/blog/services/blogContentProvider';
 import { defaultMetadata } from '@/utils/generateMetaData';
-import getMarkDownContent from '@/utils/getMarkDownContent';
-import getMarkDownData from '@/utils/getMarkDownData';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-export async function generateStaticParams() {
-  // 1. All 24 Arlo Journal articles
-  const journalSlugs = blogContentProvider.getPublishedArticles().map((article) => ({
-    slug: article.slug,
-  }));
+const siteUrl = 'https://arlotechnologies.in';
 
-  // 2. Legacy markdown files (for backwards compatibility)
-  const legacyBlogs = getMarkDownData('src/data/blogs');
-  const legacySlugs = legacyBlogs.map((post) => ({
-    slug: post.slug,
-  }));
+export const dynamicParams = false;
 
-  // Combine and deduplicate
-  const allSlugs = [...journalSlugs];
-  for (const item of legacySlugs) {
-    if (!allSlugs.some((s) => s.slug === item.slug)) {
-      allSlugs.push(item);
-    }
-  }
-
-  return allSlugs;
+export function generateStaticParams() {
+  return blogContentProvider.getPublishedArticles().map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
+interface BlogArticlePageProps {
   params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const slug = (await params).slug;
+}
+
+export async function generateMetadata({ params }: BlogArticlePageProps): Promise<Metadata> {
+  const { slug } = await params;
   const article = blogContentProvider.getArticleBySlug(slug);
 
-  if (article) {
+  if (!article) {
     return {
       ...defaultMetadata,
-      title: `${article.title} || The Arlo Journal`,
-      description: article.excerpt,
-      openGraph: {
-        title: article.title,
-        description: article.excerpt,
-        type: 'article',
-        publishedTime: article.publishedAt,
-        authors: [article.authorName],
-        images: [
-          {
-            url: article.coverImage,
-            alt: article.coverImageAlt,
-          },
-        ],
-      },
+      title: 'Article Not Found | The Arlo Journal',
+      robots: { index: false, follow: false },
     };
   }
 
-  // Fallback for legacy items
-  try {
-    const legacy = getMarkDownContent('src/data/blogs/', slug);
-    if (legacy && legacy.data) {
-      return {
-        ...defaultMetadata,
-        title: `${legacy.data.title || 'Article'} || The Arlo Journal`,
-        description: legacy.data.description || 'Article from Arlo Technologies',
-      };
-    }
-  } catch {
-    // ignore
-  }
-
+  const url = `${siteUrl}/blog/${article.slug}`;
   return {
     ...defaultMetadata,
-    title: 'Article Not Found || The Arlo Journal',
+    title: `${article.title} | The Arlo Journal`,
+    description: article.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      title: article.title,
+      description: article.excerpt,
+      url,
+      type: 'article',
+      publishedTime: article.publishedAt,
+      authors: [article.authorName],
+      images: [{ url: article.coverImage, alt: article.coverImageAlt }],
+    },
   };
 }
 
-const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
-  const slug = (await params).slug;
-
-  // 1. Check CRM-ready Arlo Journal provider first
+export default async function BlogArticlePage({ params }: BlogArticlePageProps) {
+  const { slug } = await params;
   const article = blogContentProvider.getArticleBySlug(slug);
-  if (article) {
-    // Generate JSON-LD Structured Data
-    const jsonLd = {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: article.title,
-      description: article.excerpt,
-      image: article.coverImage,
-      datePublished: article.publishedAt,
-      dateModified: article.updatedAt,
-      author: {
-        '@type': 'Person',
-        name: article.authorName,
-        jobTitle: article.authorRole,
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: 'Arlo Technologies',
-        url: 'https://arlotechnologies.com',
-      },
-    };
-
-    return (
-      <main className="bg-background-1 dark:bg-background-7 min-h-screen">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <BlogArticleView article={article} />
-      </main>
-    );
+  if (!article) {
+    notFound();
   }
 
-  // 2. Fallback to legacy markdown if present
-  try {
-    const legacyBlog = getMarkDownContent('src/data/blogs/', slug);
-    if (legacyBlog && legacyBlog.data && legacyBlog.content) {
-      return (
-        <main className="bg-background-3 dark:bg-background-7 min-h-screen">
-          <BlogContent blog={legacyBlog} />
-        </main>
-      );
-    }
-  } catch {
-    // fall through to notFound
-  }
+  const organization = { '@type': 'Organization', name: 'Arlo Technologies', url: siteUrl };
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.excerpt,
+    image: new URL(article.coverImage, siteUrl).href,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    author: organization,
+    publisher: organization,
+  };
 
-  // 3. Not found
-  notFound();
-};
-
-export default page;
+  return (
+    <main className="bg-background-1 dark:bg-background-7 min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <BlogArticleView article={article} />
+    </main>
+  );
+}

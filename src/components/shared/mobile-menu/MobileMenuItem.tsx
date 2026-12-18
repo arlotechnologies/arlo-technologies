@@ -25,6 +25,7 @@ const MobileMenuItem = ({ id, title, children, hasSubmenu = false }: MobileMenuI
   return (
     <li className="space-y-2">
       <button
+        type="button"
         onClick={handleToggle}
         className={cn('flex w-full cursor-pointer items-center justify-between p-2.5 transition-all duration-200')}
         aria-expanded={hasSubmenu ? isActive : undefined}
@@ -53,8 +54,9 @@ const MobileMenuItem = ({ id, title, children, hasSubmenu = false }: MobileMenuI
       {hasSubmenu && children && (
         <div
           id={`submenu-${id}`}
+          inert={!isActive}
           className={cn(
-            'dark:bg-background-8 ml-3.5 w-full overflow-y-hidden bg-white transition-[height,opacity] duration-300 ease-in-out',
+            'dark:bg-background-8 ml-2 overflow-y-hidden bg-white transition-[height,opacity] duration-300 ease-in-out',
             isActive ? 'pointer-events-auto h-fit opacity-100' : 'pointer-events-none h-0 opacity-0',
           )}>
           {/* render submenu  */}

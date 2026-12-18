@@ -95,6 +95,7 @@ export default function ProjectQuickViewModal({
         <div className="relative w-full h-[240px] sm:h-[340px] rounded-2xl overflow-hidden bg-background-3 dark:bg-background-8 border border-stroke-3/70 dark:border-stroke-7/70">
           <Image
             src={project.thumbnail}
+                unoptimized={project.thumbnail.startsWith('/images/arlo-editorial/')}
             alt={project.imageAlt}
             fill
             className="object-cover"

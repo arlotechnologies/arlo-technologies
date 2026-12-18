@@ -6,14 +6,14 @@ export const metadata: Metadata = {
   ...defaultMetadata,
   title: 'Arlo Auth – Authentication Simplified. Security Amplified. | Arlo Technologies',
   description:
-    'Arlo Auth is a customer authentication and identity management SaaS platform developed by Arlo Technologies with email verification, TOTP MFA, Google & GitHub OAuth, and Auth Studio.',
+    "Arlo Technologies' authentication and identity project. Contact Arlo for current availability and integration details.",
   alternates: {
     canonical: 'https://arlotechnologies.in/products/arlo-auth',
   },
   openGraph: {
     ...defaultMetadata.openGraph,
     title: 'Arlo Auth | Arlo Technologies',
-    description: 'Simple, secure and seamless customer authentication for modern applications.',
+    description: 'Contact Arlo for information about current authentication and identity integration options.',
     url: 'https://arlotechnologies.in/products/arlo-auth',
   },
 };
@@ -24,7 +24,7 @@ const softwareSchema = {
   name: 'Arlo Auth',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Web',
-  url: 'https://auth.arlotechnologies.in/home',
+  url: 'https://arlotechnologies.in/products/arlo-auth',
   description:
     'Customer authentication and identity management SaaS platform developed by Arlo Technologies.',
   publisher: {

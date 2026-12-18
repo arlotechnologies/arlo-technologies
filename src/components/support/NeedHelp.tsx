@@ -10,7 +10,7 @@ const NeedHelp = () => {
         <div className="mb-[70px] space-y-14 text-center">
           <div className="space-y-3">
             <RevealAnimation delay={0.3}>
-              <h2>We&apos;re Here to Help You Move Forward.</h2>
+              <h1>We&apos;re Here to Help You Move Forward.</h1>
             </RevealAnimation>
             <RevealAnimation delay={0.4}>
               <p className="max-w-[700px] mx-auto">

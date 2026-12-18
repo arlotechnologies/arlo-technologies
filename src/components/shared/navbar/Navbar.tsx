@@ -8,7 +8,7 @@ import mainLogo from '@public/images/shared/main-logo.svg';
 import Image from 'next/image';
 import Link from 'next/link';
 import LinkButton from '@/components/ui/button/LinkButton';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import MobileMenu from '../mobile-menu/MobileMenu';
 import MobileMenuButton from '../mobile-menu/MobileMenuButton';
 import CompanyMenu from './CompanyMenu';
@@ -26,6 +26,7 @@ const dropdownNavItems = [
 
 const Navbar = () => {
   const [menuDropdownId, setMenuDropdownId] = useState<string | null>(null);
+  const desktopNavRef = useRef<HTMLElement>(null);
 
   const { isScrolled } = useNavbarScroll(100);
 
@@ -36,7 +37,11 @@ const Navbar = () => {
   return (
     <MobileMenuProvider>
       <header
-        onMouseLeave={() => handleMenuHover(null)}
+        onPointerLeave={(event) => {
+          if (event.pointerType === 'mouse' && !desktopNavRef.current?.contains(document.activeElement)) {
+            handleMenuHover(null);
+          }
+        }}
         className={cn(
           'fixed left-1/2 z-50 mx-auto w-[calc(100%-1.5rem)] -translate-x-1/2 transition-all duration-300 ease-out sm:w-full sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px] lp:max-w-[1290px]',
           isScrolled ? 'top-2 sm:top-3' : 'top-4 sm:top-5',
@@ -53,29 +58,52 @@ const Navbar = () => {
               <figure className="flex items-center h-8 sm:h-9 w-auto">
                 <Image
                   src={mainLogo}
-                  alt="Arlo Technologies"
+                  alt=""
                   className="block h-7 sm:h-8 w-auto object-contain dark:hidden"
                   priority
                 />
                 <Image
                   src={logoDark}
-                  alt="Arlo Technologies"
+                  alt=""
                   className="hidden h-7 sm:h-8 w-auto object-contain dark:block"
                   priority
                 />
               </figure>
             </Link>
           </div>
-          <nav className="hidden items-center xl:flex">
+          <nav
+            ref={desktopNavRef}
+            aria-label="Primary navigation"
+            className="hidden items-center xl:flex"
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setMenuDropdownId(null);
+            }}
+            onKeyDown={(event) => {
+              if (event.key !== 'Escape' || !menuDropdownId) return;
+              event.preventDefault();
+              const trigger = document.getElementById(`trigger-${menuDropdownId}`);
+              setMenuDropdownId(null);
+              trigger?.focus();
+            }}>
             <ul className="flex items-center">
               {dropdownNavItems.map(({ label, dataMenu, MenuComponent }) => (
                 <li
                   key={label}
-                  className="group relative cursor-pointer py-2.5"
+                  className="group cursor-pointer py-2.5"
                   data-menu={dataMenu}
-                  onMouseEnter={() => handleMenuHover(dataMenu)}>
+                  onPointerEnter={(event) => {
+                    if (event.pointerType === 'mouse') handleMenuHover(dataMenu);
+                  }}>
                   <button
                     type="button"
+                    id={`trigger-${dataMenu}`}
+                    aria-expanded={menuDropdownId === dataMenu}
+                    aria-controls={dataMenu}
+                    onClick={(event) => {
+                      // Hover already opens the mouse disclosure. Touch and keyboard activate by click.
+                      const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+                      setMenuDropdownId((current) => current === dataMenu && (!hasMouse || event.detail === 0) ? null : dataMenu);
+                    }}
                     className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex cursor-pointer items-center gap-1 rounded-full border border-transparent px-3.5 py-1.5 font-normal transition-all duration-300">
                     <span>{label}</span>
                     <span className="block origin-center translate-y-px transition-all duration-300 group-hover:rotate-180">
@@ -93,14 +121,22 @@ const Navbar = () => {
                   <MenuComponent menuDropdownId={menuDropdownId} setMenuDropdownId={setMenuDropdownId} />
                 </li>
               ))}
-              <li className="relative cursor-pointer py-2.5">
+              <li
+                className="relative cursor-pointer py-2.5"
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse') setMenuDropdownId(null);
+                }}>
                 <Link
                   href="/products"
                   className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex items-center gap-1 rounded-full border border-transparent px-3.5 py-1.5 font-normal transition-all duration-300">
                   <span>Products</span>
                 </Link>
               </li>
-              <li className="relative cursor-pointer py-2.5">
+              <li
+                className="relative cursor-pointer py-2.5"
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse') setMenuDropdownId(null);
+                }}>
                 <Link
                   href="/pricing"
                   className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex items-center gap-1 rounded-full border border-transparent px-3.5 py-1.5 font-normal transition-all duration-300">

@@ -1,38 +1,51 @@
-import Contents from '@/components/service-details/Contents';
-import CTA from '@/components/shared/cta/CTA';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import getMarkDownData from '@/utils/getMarkDownData';
-import { Metadata } from 'next';
+import { agencyServices, getAgencyService, isRetiredService, retiredServiceSlugs } from '@/data/agencyServices';
+import { generateMetadata as makeMetadata } from '@/utils/generateMetaData';
+import Link from 'next/link';
+import { notFound, permanentRedirect } from 'next/navigation';
 
-export async function generateStaticParams() {
-  const services = getMarkDownData('src/data/services');
-  return services.map((service) => ({
-    slug: service.slug,
-  }));
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [...agencyServices.map((service) => service.slug), ...retiredServiceSlugs].map((slug) => ({ slug }));
 }
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Services Details - Creative Portfolio || Arlo Technologies',
-};
+type Props = { params: Promise<{ slug: string }> };
 
-const OurServicesDetails = async ({ params }: { params: Promise<{ slug: string }> }) => {
-  const slug = (await params).slug;
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const service = getAgencyService(slug);
+  if (!service) return {};
+  return makeMetadata(`${service.title} | Arlo Technologies`, service.description, `/services/${service.slug}`);
+}
+
+export default async function ServicePage({ params }: Props) {
+  const { slug } = await params;
+  if (isRetiredService(slug)) permanentRedirect('/services');
+  const service = getAgencyService(slug);
+  if (!service) notFound();
 
   return (
-    <main className="bg-background-3 dark:bg-background-7">
-      <Contents slug={slug} />
-      <CTA
-        className="dark:bg-background-6 bg-white"
-        badgeClass="hidden"
-        ctaHeading="Build a complete website using the"
-        spanText="assistance"
-        description="Start your free trial today and see your ideas come to life easily and creatively."
-        btnClass="hover:btn-secondary dark:hover:btn-accent"
-        ctaBtnText="Get started"
-      />
+    <main className="bg-background-1 dark:bg-background-6 pt-32 pb-20 lg:pt-44 lg:pb-28">
+      <div className="main-container">
+        <div className="mx-auto max-w-4xl space-y-10">
+          <div className="space-y-5">
+            <Link href="/services" className="text-sm font-semibold hover:underline">All services</Link>
+            <h1>{service.title}</h1>
+            <p className="max-w-2xl">{service.description}</p>
+            <Link href="/contact-us#contact-form" className="btn btn-primary">Discuss your project</Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2">
+            <section className="rounded-2xl border border-slate-200 p-6 dark:border-slate-700">
+              <h2 className="text-xl font-semibold">What we’ll work through</h2>
+              <ul className="mt-4 list-disc space-y-2 pl-5">{service.decisions.map((item) => <li key={item}>{item}</li>)}</ul>
+            </section>
+            <section className="rounded-2xl border border-slate-200 p-6 dark:border-slate-700">
+              <h2 className="text-xl font-semibold">Typical deliverables</h2>
+              <ul className="mt-4 list-disc space-y-2 pl-5">{service.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
+            </section>
+          </div>
+        </div>
+      </div>
     </main>
   );
-};
-
-export default OurServicesDetails;
+}

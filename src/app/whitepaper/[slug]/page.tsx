@@ -1,28 +1,27 @@
 import Content from '@/components/whitepaper-details/Content';
-import { defaultMetadata } from '@/utils/generateMetaData';
+import { generateMetadata as makeMetadata } from '@/utils/generateMetaData';
+import getMarkDownContent from '@/utils/getMarkDownContent';
 import getMarkDownData from '@/utils/getMarkDownData';
-import { Metadata } from 'next';
 
-export async function generateStaticParams() {
-  const whitepapers = getMarkDownData('src/data/whitepaper');
-  return whitepapers.map((whitepaper) => ({
-    slug: whitepaper.slug,
-  }));
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return getMarkDownData('src/data/whitepaper').map(({ slug }) => ({ slug }));
 }
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Whitepaper Details - Creative Portfolio || Arlo Technologies',
-};
+type Props = { params: Promise<{ slug: string }> };
 
-const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
-  const slug = (await params).slug;
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const { data } = getMarkDownContent('src/data/whitepaper/', slug);
+  return makeMetadata(`${data.title} | Arlo Technologies`, data.description, `/whitepaper/${encodeURIComponent(slug)}`);
+}
 
+export default async function WhitepaperPage({ params }: Props) {
+  const { slug } = await params;
   return (
     <main className="dark:bg-background-5 bg-white">
       <Content slug={slug} />
     </main>
   );
-};
-
-export default page;
+}

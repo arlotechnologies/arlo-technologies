@@ -5,7 +5,8 @@ authorImage: '/images/ns-avatar-4.png'
 publishDate: 'June 28, 2025'
 title: 'Building resilient business models'
 description: 'Efficient operations in modern banking are about blending digital innovation with customer-centric strategies. By streamlining workflows, adopting automation, and enhancing service delivery, banks can maximize efficiency while delivering exceptional customer value.'
-thumbnail: '/images/ns-img-408.jpg'
+thumbnail: '/images/arlo-editorial/v1/journal-resilient-business.webp'
+thumbnailAlt: 'Stone beams balancing around a cobalt support, illustrating business resilience'
 readTime: '6 min read'
 ---
 

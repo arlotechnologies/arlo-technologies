@@ -1,55 +1,53 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentUser, signOutArlo } from '@/lib/arlo';
+import { getCurrentUser, isArloConfigured, signOutArlo } from '@/lib/arlo';
 import { ARLO_ACCESS_COOKIE, ARLO_REFRESH_COOKIE, sessionCookieOptions } from '@/lib/arlo-server';
+import { readJsonObject, RequestBodyError } from '@/lib/http/read-json-object';
+
+const json = (body: Record<string, unknown>, status = 200) =>
+  NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 function isSameOriginRequest(req: NextRequest): boolean {
   return req.headers.get('origin') === req.nextUrl.origin;
 }
 
+const isToken = (value: unknown): value is string =>
+  typeof value === 'string' && value.length > 0 && value.length <= 4_000;
+
 export async function POST(req: NextRequest) {
-  if (!isSameOriginRequest(req)) {
-    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-  }
+  if (!isSameOriginRequest(req)) return json({ error: 'Forbidden' }, 403);
+  if (!isArloConfigured) return json({ error: 'Account access is currently unavailable.' }, 503);
 
+  let body: Record<string, unknown>;
   try {
-    const body = (await req.json()) as {
-      access_token?: string;
-      refresh_token?: string;
-      expires_in?: number;
-    };
-
-    if (!body.access_token) {
-      return NextResponse.json({ error: 'Missing access_token' }, { status: 400 });
-    }
-
-    const user = await getCurrentUser(body.access_token);
-    if (!user) {
-      return NextResponse.json({ error: 'Invalid Arlo access token' }, { status: 401 });
-    }
-
-    const res = NextResponse.json({ user });
-    const accessMaxAge = typeof body.expires_in === 'number' && body.expires_in > 0 ? body.expires_in : 60 * 15;
-    res.cookies.set(ARLO_ACCESS_COOKIE, body.access_token, sessionCookieOptions(accessMaxAge));
-    if (body.refresh_token) {
-      res.cookies.set(ARLO_REFRESH_COOKIE, body.refresh_token, sessionCookieOptions(60 * 60 * 24 * 30));
-    }
-    return res;
-  } catch {
-    return NextResponse.json({ error: 'Failed to establish session' }, { status: 400 });
+    body = await readJsonObject(req, 12_000);
+  } catch (error) {
+    return json({ error: 'Invalid session request' }, error instanceof RequestBodyError ? error.status : 400);
   }
+  const accessToken = body.access_token;
+  const refreshToken = body.refresh_token;
+  if (!isToken(accessToken) || (refreshToken != null && !isToken(refreshToken))) {
+    return json({ error: 'Invalid session data' }, 400);
+  }
+
+  const user = await getCurrentUser(accessToken);
+  if (!user) return json({ error: 'Could not verify the Arlo session' }, 401);
+
+  const response = json({ ok: true });
+  const age = typeof body.expires_in === 'number' && Number.isFinite(body.expires_in) && body.expires_in > 0
+    ? Math.max(1, Math.min(Math.floor(body.expires_in), 60 * 60))
+    : 60 * 15;
+  response.cookies.set(ARLO_ACCESS_COOKIE, accessToken, sessionCookieOptions(age));
+  if (refreshToken) response.cookies.set(ARLO_REFRESH_COOKIE, refreshToken, sessionCookieOptions(60 * 60 * 24 * 30));
+  else response.cookies.delete(ARLO_REFRESH_COOKIE);
+  return response;
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!isSameOriginRequest(req)) {
-    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-  }
-
-  const accessToken = req.cookies.get(ARLO_ACCESS_COOKIE)?.value;
-  if (accessToken) {
-    await signOutArlo(accessToken);
-  }
-  const res = NextResponse.json({ ok: true });
-  res.cookies.delete(ARLO_ACCESS_COOKIE);
-  res.cookies.delete(ARLO_REFRESH_COOKIE);
-  return res;
+  if (!isSameOriginRequest(req)) return json({ error: 'Forbidden' }, 403);
+  const token = req.cookies.get(ARLO_ACCESS_COOKIE)?.value;
+  if (token) await signOutArlo(token);
+  const response = json({ ok: true });
+  response.cookies.delete(ARLO_ACCESS_COOKIE);
+  response.cookies.delete(ARLO_REFRESH_COOKIE);
+  return response;
 }

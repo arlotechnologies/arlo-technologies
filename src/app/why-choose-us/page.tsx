@@ -7,6 +7,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/why-choose-us' },
   ...defaultMetadata,
   title: 'Why Choose Us || Arlo Technologies',
   description:

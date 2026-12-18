@@ -1,5 +1,6 @@
 'use client';
 
+import EditorialArtwork from '@/components/shared/EditorialArtwork';
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import Link from 'next/link';
 import { SamparkLogo } from './ProductLogos';
@@ -346,6 +347,8 @@ const SamparkLanding = () => {
           </div>
         </div>
       </section>
+
+      <EditorialArtwork kind="product" slug="sampark-ai" />
 
       {/* 01. Overview & 02. Our Vision */}
       <section className="py-12 lg:py-16">

@@ -6,9 +6,10 @@ import RevealAnimation from '../animation/RevealAnimation';
 interface KeyTakeWaysProps {
   keyTakeWays: KeyTakeWayItem[];
   keyTakeWaysDescription: string;
-  paperLink: string;
+  paperLink?: string;
 }
 const KeyTakeWays = ({ keyTakeWays, keyTakeWaysDescription, paperLink }: KeyTakeWaysProps) => {
+  const hasFullPaper = Boolean(paperLink && paperLink !== '#');
   return (
     <RevealAnimation delay={0.5}>
       <section className="py-16 xl:py-19">
@@ -38,9 +39,9 @@ const KeyTakeWays = ({ keyTakeWays, keyTakeWaysDescription, paperLink }: KeyTake
             <RevealAnimation delay={0.4} direction="left" offset={50} instant>
               <div className="max-w-max">
                 <Link
-                  href={paperLink}
+                  href={hasFullPaper && paperLink ? paperLink : '/whitepaper#explore-whitepapers'}
                   className="btn btn-secondary hover:btn-primary dark:hover:btn-primary dark:btn-accent btn-lg md:btn-xl mx-auto w-full md:mx-0 md:w-auto">
-                  <span>View whitepaper</span>
+                  <span>{hasFullPaper ? 'View full whitepaper' : 'Browse technical guides'}</span>
                 </Link>
               </div>
             </RevealAnimation>

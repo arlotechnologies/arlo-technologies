@@ -1,5 +1,5 @@
 // crypto marketing resources menu
-import { BlogIcon, FaqIcon, GlossaryIcon, SuccessStoriesIcon, SupportIcon, TutorialIcon } from '@/icons/menu-icon';
+import { BlogIcon, FaqIcon, GlossaryIcon, SupportIcon, TutorialIcon } from '@/icons/menu-icon';
 import { cn } from '@/utils/cn';
 import { ReactNode } from 'react';
 import CompanyMenuItemLink from './CompanyMenuItemLink';
@@ -42,12 +42,6 @@ const resourcesMenuItems: ResourcesMenuItem[] = [
     description: 'Get help and assistance',
     icon: <SupportIcon />,
   },
-  {
-    href: '/success-stories',
-    title: 'Success Stories',
-    description: 'Latest updates and changes',
-    icon: <SuccessStoriesIcon />,
-  },
 ];
 
 const ResourcesMenu = ({
@@ -61,7 +55,7 @@ const ResourcesMenu = ({
     <div>
       <div
         className={cn(
-          'absolute top-full left-1/2 z-40 h-3 w-full min-w-[320px] -translate-x-1/2 bg-transparent',
+          'absolute top-full left-1/2 z-40 h-3 w-full max-w-[320px] -translate-x-1/2 bg-transparent',
           menuDropdownId === 'resources-dropdown-menu'
             ? 'pointer-events-auto opacity-100'
             : 'pointer-events-none opacity-0',
@@ -69,8 +63,10 @@ const ResourcesMenu = ({
       />
       <ul
         id="resources-dropdown-menu"
+        inert={menuDropdownId !== 'resources-dropdown-menu'}
+        data-lenis-prevent
         className={cn(
-          'glass-dropdown absolute top-full left-1/2 z-50 mt-2 w-[320px] -translate-x-1/2 space-y-1 rounded-[24px] p-4 transition-all duration-300',
+          'glass-dropdown absolute top-full left-1/2 z-50 mt-2 w-[320px] -translate-x-1/2 space-y-1 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-y-contain rounded-[24px] p-4 transition-all duration-300',
           // when hover show the menu
           menuDropdownId === 'resources-dropdown-menu'
             ? 'translate-y-0 opacity-100'

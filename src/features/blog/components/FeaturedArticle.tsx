@@ -31,6 +31,7 @@ const FeaturedArticle: React.FC<FeaturedArticleProps> = ({ article }) => {
                   <Image
                     src={article.coverImage}
                     alt={article.coverImageAlt}
+                    unoptimized={article.coverImage.startsWith('/images/arlo-editorial/')}
                     width={800}
                     height={500}
                     priority

@@ -4,6 +4,7 @@ import { defaultMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/brandkit' },
   ...defaultMetadata,
   title: 'Brand Kit - Creative Portfolio || Arlo Technologies',
 };
