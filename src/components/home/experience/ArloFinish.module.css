@@ -186,3 +186,42 @@
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
  .statement:hover {background-image:radial-gradient(48rem 24rem at var(--cta-x,85%) var(--cta-y,30%),color-mix(in srgb,var(--arlo-accent) 13%,transparent),transparent 72%)}
 }
+
+.ecosystemHead { justify-content: center; text-align: center; position: relative; }
+.ecosystemHead .pause { position: absolute; right: 0; bottom: -.28rem; }
+.statement {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin: clamp(.55rem,2vw,1.5rem);
+  text-align: center;
+  border: 1px solid #5463ba;
+  border-radius: clamp(1.5rem,5vw,3.25rem);
+  color: #f4f8ff;
+  background: radial-gradient(ellipse at 50% 115%,#3f60dc,#172357 40%,#080d21 74%);
+}
+.statement::before {
+  content:'';
+  position:absolute;
+  pointer-events:none;
+  z-index:-1;
+  left:50%;
+  bottom:-65%;
+  translate:-50%;
+  width:min(105rem,125%);
+  aspect-ratio:1.65;
+  border-radius:50%;
+  border:1px solid #d4dcff91;
+  box-shadow:0 0 1rem #7f9cffab,0 0 3rem #5468ff8f;
+}
+.statement h2,.statement .intro { margin-inline: auto; }
+.statement .intro,.statement .eyebrow { color:#d7e3fe; }
+.statement .cta { background:#f4f7ff; color:#142248; border-color:#d4e0ff; }
+.statement .cta span { color:#213a8f; }
+@media (max-width:630px) {
+  .ecosystemHead .pause { position: static; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .statement:hover { background-image:radial-gradient(ellipse at 50% 115%,#3f60dc,#172357 40%,#080d21 74%); }
+  .statement .cta:hover { background:#dce7ff; }
+}

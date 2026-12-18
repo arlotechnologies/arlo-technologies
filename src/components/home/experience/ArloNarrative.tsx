@@ -28,7 +28,7 @@ export function ParallaxSection() {
   return (
     <section className={s.film} id="engineering-approach" aria-labelledby="arlo-parallax-title">
       <div className={s.stage} aria-hidden="true">
-        <div className={s.moving}><Image src={art + '/service-cloud-advisory.webp'} alt="" fill sizes="100vw" /></div>
+        <div className={s.halo}><div className={s.planet} /></div>
         <div className={s.scrim} />
       </div>
       <div className={s.wrap}>

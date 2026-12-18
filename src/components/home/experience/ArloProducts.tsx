@@ -5,12 +5,12 @@ import { ProductArtMotion } from './ArloDecorativeMotion';
 import styles from './ArloProducts.module.css';
 
 const exhibit = [
-  { id: 'sandesh-ai', href: '/products/sandesh-ai', caption: 'Business conversations', color: '#dcdff0' },
-  { id: 'sampark-ai', href: '/products/sampark-ai', caption: 'WhatsApp business workflows', color: '#d5e3d7' },
-  { id: 'arlo-auth', href: '/products/arlo-auth', caption: 'Web identity', color: '#dbe1ef' },
-  { id: 'samvad-messenger', href: '/products/samvad-messenger', caption: 'Personal messaging', color: '#d8e7e9' },
-  { id: 'samraksha', href: '/products/samraksha', caption: 'Document organization', color: '#d5e3da' },
-  { id: 'sanraksha', href: '/sanraksha', caption: 'Android vault project', color: '#dedee6' },
+  { id: 'sandesh-ai', href: '/products/sandesh-ai', caption: 'Business conversations' },
+  { id: 'sampark-ai', href: '/products/sampark-ai', caption: 'WhatsApp business workflows' },
+  { id: 'arlo-auth', href: '/products/arlo-auth', caption: 'Web identity' },
+  { id: 'samvad-messenger', href: '/products/samvad-messenger', caption: 'Personal messaging' },
+  { id: 'samraksha', href: '/products/samraksha', caption: 'Document organization' },
+  { id: 'sanraksha', href: '/sanraksha', caption: 'Android vault project' },
 ] as const;
 
 const number = (index: number) => String(index + 1).padStart(2, '0');
@@ -38,17 +38,25 @@ export default function ArloProducts() {
           <Link href="/products" className={styles.textLink}>Explore the ecosystem <span aria-hidden="true">↗</span></Link>
         </div>
         <div className={styles.cards}>
-          {exhibit.map(({ id, href, caption, color }, index) => {
+          {exhibit.map(({ id, href, caption }, index) => {
             const product = productOverviews[id];
             return (
-              <article key={id} className={styles.card} id={`arloproduct-${id}`}>
+              <article key={id} className={index < 2 ? styles.featured : styles.card} id={`arloproduct-${id}`}>
+                <div className={styles.copy}>
+                  <span className={styles.availability}>{product.availability}</span>
+                  <h3>{product.name}</h3>
+                  <p>{product.summary}</p>
+                  <Link href={href} className={styles.textLink}>
+                    Explore {product.name} <span aria-hidden="true">↗</span>
+                  </Link>
+                </div>
                 <figure>
-                  <div className={styles.image} style={{ backgroundColor: color }}>
+                  <div className={styles.image}>
                     <ProductArtMotion>
                       <Image
                         src={`/images/arlo-editorial/v2/product/${id}.webp`}
                         fill
-                        sizes="(max-width: 899px) calc(100vw - 40px), (max-width: 1400px) 58vw, 800px"
+                        sizes={index < 2 ? '(max-width: 820px) 100vw, 55vw' : '(max-width: 580px) 100vw, (max-width: 1000px) 50vw, 25vw'}
                         alt=""
                       />
                     </ProductArtMotion>
@@ -58,14 +66,6 @@ export default function ArloProducts() {
                     <span>Editorial artwork</span>
                   </figcaption>
                 </figure>
-                <div className={styles.copy}>
-                  <span className={styles.availability}>{product.availability}</span>
-                  <h3>{product.name}</h3>
-                  <p>{product.summary}</p>
-                  <Link href={href} className={styles.textLink}>
-                    Explore {product.name} <span aria-hidden="true">↗</span>
-                  </Link>
-                </div>
               </article>
             );
           })}

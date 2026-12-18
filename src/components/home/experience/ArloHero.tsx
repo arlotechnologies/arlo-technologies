@@ -89,6 +89,8 @@ export default function ArloHero() {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-title" onPointerMove={move} onPointerLeave={() => scene.current?.setPointer(0, 0)}>
+      <div className={styles.eclipse} aria-hidden="true" />
+      <div className={styles.stars} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.copy}>
           <p className={styles.eyebrow}><span /> Agentic AI &amp; software engineering</p>
@@ -111,7 +113,7 @@ export default function ArloHero() {
               <Image src="/images/arlo-infinity.svg" alt="" fill sizes="(max-width: 900px) 83vw, 48vw" loading="eager" unoptimized />
             </div>
             <div className={styles.canvasHost} ref={canvasHost} />
-            <span className={styles.formLabel}>Form 01 / Continuity</span>
+            <span className={styles.formLabel}>Visual study 01 / Continuity</span>
           </div>
           {ready && !reduce && (
             <button type="button" className={styles.motionToggle} onClick={() => setPaused(value => !value)}>

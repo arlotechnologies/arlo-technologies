@@ -35,3 +35,42 @@
   }
 }
 @keyframes arloWordRise {from {transform:translateY(.12em);opacity:.38} to {transform:translateY(0);opacity:1}}
+
+.film {
+  min-block-size:clamp(31rem,55vw,47rem);
+  align-items:center;
+  margin:clamp(.55rem,2vw,1.5rem);
+  border-radius:clamp(1.5rem,4vw,3rem);
+  border:1px solid #4d5db4;
+  background:radial-gradient(ellipse at 73% 71%,#161b5b,#06091b 65%);
+}
+.film .scrim { background:linear-gradient(90deg,#060a20bb,transparent 69%),linear-gradient(0deg,#070b20d9,transparent 55%); }
+.halo {
+  position:absolute;
+  top:50%;
+  right:3%;
+  width:clamp(19rem,47vw,44rem);
+  aspect-ratio:1;
+  translate:0 -50%;
+  background:radial-gradient(ellipse at 29% 54%,#6d7bffd1,transparent 62%);
+}
+.planet {
+  position:absolute;
+  inset:8%;
+  border-radius:50%;
+  border-inline-start:2px solid #e0e6ff;
+  background:radial-gradient(circle at 28% 33%,#18256b,#080d2b 52%,#040714 77%);
+  box-shadow:-10px 0 14px #5b83ff,-20px 0 48px #6370fc,-40px 0 105px #3f45e378;
+  rotate:-22deg;
+}
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .halo { animation: arloOrbitDrift linear both; animation-timeline:view(); animation-range:entry 0% exit 100%; }
+  }
+}
+@keyframes arloOrbitDrift { from { transform:translateY(3.5rem) scale(.88); } to { transform:translateY(-2.4rem) scale(1.06); } }
+@media(max-width:760px) {
+  .film { align-items:end; padding-block-end:3.4rem; }
+  .halo { right:50%; top:7%; width:min(82vw,26rem); translate:50% 0; }
+  .film .scrim { background:linear-gradient(0deg,#06091dea 8%,#070b2455 63%,transparent); }
+}
