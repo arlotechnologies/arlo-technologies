@@ -1,0 +1,26 @@
+.page {
+  --arlo-paper: #f7f9fc;
+  --arlo-ink: #101927;
+  --arlo-muted: #48566c;
+  --arlo-line: #d8e0ed;
+  --arlo-accent: var(--color-primary-500, #0b63e5);
+  background: var(--arlo-paper);
+  color: var(--arlo-ink);
+  isolation: isolate;
+}
+:global(.dark) .page {
+  --arlo-paper: #0b1220;
+  --arlo-ink: #f6f8fd;
+  --arlo-muted: #b7c4d9;
+  --arlo-line: #2d3b55;
+  --arlo-accent: var(--color-primary-400, #389ef6);
+  color-scheme: dark;
+}
+.page :where(h1,h2,h3) {text-wrap: balance}
+.page :where(p) {text-wrap: pretty}
+.page :where(section[id], article[id]) {scroll-margin-top: 7rem}
+.page :where(a,button):focus-visible {outline: 2px solid var(--arlo-accent); outline-offset: 4px}
+:global(body:has([data-arlo-home]) [data-default-site-cta]) {display: none}
+@media (prefers-reduced-motion: reduce) {
+  .page {scroll-behavior: auto}
+}

@@ -1,43 +1,38 @@
-import About from '@/components/home/About';
-import Blog from '@/components/home/Blog';
-import CTA from '@/components/shared/cta/CTA';
-import Hero from '@/components/home/Hero';
-import Process from '@/components/home/Process';
-import Projects from '@/components/home/Projects';
-import Services from '@/components/home/Services';
+import ArloHero from '@/components/home/experience/ArloHero';
+import ArloServices from '@/components/home/experience/ArloServices';
+import ArloProducts from '@/components/home/experience/ArloProducts';
+import { TechnologyMarquee, StatementCTA } from '@/components/home/experience/ArloFinish';
+import { InnovationSection, MissionSection, ParallaxSection } from '@/components/home/experience/ArloNarrative';
+import { ProcessSection, SelectedWorkSection, TrustSection } from '@/components/home/experience/ArloProof';
+import styles from '@/components/home/experience/HomeExperience.module.css';
 import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+
+const title = 'Arlo Technologies | Software, AI and Digital Product Engineering';
+const description = 'Arlo Technologies designs and builds websites, mobile apps, and business software from Hyderabad. Explore our products, engineering services, and selected client work.';
 
 export const metadata: Metadata = {
   ...defaultMetadata,
-  title: 'Arlo Technologies | Intelligent Software, Digital Products & Engineering Studio',
-  description:
-    'Arlo Technologies engineers intelligent software platforms, modern digital products, and high-impact technology solutions for forward-thinking businesses and startups.',
-  alternates: {
-    canonical: 'https://arlotechnologies.in',
-  },
-  openGraph: {
-    ...defaultMetadata.openGraph,
-    title: 'Arlo Technologies | Intelligent Software, Digital Products & Engineering Studio',
-    description:
-      'Arlo Technologies engineers intelligent software platforms, modern digital products, and high-impact technology solutions for forward-thinking businesses and startups.',
-    url: 'https://arlotechnologies.in',
-  },
+  title,
+  description,
+  alternates: { canonical: 'https://arlotechnologies.in' },
+  openGraph: { ...defaultMetadata.openGraph, title, description, url: 'https://arlotechnologies.in' },
 };
 
-const HomePage = () => {
+export default function HomePage() {
   return (
-    <main className="bg-background-2 dark:bg-background-5">
-      <Hero />
-      <About />
-      <Projects />
-      <Services />
-      <Process />
-      <Blog />
-      <CTA badgeText="Contact Arlo" ctaHeading="Have a project in mind?" description="Tell us what you want to build and where you need help." ctaBtnText="Discuss a project" />
+    <main id="home-content" data-arlo-home className={styles.page}>
+      <ArloHero />
+      <TechnologyMarquee />
+      <MissionSection />
+      <ArloServices />
+      <ArloProducts />
+      <ParallaxSection />
+      <InnovationSection />
+      <SelectedWorkSection />
+      <ProcessSection />
+      <TrustSection />
+      <StatementCTA />
     </main>
   );
-};
-
-HomePage.displayName = 'HomePage';
-export default HomePage;
+}

@@ -1,0 +1,36 @@
+.wrap{width:min(1280px,calc(100% - clamp(2rem,8vw,9rem)));margin-inline:auto}
+.section{padding-block:clamp(5.5rem,12vw,11.5rem);border-block-start:1px solid var(--arlo-line);background:var(--arlo-paper);color:var(--arlo-ink)}
+.label{display:flex;align-items:center;gap:.6rem;font:650 .72rem/1.45 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--arlo-muted)}
+.label::before{content:'';flex:0 0 .43rem;block-size:.43rem;border-radius:50%;background:var(--arlo-accent)}
+.display{max-inline-size:15ch;margin:0;color:inherit;font-size:clamp(3.1rem,7.7vw,8.25rem);font-weight:510;line-height:.94;letter-spacing:-.075em}
+.display em{font-style:normal;color:var(--arlo-accent)}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.85fr);align-items:start;gap:clamp(2rem,5vw,6rem);margin-block-start:clamp(1.6rem,4.5vw,4rem)}
+.principles{border-block-start:1px solid var(--arlo-line)}
+.principles article{display:grid;gap:.65rem;padding-block:1.35rem;border-block-end:1px solid var(--arlo-line)}
+.principles h3,.tile h3{margin:0;color:inherit;font-size:clamp(1.4rem,2.8vw,2.8rem);line-height:1.1;letter-spacing:-.046em;font-weight:570}
+.principles p,.tileCopy>p,.split>p{max-inline-size:46ch;margin:0;color:var(--arlo-muted);line-height:1.6}
+.link{display:inline-flex;align-items:center;gap:.5rem;min-block-size:44px;margin-block-start:1rem;color:var(--arlo-ink);font-weight:620;text-decoration:underline;text-underline-offset:.25em;transition:color 160ms ease}
+.link:hover{color:var(--arlo-accent)}
+.film{position:relative;isolation:isolate;display:flex;align-items:end;min-block-size:clamp(32rem,70vw,52rem);padding-block:clamp(4rem,8.5vw,8rem);background:#081527;color:#fff;overflow:clip}
+.stage,.scrim,.moving{position:absolute;inset:0;pointer-events:none}.stage{z-index:-1}.moving{inset-block:-7%}.moving img{object-fit:cover;object-position:50% 51%}
+.scrim{background:linear-gradient(90deg,#081527ed,#081527a6 65%,#08152745),linear-gradient(0deg,#081527cd,transparent 64%)}
+.film .label{color:#d9ebff}.film .label::before{background:#93caff}.film .display{max-inline-size:15ch;margin-block:1.1rem;font-size:clamp(3rem,6.7vw,7.4rem)}.film .display em{color:#a8d8ff}
+.filmText{max-inline-size:44ch;margin:0;color:#e8f1fe;line-height:1.55}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference) and (min-width:761px){.moving{animation:arloFilm linear both;animation-timeline:view();animation-range:cover}}}
+@keyframes arloFilm{from{transform:translateY(-3.5%)}to{transform:translateY(3.5%)}}
+.bento{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(17rem,auto));gap:1px;margin-block-start:clamp(2rem,5vw,4.5rem);padding:1px;border-radius:1.3rem;background:var(--arlo-line);overflow:clip}
+.tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.58fr);min-inline-size:0;background:color-mix(in srgb,var(--arlo-paper),var(--arlo-line) 18%);color:var(--arlo-ink);overflow:clip}
+.tile:first-child{grid-row:span 2;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(14rem,1fr);background:color-mix(in srgb,var(--arlo-paper),var(--arlo-accent) 8%)}
+.tileCopy{display:grid;align-content:center;gap:.65rem;padding:clamp(1.15rem,3vw,2.7rem)}.tileCopy .link{margin-top:.1rem}
+.tileArt{position:relative;min-inline-size:0;overflow:clip}.tileArt img{object-fit:cover;object-position:53% center}.tile:first-child .tileArt img{object-position:center 60%}
+@media (max-width:760px){.split{grid-template-columns:minmax(0,1fr);gap:1.5rem}.bento{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.tile:first-child{grid-row:auto}.tile,.tile:first-child{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.tileArt{aspect-ratio:16 / 9}.film{padding-block-end:5.5rem}.scrim{background:linear-gradient(90deg,#081527ed,#0815278f),linear-gradient(0deg,#081527ed,transparent 60%)}}
+@media (prefers-reduced-motion:reduce){.link{transition:none}}
+
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .revealWords > * {display:inline-block;animation:arloWordRise linear both;animation-timeline:view();animation-range:entry 0% cover 27%}
+    .revealWords > :nth-child(2) {animation-range:entry 8% cover 33%}
+    .revealWords > :nth-child(3) {animation-range:entry 16% cover 38%}
+  }
+}
+@keyframes arloWordRise {from {transform:translateY(.12em);opacity:.38} to {transform:translateY(0);opacity:1}}

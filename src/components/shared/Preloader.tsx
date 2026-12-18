@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 const SESSION_KEY = 'arlo-preloaded';
 const SHOW_DURATION_MS = 2500;
@@ -18,9 +19,11 @@ export const preloaderSkipScript = `try{if(sessionStorage.getItem('${SESSION_KEY
  */
 const Preloader = () => {
   const reduce = useReducedMotion();
+  const home = usePathname() === '/';
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    if (home) { return; }
     let seen = false;
     try {
       seen = sessionStorage.getItem(SESSION_KEY) === '1';
@@ -49,7 +52,9 @@ const Preloader = () => {
       clearTimeout(timer);
       root.style.overflow = '';
     };
-  }, [reduce]);
+  }, [home, reduce]);
+
+  if (home) { return null; }
 
   return (
     <AnimatePresence mode="wait">
