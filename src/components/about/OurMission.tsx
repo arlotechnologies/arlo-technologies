@@ -4,10 +4,9 @@ export default function OurMission() {
       <div className="main-container">
         <div className="max-w-3xl space-y-4">
           <span className="badge badge-cyan">Our mission</span>
-          <h2 id="our-mission">Make everyday work easier with software</h2>
+          <h2 id="our-mission">Make the next step clear.</h2>
           <p className="text-lg">
-            We build websites, digital products, and automation around the tasks people need to complete.
-            For a shop, that could mean making the catalogue easier to browse on a phone. For an internal tool, it could mean connecting the software the team already uses instead of asking everyone to switch.
+            When a request comes in, the team should know what happened, what’s still open, and who owns it. We build around that result.
           </p>
         </div>
       </div>

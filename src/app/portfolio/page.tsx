@@ -5,25 +5,13 @@ import Hero from '@/components/portfolio/Hero';
 import Process from '@/components/portfolio/Process';
 import Projects from '@/components/portfolio/Projects';
 import Services from '@/components/portfolio/Services';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Portfolio - Creative Portfolio || Arlo Technologies',
-  description:
-    'Explore the creative portfolio and engineering showcase of Arlo Technologies. Delivering intelligent software platforms, modern digital products, and high-impact technology solutions.',
-  alternates: {
-    canonical: 'https://arlotechnologies.in/portfolio',
-  },
-  openGraph: {
-    ...defaultMetadata.openGraph,
-    title: 'Portfolio - Creative Portfolio || Arlo Technologies',
-    description:
-      'Explore the creative portfolio and engineering showcase of Arlo Technologies.',
-    url: 'https://arlotechnologies.in/portfolio',
-  },
-};
+export const metadata = generateMetadata(
+  'Engineering Portfolio | Arlo Technologies',
+  'Explore Arlo Technologies engineering work in ecommerce, logistics, education, publishing, and scientific supply.',
+  '/portfolio',
+);
 
 const PortfolioPage = () => {
   return (

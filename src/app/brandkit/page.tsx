@@ -1,14 +1,12 @@
 import Content from '@/components/brand-kit/Content';
 import Hero from '@/components/brand-kit/Hero';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/brandkit' },
-  ...defaultMetadata,
-  title: 'Arlo Technologies Brand Kit | Official Logos and Colours',
-  description: 'Download approved Arlo logo formats and find colour, placement, and press contact guidance.',
-};
+export const metadata = generateMetadata(
+  'Arlo Technologies Brand Kit | Official Logos and Colours',
+  'Download approved Arlo logo formats and find colour, placement, and press contact guidance.',
+  '/brandkit',
+);
 
 const page = () => {
   return (

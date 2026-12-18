@@ -1,15 +1,13 @@
 import BlogCard from '@/features/blog/components/BlogCard';
 import { blogContentProvider } from '@/features/blog/services/blogContentProvider';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import type { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Analytics & Reporting Design | Arlo Technologies',
-  description: 'Plan an analytics or reporting project: define measures, trace data to its source, and validate a dashboard against real decisions.',
-  alternates: { canonical: 'https://arlotechnologies.in/analytics' },
-};
+export const metadata = generateMetadata(
+  'Analytics & Reporting Design | Arlo Technologies',
+  'Choose pilot measures to test whether an AI workflow improves assignment, resolution, escalation quality, and rework.',
+  '/analytics',
+);
 
 export default function AnalyticsPage() {
   const guide = blogContentProvider.getArticleBySlug('turning-business-data-into-better-decisions');
@@ -18,14 +16,14 @@ export default function AnalyticsPage() {
       <section className="main-container grid gap-10 pt-32 pb-20 md:grid-cols-[1.45fr_1fr] md:pt-44" aria-labelledby="analytics-title">
         <div className="max-w-3xl space-y-5">
           <span className="badge badge-green">Services</span>
-          <h1 id="analytics-title">Analytics and reporting design</h1>
+          <h1 id="analytics-title">Measure the work, not just the replies.</h1>
           <p className="text-lg">
-            Start with a decision: what needs attention and who can act on it? We can scope the measures, data sources, and reporting workflow around that question before building a dashboard.
+            Choose measures that show whether the workflow improved: time to assignment, requests resolved, correct escalations, and actions staff had to undo. These are pilot measures, not published Arlo results.
           </p>
           <ul className="list-inside list-disc space-y-2">
-            <li>Bring a sample report, note where each figure comes from, and omit any sensitive records.</li>
-            <li>Agree how to count and filter each measure and who can see it.</li>
-            <li>Choose how often to refresh the figures and how to show incomplete data.</li>
+            <li>Bring a redacted example of how the team tracks its work today.</li>
+            <li>Agree what counts as a correct escalation or a resolved request before the pilot.</li>
+            <li>Compare the pilot with the current process over a comparable period and flag missing data.</li>
           </ul>
           <Link href="/contact-us#contact-form" className="btn btn-primary btn-md">Discuss an analytics project</Link>
         </div>
@@ -46,8 +44,8 @@ export default function AnalyticsPage() {
           ))}
         </div>
         <aside className="mt-8 max-w-3xl rounded-2xl bg-background-3 p-6 dark:bg-background-6">
-          <h3 className="text-xl font-semibold">Illustrative example: weekly order reporting</h3>
-          <p className="mt-3">A team wants to see paid orders and refunds separately. Define the reporting cut-off and the source for each status, then compare the totals with sample order and refund records before relying on the report.</p>
+          <h3 className="text-xl font-semibold">Illustrative example: inquiry triage</h3>
+          <p className="mt-3">A team wants inquiries to reach the right person sooner. Track time to assignment and compare a sample of suggested owners with staff decisions. Review incorrect assignments before changing the rollout.</p>
         </aside>
       </section>
     </main>

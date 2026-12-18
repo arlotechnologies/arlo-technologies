@@ -1,13 +1,11 @@
-import { defaultMetadata } from '@/utils/generateMetaData';
-import type { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  alternates: { canonical: 'https://arlotechnologies.in/pricing' },
-  title: 'Pricing and project quotes || Arlo Technologies',
-  description: 'Request a quote for website development, custom software, AI automation, or ongoing technical support.',
-};
+export const metadata = generateMetadata(
+  'Project Quotes | Arlo Technologies',
+  'Request a project quote based on your workflow, integration access, review needs, and post-launch support.',
+  '/pricing',
+);
 
 const services = [
   {
@@ -33,9 +31,9 @@ export default function PricingPage() {
       <section className="pt-[140px] pb-16 lg:pt-[180px] lg:pb-24" aria-labelledby="pricing-heading">
         <div className="main-container">
           <div className="mx-auto max-w-[760px] space-y-5 text-center">
-            <h1 id="pricing-heading" className="text-heading-2">Pricing and project quotes</h1>
+            <h1 id="pricing-heading" className="text-heading-2">Get a quote for your workflow.</h1>
             <p className="text-tagline-1">
-              Request a quote for your website, shop, application, or automation project. We’ll discuss the first release and delivery constraints before pricing the work. If you have a target budget or launch date, include it so we can discuss trade-offs.
+              Share the task, the systems it touches, and who needs to approve sensitive actions. A project quote depends on scope, integration access, and the support needed after launch. If you have a target budget or date, include it so we can discuss trade-offs.
             </p>
             <Link href="/contact-us#contact-form" className="btn btn-md btn-primary">Request a quote</Link>
           </div>

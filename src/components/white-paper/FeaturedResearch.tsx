@@ -12,6 +12,15 @@ const featuredResearchItems = [
     badgeClass: 'badge-cyan',
   },
   {
+    title: 'From Automation to Connected Workflows',
+    description:
+      'Learn how to map business processes, select integration patterns, handle failures, and measure whether automation delivers meaningful value.',
+    category: 'Intelligent Automation',
+    format: 'Implementation Guide',
+    slug: 'from-automation-to-connected-workflows',
+    badgeClass: 'badge-cyan-v2',
+  },
+  {
     title: 'Choosing the Right Backend for a Digital Product',
     description:
       'Compare common backend approaches, including managed databases, authentication, APIs, hosting, cost considerations, and vendor dependency.',
@@ -28,15 +37,6 @@ const featuredResearchItems = [
     format: 'Engineering Guide',
     slug: 'security-by-design-for-modern-applications',
     badgeClass: 'badge-yellow',
-  },
-  {
-    title: 'From Automation to Connected Workflows',
-    description:
-      'Learn how to map business processes, select integration patterns, handle failures, and measure whether automation delivers meaningful value.',
-    category: 'Intelligent Automation',
-    format: 'Implementation Guide',
-    slug: 'from-automation-to-connected-workflows',
-    badgeClass: 'badge-cyan-v2',
   },
 ];
 

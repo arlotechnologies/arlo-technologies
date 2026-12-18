@@ -1,13 +1,12 @@
 import GdprContent from '@/components/gdpr/GdprContent';
 import CTA from '@/components/shared/cta/CTA';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/gdpr' },
-  ...defaultMetadata,
-  title: 'GDPR - Creative Portfolio || Arlo Technologies',
-};
+export const metadata = generateMetadata(
+  'GDPR | Arlo Technologies',
+  'Read information about GDPR and privacy rights at Arlo Technologies.',
+  '/gdpr',
+);
 
 const page = () => {
   return (

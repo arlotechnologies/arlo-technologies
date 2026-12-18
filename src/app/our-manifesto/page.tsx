@@ -1,14 +1,12 @@
 import Content from '@/components/our-manifesto/Content';
 import Hero from '@/components/our-manifesto/Hero';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/our-manifesto' },
-  ...defaultMetadata,
-  title: 'Our Manifesto || Arlo Technologies',
-  description: 'We believe the future is built, not waited for. Ideas into innovation. Technology into impact.',
-};
+export const metadata = generateMetadata(
+  'Our Manifesto || Arlo Technologies',
+  'Define the job, limit what an AI agent can do, test failures, and give people a way to take over.',
+  '/our-manifesto',
+);
 
 const page = () => {
   return (

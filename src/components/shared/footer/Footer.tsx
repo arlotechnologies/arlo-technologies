@@ -27,14 +27,14 @@ const Footer = () => {
             <MotionPanel data-default-site-cta className="rounded-3xl bg-secondary-50 dark:bg-background-7 border border-stroke-1/10 p-8 sm:p-10 lg:p-12 mb-16 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="space-y-3 max-w-[700px] text-center md:text-left">
                 <h3 className="text-heading-5 sm:text-heading-4 text-white font-normal">
-                  Have an Idea Worth Building?
+                  Where does work get stuck?
                 </h3>
                 <p className="text-accent/70 text-tagline-1">
-                  Whether you&apos;re starting from a rough concept or looking to modernise an existing platform, Arlo Technologies can help you design, build, and launch what&apos;s next.
+                  Tell us where a request is missed, repeated, or handed off without an owner. We’ll start by looking at that workflow.
                 </p>
               </div>
               <LinkButton href="/contact-us" className="btn-md btn-primary hover:btn-accent whitespace-nowrap shadow-sm">
-                Let&apos;s Build Together
+                Discuss a workflow
               </LinkButton>
             </MotionPanel>
           </RevealAnimation>
@@ -61,10 +61,10 @@ const Footer = () => {
                   {/* Brand Tagline & Statement */}
                   <div className="space-y-2">
                     <p className="text-white text-base sm:text-lg font-medium tracking-tight">
-                      Ideas Into Innovation. Technology Into Impact.
+                      AI that moves work forward.
                     </p>
                     <p className="text-accent/70 text-sm leading-relaxed">
-                      Engineering intelligent software platforms, modern digital products, and high-impact technology solutions for forward-thinking businesses and startups.
+                      Arlo Technologies is building an agentic AI ecosystem for customer communication and business workflows. We also provide software engineering and integration services.
                     </p>
                   </div>
 
@@ -150,8 +150,8 @@ const Footer = () => {
               </RevealAnimation>
             </div>
 
-            {/* 5 Navigation Columns */}
-            <MotionStagger className="col-span-12 lg:col-span-8 xl:col-span-9 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6 gap-y-10">
+            {/* Footer navigation */}
+            <MotionStagger className="col-span-12 lg:col-span-8 xl:col-span-9 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-x-6 gap-y-10">
               {footerData?.map((item: FooterOneData) => (
                 <MotionItem key={item.title} className="space-y-5">
                   <div>
@@ -160,7 +160,7 @@ const Footer = () => {
                       <ul className="space-y-3">
                         {item.links.map((link) => (
                           <li key={link.label}>
-                            <MotionLink href={link.href} className="footer-link text-tagline-2 text-accent/70 hover:text-white">
+                            <MotionLink href={link.href} className="footer-link [overflow-wrap:anywhere] text-tagline-2 text-accent/70 hover:text-white">
                               {link.label}
                             </MotionLink>
                           </li>

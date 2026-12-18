@@ -22,7 +22,7 @@ export function TechnologyMarquee() {
     <section className={styles.ecosystem} aria-labelledby="arlo-ecosystem">
       <div className={styles.ecosystemHead}>
         <div>
-          <p className={styles.eyebrow}>Technology ecosystem</p>
+          <p className={styles.eyebrow}>Our technology stack</p>
           <h2 id="arlo-ecosystem">Tools we build with</h2>
         </div>
         <button className={styles.pause} type="button" onClick={() => setPaused(!paused)}>
@@ -59,11 +59,11 @@ export function StatementCTA() {
     <section className={styles.statement} style={{ position: "relative", isolation: "isolate" }} aria-labelledby="arlo-statement" onPointerMove={moveBackdrop}>
       <StatementOrbit />
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>Your next project</p>
-        <h2 id="arlo-statement">What should we build next?</h2>
-        <p className={styles.intro}>Tell us what you’re working on and where you’re stuck. We’ll help you find a practical first step.</p>
+        <p className={styles.eyebrow}>Where to start</p>
+        <h2 id="arlo-statement">Where does work get stuck?</h2>
+        <p className={styles.intro}>Tell us where a request is missed, repeated, or handed off without an owner. We’ll start by looking at that workflow.</p>
         <Link className={styles.cta} href="/contact-us#contact-form">
-          Start a project <span aria-hidden="true">↗</span>
+          Discuss a workflow <span aria-hidden="true">↗</span>
         </Link>
       </div>
     </section>

@@ -17,7 +17,7 @@ const processSteps: ProcessStepItem[] = [
     title: 'Discover & Connect',
     subheading: 'Every great solution starts with a conversation.',
     description:
-      'Tell us about your business, your goals, your challenges, and the ideas you want to explore. We learn what matters to you before recommending a direction.',
+      'Trace one real request from intake to resolution. Note where work waits, who decides what happens next, and what gets lost when it changes hands.',
     icon: 'ns-shape-36',
     whatHappens: ['Initial enquiry', 'Discovery conversation', 'Requirements gathering'],
   },
@@ -37,7 +37,7 @@ const processSteps: ProcessStepItem[] = [
     title: 'Plan Your Workspace',
     subheading: 'Create a foundation that works for you.',
     description:
-      'Where a project workspace or account is required, we help establish the appropriate access, tools, communication channels, and working structure for the project.',
+      'Agree which systems the pilot can access, who can approve changes, and where exceptions should go. Set up test access separately where possible.',
     icon: 'ns-shape-2',
     whatHappens: ['Workspace setup', 'Access configuration', 'Collaboration tools & organisation'],
   },
@@ -67,7 +67,7 @@ const processSteps: ProcessStepItem[] = [
     title: 'Test & Refine',
     subheading: 'Better through thoughtful iteration.',
     description:
-      'We exercise the agreed user journeys on the devices they need to support, then check what happens when a form fails or an integration is unavailable. Your team reviews the release before launch.',
+      'Test normal requests, unclear inputs, repeated events, and unavailable systems. Check that staff can see what failed and decide what should happen next before launch.',
     icon: 'ns-shape-36',
     whatHappens: ['Functional & responsive testing', 'Bug fixing & refinement', 'Accessibility & client review'],
   },
@@ -87,7 +87,7 @@ const processSteps: ProcessStepItem[] = [
     title: 'Improve & Evolve',
     subheading: 'The next version starts with what we learn.',
     description:
-      'After delivery, we can discuss maintenance, enhancements, integrations, and future improvements based on your evolving needs and the agreed scope of support.',
+      'Review the pilot with the team using it. Compare the outcome, exceptions, corrections, and manual work before choosing what to expand or keep manual. Ongoing support depends on the agreed scope.',
     icon: 'ns-shape-2',
     whatHappens: ['Post-launch feedback', 'Improvement opportunities', 'Maintenance & evolutionary planning'],
   },
@@ -123,17 +123,17 @@ const ProcessStep = () => {
           </RevealAnimation>
           <RevealAnimation delay={0.2}>
             <h1 className="text-heading-3 sm:text-heading-2 md:text-heading-1 mx-auto max-w-[850px] font-normal">
-              From First Conversation to What&apos;s Next.
+              From a real workflow to a tested pilot.
             </h1>
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
             <p className="text-secondary/70 dark:text-accent/70 mx-auto max-w-[720px] text-base sm:text-lg leading-relaxed">
-              Whether you are launching a new site or replacing a manual workflow, this guide shows what we need from you, what you review along the way, and what comes back to your team at handover.
+              Map one request from start to finish. Agree on permissions and review rules. Test normal and difficult cases. Pilot with one team and use the results to decide what to expand.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.35}>
             <p className="text-secondary dark:text-accent mx-auto max-w-[680px] text-sm sm:text-base font-medium">
-              Whether you&apos;re building an AI-powered product, launching a website, or improving an existing workflow, we help you move forward one meaningful step at a time.
+              For websites and applications, the same process starts with one user journey and ends with a tested handoff.
             </p>
           </RevealAnimation>
         </div>
@@ -147,7 +147,7 @@ const ProcessStep = () => {
           </RevealAnimation>
           <RevealAnimation delay={0.25}>
             <h2 className="text-heading-4 sm:text-heading-3 font-normal">
-              A Clear Path From Idea to Impact.
+              What happens at each stage
             </h2>
           </RevealAnimation>
         </div>

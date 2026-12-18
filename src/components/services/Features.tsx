@@ -1,11 +1,11 @@
 import Image from 'next/image';
 
 const capabilities = [
-  { title: 'Web engineering', text: 'Define the key pages and tasks first, then build responsive layouts, forms, and publishing workflows around them. For a store, agree how checkout, stock, and order handling should work.', file: 'service-web-engineering' },
-  { title: 'UI and UX design', text: 'Map a task from first click to completion. Test a prototype against that task; hand off reusable components and the empty, error, and success states that need to be built.', file: 'service-ui-ux' },
-  { title: 'AI and automation', text: 'Pick one repetitive process, map input and output, then decide which steps can run on rules and which need review. Test ambiguous inputs and failures before expanding.', file: 'service-ai-automation' },
-  { title: 'Mobile and offline security', text: 'Design the screens and data flows around real phone use. When offline access matters, decide what stays on-device, what syncs later, and what happens if edits conflict.', file: 'service-mobile-security' },
-  { title: 'Cloud architecture', text: 'Choose hosting around the application, data, and team operating it. Plan environment separation, backups, monitoring, and how to roll back a release before cutover.', file: 'service-cloud-advisory' },
+  { title: 'AI agents and workflow automation', text: 'Scope one outcome, the tools and data an agent can access, and the checks required before it takes action.', file: 'service-ai-automation' },
+  { title: 'Cloud, data, and integrations', text: 'Connect APIs, business systems, and data sources. Plan for permissions, retries, and what happens when a dependency is unavailable.', file: 'service-cloud-advisory' },
+  { title: 'Web and mobile applications', text: 'Build the customer or operator interface people use to submit, review, and resolve work.', file: 'service-web-engineering' },
+  { title: 'Product discovery and design', text: 'Map the workflow and test the riskiest step before committing to a full build.', file: 'service-ui-ux' },
+  { title: 'Reliability and recovery', text: 'Define what operators can see, how they can intervene, and how the team recovers from an incomplete or incorrect action.', file: 'service-mobile-security' },
 ];
 
 export default function Features() {

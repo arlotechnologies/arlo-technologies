@@ -80,9 +80,10 @@ const MobileMenu = ({ menuData }: { menuData: MobileMenuGroup[] }) => {
           </p>
           <ul aria-label="Quick links" className="mb-4 flex flex-wrap gap-2">
             {[
-              { href: '/services', label: 'Services' },
-              { href: '/products', label: 'Products' },
-              { href: '/contact-us', label: 'Contact' },
+              { href: '/products', label: 'Ecosystem' },
+              { href: '/services', label: 'Technology Services' },
+              { href: '/use-case', label: 'Use Cases' },
+              { href: '/contact-us#contact-form', label: 'Discuss a workflow' },
             ].map(({ href, label }) => (
               <li key={href}>
                 <Link

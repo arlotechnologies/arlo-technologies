@@ -4,8 +4,8 @@ import Solutions from '@/components/services/Solutions';
 import { generateMetadata } from '@/utils/generateMetaData';
 
 export const metadata = generateMetadata(
-  'Software Engineering & AI Services | Arlo Technologies',
-  'Explore Arlo Technologies services for custom web and mobile development, product design, automation, and cloud integration.',
+  'Agentic AI & Technology Services | Arlo Technologies',
+  'Design AI workflows, connect business systems, and build web or mobile applications around a clear outcome and review process.',
   '/services',
 );
 

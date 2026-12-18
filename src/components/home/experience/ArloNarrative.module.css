@@ -21,6 +21,7 @@
 .bento{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(17rem,auto));gap:1px;margin-block-start:clamp(2rem,5vw,4.5rem);padding:1px;border-radius:1.3rem;background:var(--arlo-line);overflow:clip}
 .tile{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.58fr);min-inline-size:0;background:color-mix(in srgb,var(--arlo-paper),var(--arlo-line) 18%);color:var(--arlo-ink);overflow:clip}
 .tile:first-child{grid-row:span 2;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(14rem,1fr);background:color-mix(in srgb,var(--arlo-paper),var(--arlo-accent) 8%)}
+.bento .tile:last-child{grid-column:1 / -1;min-block-size:clamp(12rem,22vw,17rem)}
 .tileCopy{display:grid;align-content:center;gap:.65rem;padding:clamp(1.15rem,3vw,2.7rem)}.tileCopy .link{margin-top:.1rem}
 .tileArt{position:relative;min-inline-size:0;overflow:clip}.tileArt img{object-fit:cover;object-position:53% center}.tile:first-child .tileArt img{object-position:center 60%}
 @media (max-width:760px){.split{grid-template-columns:minmax(0,1fr);gap:1.5rem}.bento{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.tile:first-child{grid-row:auto}.tile,.tile:first-child{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}.tileArt{aspect-ratio:16 / 9}.film{padding-block-end:5.5rem}.scrim{background:linear-gradient(90deg,#081527ed,#0815278f),linear-gradient(0deg,#081527ed,transparent 60%)}}

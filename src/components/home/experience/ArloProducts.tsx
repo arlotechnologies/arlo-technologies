@@ -5,11 +5,11 @@ import { ProductArtMotion } from './ArloDecorativeMotion';
 import styles from './ArloProducts.module.css';
 
 const exhibit = [
-  { id: 'samvad-messenger', href: '/products/samvad-messenger', caption: 'Personal messaging', color: '#d8e7e9' },
-  { id: 'samraksha', href: '/products/samraksha', caption: 'Document organization', color: '#d5e3da' },
   { id: 'sandesh-ai', href: '/products/sandesh-ai', caption: 'Business conversations', color: '#dcdff0' },
   { id: 'sampark-ai', href: '/products/sampark-ai', caption: 'WhatsApp business workflows', color: '#d5e3d7' },
   { id: 'arlo-auth', href: '/products/arlo-auth', caption: 'Web identity', color: '#dbe1ef' },
+  { id: 'samvad-messenger', href: '/products/samvad-messenger', caption: 'Personal messaging', color: '#d8e7e9' },
+  { id: 'samraksha', href: '/products/samraksha', caption: 'Document organization', color: '#d5e3da' },
   { id: 'sanraksha', href: '/sanraksha', caption: 'Android vault project', color: '#dedee6' },
 ] as const;
 
@@ -21,8 +21,8 @@ export default function ArloProducts() {
       <div className={styles.frame}>
         <div className={styles.index}>
           <span className={styles.kicker}>Arlo products</span>
-          <h2 id="arlo-products-title">Software by Arlo</h2>
-          <p>From messages and documents to customer follow-ups and sign-in. Explore what each product is for and how to get access.</p>
+          <h2 id="arlo-products-title">The Arlo ecosystem</h2>
+          <p>Sandesh AI and Sampark AI are where we’re starting with business workflows. Arlo’s other products focus on identity, personal messaging, and document organization. See each product page for availability.</p>
           <nav aria-label="Jump to a product" className={styles.navigation}>
             <ol>
               {exhibit.map(({ id }, index) => (
@@ -35,7 +35,7 @@ export default function ArloProducts() {
               ))}
             </ol>
           </nav>
-          <Link href="/products" className={styles.textLink}>View all products <span aria-hidden="true">↗</span></Link>
+          <Link href="/products" className={styles.textLink}>Explore the ecosystem <span aria-hidden="true">↗</span></Link>
         </div>
         <div className={styles.cards}>
           {exhibit.map(({ id, href, caption, color }, index) => {

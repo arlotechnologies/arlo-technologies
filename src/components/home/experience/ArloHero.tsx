@@ -91,17 +91,17 @@ export default function ArloHero() {
     <section className={styles.hero} aria-labelledby="hero-title" onPointerMove={move} onPointerLeave={() => scene.current?.setPointer(0, 0)}>
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}><span /> Independent design &amp; engineering studio</p>
-          <h1 id="hero-title" className={styles.title}>Engineering the <em>extraordinary.</em></h1>
-          <p className={styles.intro}>We design and build websites, software products, and automation for the work people need to do.</p>
+          <p className={styles.eyebrow}><span /> Agentic AI &amp; software engineering</p>
+          <h1 id="hero-title" className={styles.title}>AI that moves <em>work forward.</em></h1>
+          <p className={styles.intro}>We’re building an ecosystem of AI products to help businesses understand customer requests, decide what happens next, and take the next step with people in control.</p>
           <div className={styles.actions}>
-            <Link className={styles.primary} href="/contact-us#contact-form" onPointerMove={magnet} onPointerLeave={(event) => {
+            <Link className={styles.primary} href="/products" onPointerMove={magnet} onPointerLeave={(event) => {
               event.currentTarget.style.removeProperty('--move-x');
               event.currentTarget.style.removeProperty('--move-y');
             }}>
-              Start a project <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 12 12 4M5 4h7v7" /></svg>
+              Explore the ecosystem <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 12 12 4M5 4h7v7" /></svg>
             </Link>
-            <Link className={styles.secondary} href="/case-study">Explore our work <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 12 12 4M5 4h7v7" /></svg></Link>
+            <Link className={styles.secondary} href="/contact-us#contact-form">Discuss a workflow <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 12 12 4M5 4h7v7" /></svg></Link>
           </div>
         </div>
         <div className={styles.stage} ref={stage} data-arlo-infinity data-scene={ready && !reduce ? 'webgl' : 'static'} data-motion={playing ? 'playing' : 'still'}>

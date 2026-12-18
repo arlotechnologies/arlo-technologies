@@ -6,10 +6,10 @@ import styles from './ArloProof.module.css';
 const projectOrder = ['raveena-sarees', 'career-corner-india', 'revengo', 'noble-scientific-solutions'];
 
 const stages = [
-  ['Discover', 'Agree on the audience, the problem and what a useful first release needs to do.'],
-  ['Design', 'Map the main journeys and prototype the decisions users need to make.'],
-  ['Engineer', 'Build the interface and integrations in sections that can be reviewed and tested.'],
-  ['Launch & learn', 'Check the key flows before release and turn real feedback into the next iteration.'],
+  ['Map it', 'Follow a real request from arrival to resolution. Find where it stalls.'],
+  ['Set boundaries', 'Decide what the software can read or change and what a person must approve.'],
+  ['Test the awkward cases', 'Include unclear requests, duplicate records, and unavailable tools.'],
+  ['Pilot and learn', 'Start with a narrow scope. Use operator feedback and failed cases to decide what to change.'],
 ];
 
 export function SelectedWorkSection() {
@@ -50,7 +50,7 @@ export function ProcessSection() {
       <div className={`${styles.inner} ${styles.process}`}>
         <header className={styles.processHeading}>
           <p className={styles.eyebrow}>Engineering process</p>
-          <h2 id="arlo-process-title">From first question to first release.</h2>
+          <h2 id="arlo-process-title">Start with one workflow.</h2>
         </header>
         <ol className={styles.stages}>
           {stages.map(([title, body], i) => (
@@ -66,9 +66,9 @@ export function TrustSection() {
   return (
     <section id="trust" aria-labelledby="arlo-trust-title" className={`${styles.band} ${styles.lineBand}`}>
       <div className={`${styles.inner} ${styles.split}`}>
-        <header><p className={styles.eyebrow}>Trust &amp; impact</p><h2 id="arlo-trust-title">Work you can look at.</h2></header>
+        <header><p className={styles.eyebrow}>Trust &amp; impact</p><h2 id="arlo-trust-title">See what we’ve built.</h2></header>
         <div className={styles.trust}>
-          <p>Our case studies explain who each project serves, what the public work shows and what we could verify.</p>
+          <p>Our client projects cover commerce, logistics, education, publishing, and scientific supply. See what we built, who it serves, and what the public work shows.</p>
           <Link href="/case-study" className={styles.link}>Read the case studies <span aria-hidden="true">↗</span></Link>
         </div>
       </div>

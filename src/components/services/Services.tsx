@@ -7,8 +7,8 @@ export default function Services() {
       <section className="pt-32 pb-16 lg:pt-44 lg:pb-20" aria-labelledby="services-heading">
         <div className="main-container">
           <div className="mx-auto max-w-3xl space-y-6 text-center">
-            <h1 id="services-heading">Software Engineering &amp; AI Services</h1>
-            <p>Build a website customers can use, an application your team can run, or an automated workflow that still leaves people in control. Bring a new idea or an existing system that needs to work better.</p>
+            <h1 id="services-heading">Agentic AI &amp; technology services</h1>
+            <p>Start with a workflow that costs your team time. We can help define which steps should be handled by rules, which need AI to interpret information, and which should stay with a person. Then we work out what has to connect, what to test, and who will run it after launch.</p>
             <Link href="/contact-us#contact-form" className="btn btn-primary">Discuss your project</Link>
           </div>
         </div>

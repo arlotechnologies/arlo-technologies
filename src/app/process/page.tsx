@@ -1,16 +1,13 @@
 import ProcessFaq from '@/components/process/ProcessFaq';
 import ProcessStep from '@/components/process/ProcessStep';
 import ProcessCTA from '@/components/process/ProcessCTA';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/process' },
-  ...defaultMetadata,
-  title: 'Our Process || Arlo Technologies',
-  description:
-    'From first conversation to what’s next. Explore our clear, collaborative 8-step process for turning ideas into functional digital solutions.',
-};
+export const metadata = generateMetadata(
+  'Workflow Pilot & Delivery Process | Arlo Technologies',
+  'Map one real workflow, agree on permissions and review, test difficult cases, and decide whether to expand after a pilot.',
+  '/process',
+);
 
 const page = () => {
   return (

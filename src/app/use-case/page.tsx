@@ -2,51 +2,31 @@ import ServiceEditorialPage from '@/components/services/ServiceEditorialPage';
 import { generateMetadata } from '@/utils/generateMetaData';
 
 export const metadata = generateMetadata(
-  'Software and Automation Use Cases | Arlo Technologies',
-  'Explore illustrative solutions for order intake, lead routing, self-service portals, and reporting.',
+  'AI Agent Use Cases | Arlo Technologies',
+  'Explore illustrative AI workflows for inquiry triage, support drafts, sales follow-up, and stalled requests.',
   '/use-case',
 );
 
 const sections = [
-  {
-    title: 'Route inquiries to the right team',
-    description: 'Illustrative example: a growing business receives forms in a shared inbox, where repeat inquiries and unassigned requests are easy to miss.',
-    details: ['Build: collect essential fields, identify possible duplicates, and suggest an owner.', 'Check: an incomplete submission still appears for review, and a staff member can correct the routing.'],
-    link: { href: '/whitepaper/from-automation-to-connected-workflows', label: 'Read the connected workflows guide' },
-  },
-  {
-    title: 'Help customers find what they need',
-    description: 'Illustrative example: an online store has a growing catalog, but a visitor on a phone struggles to filter products or see what’s available.',
-    details: ['Build: organize categories, product information and filters around common shopping tasks.', 'Check: shoppers can find, compare, and reach the next step without losing their place.'],
-    link: { href: '/case-study/raveena-sarees', label: 'See the Raveena Sarees storefront profile' },
-  },
-  {
-    title: 'Give customers a way to check status',
-    description: 'Illustrative example: people send support emails to ask the same questions about the status of their requests.',
-    details: ['Build: show the last update and next action for each request; offer an easy way to contact staff.', 'Check: users can only see their own requests, and overdue requests stay visible to the team.'],
-    link: { href: '/whitepaper/automating-customer-support-with-ai', label: 'Read the customer support automation guide' },
-  },
-  {
-    title: 'Turn weekly exports into a useful report',
-    description: 'Illustrative example: an operations team assembles figures from several spreadsheets and spends the meeting checking which export is current.',
-    details: ['Build: agree the source for each measure, combine the records and flag missing inputs.', 'Check: the report states when it was updated and can be reconciled against sample source records.'],
-    link: { href: '/analytics', label: 'Explore reporting and dashboards' },
-  },
+  { title: 'Triage an inquiry', description: 'Read a new request, identify the topic, and suggest an owner. A person reviews unclear requests.' },
+  { title: 'Draft a support reply', description: 'Find the relevant policy and propose a reply. A teammate handles exceptions and decides whether to send it.', link: { href: '/whitepaper/automating-customer-support-with-ai', label: 'Read the customer support automation guide' } },
+  { title: 'Prepare a lead follow-up', description: 'Summarize the conversation and flag missing details. Let sales approve the next message.' },
+  { title: 'Hand off a stalled request', description: 'Capture what was tried, what failed, and what the reviewer needs to do next.', link: { href: '/whitepaper/from-automation-to-connected-workflows', label: 'Read the connected workflows guide' } },
 ];
 
 export default function UseCasesPage() {
   return (
     <ServiceEditorialPage
       eyebrow="Use cases"
-      title="Start with a problem your team can point to"
-      introduction="These examples show how to turn a recurring problem into a software brief. They describe what we could scope and test, not guaranteed results or claims about past clients."
-      sectionsTitle="Illustrative projects"
+      title="What could an agent take off your team’s plate?"
+      introduction="These are examples of workflows we could scope and test. They are not live product features or client outcomes."
+      sectionsTitle="Illustrative agent workflows"
       sections={sections}
       processTitle="Choose the first workflow to improve"
       steps={[
         'Describe how the task works today and where time, information, or accountability gets lost.',
         'Agree what a smaller first release should change and what needs to stay manual.',
-        'Pick a way to check the improvement, such as fewer unassigned requests or a report that reconciles with its source.',
+        'Pick a measure for the pilot, such as time to assignment, correct escalations, or staff corrections.',
       ]}
       ctaTitle="Have a similar problem?"
       ctaDescription="Tell us where work slows down and who is affected. An example of one request, order, or report is enough to start."

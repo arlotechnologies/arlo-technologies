@@ -1,15 +1,12 @@
 import Content from '@/components/security-compliance/Content';
 import Hero from '@/components/security-compliance/Hero';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/security' },
-  ...defaultMetadata,
-  title: 'Security & Compliance || Arlo Technologies',
-  description:
-    'A transparent overview of security engineering, data protection, access controls, responsible AI, and regulatory alignment at Arlo Technologies.',
-};
+export const metadata = generateMetadata(
+  'Security & Compliance || Arlo Technologies',
+  'Discuss AI workflow permissions, action approval, and oversight. Check which security and privacy features apply to a specific product or deployment.',
+  '/security',
+);
 
 const page = () => {
   return (

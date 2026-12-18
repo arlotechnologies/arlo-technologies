@@ -8,8 +8,8 @@ import styles from '@/components/home/experience/HomeExperience.module.css';
 import { defaultMetadata } from '@/utils/generateMetaData';
 import type { Metadata } from 'next';
 
-const title = 'Arlo Technologies | Software, AI and Digital Product Engineering';
-const description = 'Arlo Technologies designs and builds websites, mobile apps, and business software from Hyderabad. Explore our products, engineering services, and selected client work.';
+const title = 'Arlo Technologies | Agentic AI Products & Technology Services';
+const description = 'Arlo Technologies is building an agentic AI ecosystem for customer communication and business workflows, supported by software engineering and integration services.';
 
 export const metadata: Metadata = {
   ...defaultMetadata,
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: 'https://arlotechnologies.in' },
   openGraph: { ...defaultMetadata.openGraph, title, description, url: 'https://arlotechnologies.in' },
+  twitter: { ...defaultMetadata.twitter, title, description },
 };
 
 export default function HomePage() {
@@ -25,8 +26,8 @@ export default function HomePage() {
       <ArloHero />
       <TechnologyMarquee />
       <MissionSection />
-      <ArloServices />
       <ArloProducts />
+      <ArloServices />
       <ParallaxSection />
       <InnovationSection />
       <ProcessSection />
