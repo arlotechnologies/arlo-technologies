@@ -1,3 +1,4 @@
+import { editorialArtwork, isLegacyBlogDirectory } from '@/data/editorialArtwork';
 import matter from 'gray-matter';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,9 +26,12 @@ const getMarkDownData = <T extends MarkdownData = MarkdownData>(
       try {
         const content = fs.readFileSync(filePath, 'utf8');
         const data = matter(content);
+        const slug = file.replace(/\.md$/, '');
+        const art = isLegacyBlogDirectory(folder) ? editorialArtwork('blog', slug) : undefined;
         return {
           ...data.data,
-          slug: file.replace('.md', ''),
+          ...(art && { thumbnail: art.src, thumbnailAlt: art.alt }),
+          slug,
           content: data.content,
         } as T;
       } catch (error) {

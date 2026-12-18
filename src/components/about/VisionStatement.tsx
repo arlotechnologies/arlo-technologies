@@ -1,3 +1,5 @@
+import EditorialArtwork from '@/components/shared/EditorialArtwork';
+import { editorialArtwork } from '@/data/editorialArtwork';
 import vision1Img from '@public/images/ns-img-353.png';
 import vision2Img from '@public/images/ns-img-354.png';
 import vision3Img from '@public/images/ns-img-355.png';
@@ -23,7 +25,10 @@ const VisionStatement = () => {
             </p>
           </RevealAnimation>
         </div>
-        <article className="grid grid-cols-12 justify-center gap-x-8 gap-y-8">
+        {editorialArtwork('section', 'about') ? (
+          <EditorialArtwork kind="section" slug="about" layout="inline" />
+        ) : (
+          <article className="grid grid-cols-12 justify-center gap-x-8 gap-y-8">
           <div className="col-span-12 space-y-8 md:col-span-6">
             <RevealAnimation delay={0.5} instant>
               <figure className="max-w-[630px] overflow-hidden rounded-[20px]">
@@ -41,7 +46,8 @@ const VisionStatement = () => {
               <Image src={vision3Img} alt="vision-3" className="h-auto w-full" />
             </figure>
           </RevealAnimation>
-        </article>
+          </article>
+        )}
       </div>
     </section>
   );

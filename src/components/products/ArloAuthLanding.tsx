@@ -1,5 +1,6 @@
 'use client';
 
+import EditorialArtwork from '@/components/shared/EditorialArtwork';
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import { motion, useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
@@ -587,6 +588,8 @@ const ArloAuthLanding = () => {
           </div>
         </div>
       </section>
+
+      <EditorialArtwork kind="product" slug="arlo-auth" />
 
       {/* 02. Product Introduction */}
       <section className="py-14 lg:py-20">

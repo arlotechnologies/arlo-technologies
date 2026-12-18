@@ -110,6 +110,7 @@ const BlogArticleView: React.FC<BlogArticleViewProps> = ({ article }) => {
                 <Image
                   src={article.coverImage}
                   alt={article.coverImageAlt}
+                  unoptimized={article.coverImage.startsWith('/images/arlo-editorial/')}
                   width={1100}
                   height={620}
                   priority

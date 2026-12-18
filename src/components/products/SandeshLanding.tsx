@@ -1,5 +1,6 @@
 'use client';
 
+import EditorialArtwork from '@/components/shared/EditorialArtwork';
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import Link from 'next/link';
 import { SandeshLogo } from './ProductLogos';
@@ -363,6 +364,8 @@ const SandeshLanding = () => {
           </div>
         </div>
       </section>
+
+      <EditorialArtwork kind="product" slug="sandesh-ai" />
 
       {/* 01. Overview & 02. Our Vision */}
       <section className="py-12 lg:py-16">

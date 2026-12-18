@@ -1,0 +1,394 @@
+{
+  "blog": {
+    "ai-agents-explained-from-smart-assistants-to-autonomous-workflows": {
+      "src": "/images/arlo-editorial/v2/blog/ai-agents-explained-from-smart-assistants-to-autonomous-workflows.webp",
+      "alt": "A central cobalt coordinator routes several small glass tool modules along an interconnected silver track.",
+      "width": 1536,
+      "height": 1024
+    },
+    "rag-vs-fine-tuning-choosing-the-right-approach-for-your-ai-product": {
+      "src": "/images/arlo-editorial/v2/blog/rag-vs-fine-tuning-choosing-the-right-approach-for-your-ai-product.webp",
+      "alt": "One optical path retrieves a glass card, while another passes through a reconfigured lens stack.",
+      "width": 1536,
+      "height": 1024
+    },
+    "how-to-evaluate-ai-before-putting-it-into-production": {
+      "src": "/images/arlo-editorial/v2/blog/how-to-evaluate-ai-before-putting-it-into-production.webp",
+      "alt": "A cobalt precision gauge evaluates sample blocks before a visible release gate.",
+      "width": 1536,
+      "height": 1024
+    },
+    "ai-for-content-creation-where-automation-helps-and-humans-matter": {
+      "src": "/images/arlo-editorial/v2/blog/ai-for-content-creation-where-automation-helps-and-humans-matter.webp",
+      "alt": "Frosted drafting tiles assemble into a paper spread beside an editor’s cobalt pencil.",
+      "width": 1536,
+      "height": 1024
+    },
+    "human-in-the-loop-ai-balancing-automation-and-accountability": {
+      "src": "/images/arlo-editorial/v2/blog/human-in-the-loop-ai-balancing-automation-and-accountability.webp",
+      "alt": "A cobalt hand-operated lever controls a checkpoint in a loop of silver rails.",
+      "width": 1536,
+      "height": 1024
+    },
+    "from-repetitive-tasks-to-intelligent-automation": {
+      "src": "/images/arlo-editorial/v2/blog/from-repetitive-tasks-to-intelligent-automation.webp",
+      "alt": "A row of uniform tiles feeds into a blue sorter that redirects an exception.",
+      "width": 1536,
+      "height": 1024
+    },
+    "crm-automation-connecting-customer-data-to-better-workflows": {
+      "src": "/images/arlo-editorial/v2/blog/crm-automation-connecting-customer-data-to-better-workflows.webp",
+      "alt": "Frosted record cards converge into a cobalt routing hub with three connected work paths.",
+      "width": 1536,
+      "height": 1024
+    },
+    "email-automation-without-losing-the-human-touch": {
+      "src": "/images/arlo-editorial/v2/blog/email-automation-without-losing-the-human-touch.webp",
+      "alt": "A cream envelope with a blue hand-pressed seal travels with a small row of scheduled mail.",
+      "width": 1536,
+      "height": 1024
+    },
+    "document-management-in-the-digital-workplace": {
+      "src": "/images/arlo-editorial/v2/blog/document-management-in-the-digital-workplace.webp",
+      "alt": "Numberless frosted dividers organize layered files inside an open cobalt archive drawer.",
+      "width": 1536,
+      "height": 1024
+    },
+    "apis-explained-how-modern-applications-connect": {
+      "src": "/images/arlo-editorial/v2/blog/apis-explained-how-modern-applications-connect.webp",
+      "alt": "A standardized cobalt adapter connects two contrasting metal modules",
+      "width": 1536,
+      "height": 1024
+    },
+    "building-a-website-that-does-more-than-look-good": {
+      "src": "/images/arlo-editorial/v2/blog/building-a-website-that-does-more-than-look-good.webp",
+      "alt": "Two glass page panels guide a blue object toward a clear destination",
+      "width": 1536,
+      "height": 1024
+    },
+    "designing-mobile-first-products-for-indias-diverse-users": {
+      "src": "/images/arlo-editorial/v2/blog/designing-mobile-first-products-for-indias-diverse-users.webp",
+      "alt": "Three hands use a phone on a shaded courtyard bench",
+      "width": 1536,
+      "height": 1024
+    },
+    "digital-transformation-is-more-than-adopting-new-technology": {
+      "src": "/images/arlo-editorial/v2/blog/digital-transformation-is-more-than-adopting-new-technology.webp",
+      "alt": "One connected physical workflow joins process, team stations, and tools",
+      "width": 1536,
+      "height": 1024
+    },
+    "ecommerce-ux-making-online-shopping-easier": {
+      "src": "/images/arlo-editorial/v2/blog/ecommerce-ux-making-online-shopping-easier.webp",
+      "alt": "A product, shopping tray and parcel form a clear checkout sequence",
+      "width": 1536,
+      "height": 1024
+    },
+    "firebase-vs-supabase-what-should-you-choose": {
+      "src": "/images/arlo-editorial/v2/blog/firebase-vs-supabase-what-should-you-choose.webp",
+      "alt": "Two different infrastructure models offer distinct paths on a balanced display",
+      "width": 1536,
+      "height": 1024
+    },
+    "how-to-choose-the-right-tech-stack-for-your-startup": {
+      "src": "/images/arlo-editorial/v2/blog/how-to-choose-the-right-tech-stack-for-your-startup.webp",
+      "alt": "Five distinct architectural material blocks beside a single assembled foundation",
+      "width": 1536,
+      "height": 1024
+    },
+    "how-to-validate-a-startup-idea-before-building-the-product": {
+      "src": "/images/arlo-editorial/v2/blog/how-to-validate-a-startup-idea-before-building-the-product.webp",
+      "alt": "A tiny rough prototype is tested in reusable sample fixtures",
+      "width": 1536,
+      "height": 1024
+    },
+    "monolith-vs-microservices-making-the-right-architecture-decision": {
+      "src": "/images/arlo-editorial/v2/blog/monolith-vs-microservices-making-the-right-architecture-decision.webp",
+      "alt": "One solid structure beside several connected smaller modules",
+      "width": 1536,
+      "height": 1024
+    },
+    "saas-product-development-from-idea-to-first-release": {
+      "src": "/images/arlo-editorial/v2/blog/saas-product-development-from-idea-to-first-release.webp",
+      "alt": "Paper prototype, frosted mockup, and finished blue product object in sequence",
+      "width": 1536,
+      "height": 1024
+    },
+    "security-by-design-building-trust-into-software-from-day-one": {
+      "src": "/images/arlo-editorial/v2/blog/security-by-design-building-trust-into-software-from-day-one.webp",
+      "alt": "Sectioned foundation with an embedded cobalt core and protective layers",
+      "width": 1536,
+      "height": 1024
+    },
+    "technical-seo-for-modern-websites-a-practical-checklist": {
+      "src": "/images/arlo-editorial/v2/blog/technical-seo-for-modern-websites-a-practical-checklist.webp",
+      "alt": "A reading lens follows a structured path through layered page tiles",
+      "width": 1536,
+      "height": 1024
+    },
+    "turning-business-data-into-better-decisions": {
+      "src": "/images/arlo-editorial/v2/blog/turning-business-data-into-better-decisions.webp",
+      "alt": "Scattered data pieces sort into a clear formation around one cobalt decision",
+      "width": 1536,
+      "height": 1024
+    },
+    "ui-vs-ux-why-great-digital-products-need-both": {
+      "src": "/images/arlo-editorial/v2/blog/ui-vs-ux-why-great-digital-products-need-both.webp",
+      "alt": "Tactile interface controls beside a deliberately guided blue path",
+      "width": 1536,
+      "height": 1024
+    },
+    "why-software-testing-matters-before-launch": {
+      "src": "/images/arlo-editorial/v2/blog/why-software-testing-matters-before-launch.webp",
+      "alt": "An aluminum test gauge checks a cobalt part before release",
+      "width": 1536,
+      "height": 1024
+    }
+  },
+  "case": {
+    "logistics-delivery-visibility": {
+      "src": "/images/arlo-editorial/v2/case/logistics-delivery-visibility.webp",
+      "alt": "A miniature delivery vehicle and parcel checkpoints along a cobalt route",
+      "width": 1536,
+      "height": 1024
+    },
+    "business-data-decision-ready-dashboards": {
+      "src": "/images/arlo-editorial/v2/case/business-data-decision-ready-dashboards.webp",
+      "alt": "Frosted data columns arranged into a simple view with one cobalt decision marker",
+      "width": 1536,
+      "height": 1024
+    },
+    "consistent-design-system-digital-products": {
+      "src": "/images/arlo-editorial/v2/case/consistent-design-system-digital-products.webp",
+      "alt": "A grid of modular ivory interface tiles with matching cobalt controls",
+      "width": 1536,
+      "height": 1024
+    },
+    "retail-ecommerce-customer-journeys": {
+      "src": "/images/arlo-editorial/v2/case/retail-ecommerce-customer-journeys.webp",
+      "alt": "A glass storefront and small parcel connected by a cobalt route",
+      "width": 1536,
+      "height": 1024
+    },
+    "digital-learning-student-support-experiences": {
+      "src": "/images/arlo-editorial/v2/case/digital-learning-student-support-experiences.webp",
+      "alt": "A desk lamp lights one step in a sequence of translucent learning modules",
+      "width": 1536,
+      "height": 1024
+    },
+    "manufacturing-knowledge-maintenance-workflows": {
+      "src": "/images/arlo-editorial/v2/case/manufacturing-knowledge-maintenance-workflows.webp",
+      "alt": "A bearing and wrench beside indexed frosted maintenance records",
+      "width": 1536,
+      "height": 1024
+    },
+    "streamlining-recruitment-candidate-workflows": {
+      "src": "/images/arlo-editorial/v2/case/streamlining-recruitment-candidate-workflows.webp",
+      "alt": "Anonymous candidate tiles move through frosted trays toward a cobalt calendar marker",
+      "width": 1536,
+      "height": 1024
+    },
+    "healthcare-administrative-workflows": {
+      "src": "/images/arlo-editorial/v2/case/healthcare-administrative-workflows.webp",
+      "alt": "A frosted intake tray, blank scheduling grid and folder on a clinic counter",
+      "width": 1536,
+      "height": 1024
+    },
+    "financial-operations-document-automation": {
+      "src": "/images/arlo-editorial/v2/case/financial-operations-document-automation.webp",
+      "alt": "Blank invoices settling into a frosted ledger tray beside a cobalt clip",
+      "width": 1536,
+      "height": 1024
+    },
+    "accessibility-first-interface-design": {
+      "src": "/images/arlo-editorial/v2/case/accessibility-first-interface-design.webp",
+      "alt": "A large button with a cobalt focus ring, tactile paving, and mobility aids",
+      "width": 1536,
+      "height": 1024
+    },
+    "digital-growth-local-businesses": {
+      "src": "/images/arlo-editorial/v2/case/digital-growth-local-businesses.webp",
+      "alt": "Blue location markers lead to a neighborhood storefront",
+      "width": 1536,
+      "height": 1024
+    },
+    "human-supervised-cybersecurity-alert-triage": {
+      "src": "/images/arlo-editorial/v2/case/human-supervised-cybersecurity-alert-triage.webp",
+      "alt": "A hand lifts a blue alert marker from a row of neutral tiles",
+      "width": 1536,
+      "height": 1024
+    },
+    "connecting-brand-identity-digital-experience": {
+      "src": "/images/arlo-editorial/v2/case/connecting-brand-identity-digital-experience.webp",
+      "alt": "A cobalt diagonal motif shared by folded stationery and a tablet display",
+      "width": 1536,
+      "height": 1024
+    },
+    "improving-saas-onboarding-activation": {
+      "src": "/images/arlo-editorial/v2/case/improving-saas-onboarding-activation.webp",
+      "alt": "Three frosted steps lead up to an open cobalt frame",
+      "width": 1536,
+      "height": 1024
+    },
+    "ux-audit-complex-saas": {
+      "src": "/images/arlo-editorial/v2/case/ux-audit-complex-saas.webp",
+      "alt": "A transparent blue frame highlights a misaligned tile in an ivory grid",
+      "width": 1536,
+      "height": 1024
+    },
+    "ai-customer-support-agent": {
+      "src": "/images/arlo-editorial/v2/case/ai-customer-support-agent.webp",
+      "alt": "An orderly service queue and routing desk",
+      "width": 1536,
+      "height": 1024
+    },
+    "multi-agent-research-system": {
+      "src": "/images/arlo-editorial/v2/case/multi-agent-research-system.webp",
+      "alt": "Independent research specimens converging into one folio",
+      "width": 1536,
+      "height": 1024
+    },
+    "business-process-automation-ai-agents": {
+      "src": "/images/arlo-editorial/v2/case/business-process-automation-ai-agents.webp",
+      "alt": "Business handoffs moving along an abstract process line",
+      "width": 1536,
+      "height": 1024
+    },
+    "ai-assisted-software-development-qa": {
+      "src": "/images/arlo-editorial/v2/case/ai-assisted-software-development-qa.webp",
+      "alt": "A prototype component tested with a precision gauge",
+      "width": 1536,
+      "height": 1024
+    },
+    "internal-knowledge-assistant-rag": {
+      "src": "/images/arlo-editorial/v2/case/internal-knowledge-assistant-rag.webp",
+      "alt": "A lens retrieving one relevant document from a library",
+      "width": 1536,
+      "height": 1024
+    },
+    "reliable-ai-agents-governance": {
+      "src": "/images/arlo-editorial/v2/case/reliable-ai-agents-governance.webp",
+      "alt": "Evaluation gates and a human review handoff",
+      "width": 1536,
+      "height": 1024
+    },
+    "advanced-ai-systems-safety": {
+      "src": "/images/arlo-editorial/v2/case/advanced-ai-systems-safety.webp",
+      "alt": "An intelligent core inside layered safety boundaries",
+      "width": 1536,
+      "height": 1024
+    },
+    "whatsapp-lead-qualification-automation": {
+      "src": "/images/arlo-editorial/v2/case/whatsapp-lead-qualification-automation.webp",
+      "alt": "Chat messages sorted into lead and follow-up trays",
+      "width": 1536,
+      "height": 1024
+    },
+    "document-intelligence-digital-vault": {
+      "src": "/images/arlo-editorial/v2/case/document-intelligence-digital-vault.webp",
+      "alt": "Document sheets being organized inside a privacy vault",
+      "width": 1536,
+      "height": 1024
+    },
+    "email-workflow-automation": {
+      "src": "/images/arlo-editorial/v2/case/email-workflow-automation.webp",
+      "alt": "Inbox envelopes flowing to organized response lanes",
+      "width": 1536,
+      "height": 1024
+    },
+    "ai-prototype-to-production": {
+      "src": "/images/arlo-editorial/v2/case/ai-prototype-to-production.webp",
+      "alt": "A prototype maturing into a stable production chassis",
+      "width": 1536,
+      "height": 1024
+    },
+    "ecommerce-website-product-discovery": {
+      "src": "/images/arlo-editorial/v2/case/ecommerce-website-product-discovery.webp",
+      "alt": "Product facets helping shoppers discover one object",
+      "width": 1536,
+      "height": 1024
+    },
+    "effective-saas-marketing-website": {
+      "src": "/images/arlo-editorial/v2/case/effective-saas-marketing-website.webp",
+      "alt": "SaaS landing-page hierarchy modeled as modular blocks",
+      "width": 1536,
+      "height": 1024
+    },
+    "mobile-first-digital-products-india": {
+      "src": "/images/arlo-editorial/v2/case/mobile-first-digital-products-india.webp",
+      "alt": "A mobile interaction designed to stay usable across networks",
+      "width": 1536,
+      "height": 1024
+    },
+    "customer-self-service-portal": {
+      "src": "/images/arlo-editorial/v2/case/customer-self-service-portal.webp",
+      "alt": "A simple self-service counter with clear entry points",
+      "width": 1536,
+      "height": 1024
+    },
+    "scalable-online-marketplace": {
+      "src": "/images/arlo-editorial/v2/case/scalable-online-marketplace.webp",
+      "alt": "Multiple market stalls along an extensible shared platform",
+      "width": 1536,
+      "height": 1024
+    },
+    "connecting-business-systems-apis": {
+      "src": "/images/arlo-editorial/v2/case/connecting-business-systems-apis.webp",
+      "alt": "Interoperable business modules connected by a bridge",
+      "width": 1536,
+      "height": 1024
+    }
+  },
+  "product": {
+    "arlo-auth": {
+      "src": "/images/arlo-editorial/v2/product/arlo-auth.webp",
+      "alt": "A cobalt passkey-shaped insert aligned with a machined access plate",
+      "width": 1536,
+      "height": 1024
+    },
+    "samvad-messenger": {
+      "src": "/images/arlo-editorial/v2/product/samvad-messenger.webp",
+      "alt": "Two sculptural speech bubbles connected by a clear bridge",
+      "width": 1536,
+      "height": 1024
+    },
+    "samraksha": {
+      "src": "/images/arlo-editorial/v2/product/samraksha.webp",
+      "alt": "Glass document folios organized inside a protective cobalt sleeve",
+      "width": 1536,
+      "height": 1024
+    },
+    "sandesh-ai": {
+      "src": "/images/arlo-editorial/v2/product/sandesh-ai.webp",
+      "alt": "Three message trays converging into a single blue inbox",
+      "width": 1536,
+      "height": 1024
+    },
+    "sampark-ai": {
+      "src": "/images/arlo-editorial/v2/product/sampark-ai.webp",
+      "alt": "A blue conversation token passing through two glass workflow gates",
+      "width": 1536,
+      "height": 1024
+    },
+    "sanraksha": {
+      "src": "/images/arlo-editorial/v2/product/sanraksha.webp",
+      "alt": "A blank-screen phone beside a sealed local-storage capsule",
+      "width": 1536,
+      "height": 1024
+    }
+  },
+  "section": {
+    "about": {
+      "src": "/images/arlo-editorial/v2/section/about.webp",
+      "alt": "Material samples and precision tools arranged on a studio workbench",
+      "width": 1536,
+      "height": 1024
+    },
+    "contact-us": {
+      "src": "/images/arlo-editorial/v2/section/contact-us.webp",
+      "alt": "Paired metal forms meeting at a narrow cobalt-glass strip",
+      "width": 1536,
+      "height": 1024
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { editorialArtwork } from '@/data/editorialArtwork';
 import { categoryA_clientProjects } from './categoryA_clientProjects';
 import { categoryB_aiAgents } from './categoryB_aiAgents';
 import { categoryC_aiProducts } from './categoryC_aiProducts';
@@ -39,6 +40,8 @@ const categoryArtwork: Partial<Record<CaseStudyCategory, { thumbnail: string; im
 export const allCaseStudies: ICaseStudyItem[] = rawCaseStudies.map((study) => {
   const thumbnail = clientScreenshotMap[study.slug];
   if (thumbnail) return { ...study, thumbnail, imageAlt: `${study.title} website screenshot` };
+  const art = editorialArtwork('case', study.slug);
+  if (art) return { ...study, thumbnail: art.src, imageAlt: art.alt };
   return { ...study, ...categoryArtwork[study.categoryKey] };
 });
 

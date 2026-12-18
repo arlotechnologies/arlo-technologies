@@ -18,6 +18,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ article }) => {
             <Image
               src={article.coverImage}
               alt={article.coverImageAlt}
+              unoptimized={article.coverImage.startsWith('/images/arlo-editorial/')}
               width={500}
               height={320}
               className="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"

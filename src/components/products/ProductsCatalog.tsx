@@ -1,5 +1,6 @@
 'use client';
 
+import EditorialArtwork from '@/components/shared/EditorialArtwork';
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import Link from 'next/link';
 import { ArloAuthLogo, SamparkLogo, SamrakshaLogo, SamvadLogo, SandeshLogo, SanrakshaLogo } from './ProductLogos';
@@ -167,6 +168,8 @@ const ProductsCatalog = () => {
                         </div>
                         <span className={`badge ${product.badgeClass} shrink-0 !normal-case`}>{product.availability}</span>
                       </div>
+
+                      <EditorialArtwork kind="product" slug={product.id} layout="card" />
 
                       {/* Tagline & Description */}
                       <p className="text-primary-600 dark:text-primary-400 mt-6 text-base font-medium">
