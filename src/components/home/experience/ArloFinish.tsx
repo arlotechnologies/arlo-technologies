@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type PointerEvent, useState } from "react";
+import { StatementOrbit } from "./ArloDecorativeMotion";
 import styles from "./ArloFinish.module.css";
 
 const tools = [
@@ -55,7 +56,8 @@ export function StatementCTA() {
     section.style.setProperty("--cta-y", (event.clientY - bounds.top) + "px");
   };
   return (
-    <section className={styles.statement} aria-labelledby="arlo-statement" onPointerMove={moveBackdrop}>
+    <section className={styles.statement} style={{ position: "relative", isolation: "isolate" }} aria-labelledby="arlo-statement" onPointerMove={moveBackdrop}>
+      <StatementOrbit />
       <div className={styles.inner}>
         <p className={styles.eyebrow}>Your next project</p>
         <h2 id="arlo-statement">What should we build next?</h2>
@@ -65,16 +67,5 @@ export function StatementCTA() {
         </Link>
       </div>
     </section>
-  );
-}
-
-export function SignatureWordmark() {
-  return (
-    <div className={styles.signature} aria-hidden="true">
-      <svg viewBox="0 0 1000 360" width="1000" height="360" focusable="false">
-        <text x="0" y="262" textLength="1000" lengthAdjust="spacingAndGlyphs">ARLO</text>
-        <text x="0" y="349" fontSize="108" style={{ fontSize: "108px" }} textLength="1000" lengthAdjust="spacingAndGlyphs">TECHNOLOGIES</text>
-      </svg>
-    </div>
   );
 }

@@ -1,4 +1,3 @@
-import HomeFooterSignature from '@/components/home/experience/HomeFooterSignature';
 import RevealAnimation from '@/components/animation/RevealAnimation';
 import { FooterOneData } from '@/interface';
 import darkLogo from '@public/images/shared/dark-logo.svg';
@@ -68,6 +67,15 @@ const Footer = () => {
                       Engineering intelligent software platforms, modern digital products, and high-impact technology solutions for forward-thinking businesses and startups.
                     </p>
                   </div>
+
+                  <address className="flex flex-col items-start gap-1 text-sm text-accent/80 not-italic">
+                    <a className="hover:text-white hover:underline" href="mailto:contact@arlotechnologies.in">
+                      contact@arlotechnologies.in
+                    </a>
+                    <a className="hover:text-white hover:underline" href="tel:+919494900475">
+                      +91 94949 00475
+                    </a>
+                  </address>
 
                   {/* Social Links */}
                   <div className="flex flex-wrap items-center gap-2.5 pt-2">
@@ -206,7 +214,6 @@ const Footer = () => {
           </RevealAnimation>
         </div>
       </div>
-      <HomeFooterSignature />
     </footer>
   );
 };

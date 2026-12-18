@@ -1,0 +1,63 @@
+.artwork,
+.artworkLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.artwork {
+  overflow: hidden;
+}
+
+.orbit {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline: 48% 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--arlo-accent, currentColor);
+  mask-image: linear-gradient(to right, transparent, #000 27%);
+}
+
+.orbitTrack,
+.orbitTrackInner {
+  width: clamp(12rem, 39vw, 38rem);
+  aspect-ratio: 1.33;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .25;
+  grid-area: 1 / 1;
+}
+
+.orbitTrack {
+  rotate: -22deg;
+}
+
+.orbitTrackInner {
+  width: clamp(10rem, 33vw, 32rem);
+  aspect-ratio: 1.22;
+  rotate: 37deg;
+  opacity: .16;
+}
+
+.orbitTrack span {
+  position: absolute;
+  inset-inline-end: 6%;
+  inset-block-start: 20%;
+  width: .52rem;
+  height: .52rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 620px) {
+  .orbit { inset-inline-start: 35%; opacity: .62; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artworkLayer, .orbitTrack, .orbitTrackInner {
+    transform: none !important;
+  }
+}

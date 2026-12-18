@@ -1,6 +1,5 @@
 .ecosystem,
-.statement,
-.signature {
+.statement {
   color: var(--arlo-ink, currentColor);
   background: var(--arlo-paper, transparent);
 }
@@ -157,21 +156,6 @@
   border-color: var(--arlo-accent, currentColor);
 }
 
-.signature {
-  padding: .6rem 4vw clamp(.7rem, 2vw, 1.8rem);
-  overflow: hidden;
-  border-block-start: 1px solid var(--arlo-line, #8885);
-}
-
-.signature svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  fill: currentColor;
-  font-family: inherit;
-  font-size: 376px;
-  font-weight: 800;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .pause, .tools[aria-hidden="true"] {
@@ -202,10 +186,3 @@
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
  .statement:hover {background-image:radial-gradient(48rem 24rem at var(--cta-x,85%) var(--cta-y,30%),color-mix(in srgb,var(--arlo-accent) 13%,transparent),transparent 72%)}
 }
-.signature svg{color:#e8f3ff}
-@supports (animation-timeline:view()) {
- @media(prefers-reduced-motion:no-preference) {
-  .signature svg{animation:arloWordmark linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
- }
-}
-@keyframes arloWordmark {from {opacity:.4;transform:translateY(12%)} to {opacity:1;transform:translateY(0)}}

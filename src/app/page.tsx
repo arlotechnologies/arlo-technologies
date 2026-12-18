@@ -3,7 +3,7 @@ import ArloServices from '@/components/home/experience/ArloServices';
 import ArloProducts from '@/components/home/experience/ArloProducts';
 import { TechnologyMarquee, StatementCTA } from '@/components/home/experience/ArloFinish';
 import { InnovationSection, MissionSection, ParallaxSection } from '@/components/home/experience/ArloNarrative';
-import { ProcessSection, SelectedWorkSection, TrustSection } from '@/components/home/experience/ArloProof';
+import { ProcessSection, TrustSection } from '@/components/home/experience/ArloProof';
 import styles from '@/components/home/experience/HomeExperience.module.css';
 import { defaultMetadata } from '@/utils/generateMetaData';
 import type { Metadata } from 'next';
@@ -29,7 +29,6 @@ export default function HomePage() {
       <ArloProducts />
       <ParallaxSection />
       <InnovationSection />
-      <SelectedWorkSection />
       <ProcessSection />
       <TrustSection />
       <StatementCTA />
