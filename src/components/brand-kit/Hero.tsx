@@ -18,6 +18,11 @@ const Hero = () => {
               Official logos, visual guidelines, color specifications, and digital assets for partners, press, and developers.
             </p>
           </RevealAnimation>
+          <RevealAnimation delay={0.3} instant>
+            <p className="mx-auto max-w-[620px] text-base sm:text-lg text-secondary/75 dark:text-accent/75 font-normal">
+              Arlo Technologies is a Hyderabad-based technology company building an agentic AI ecosystem for customer communication and business workflows. Its portfolio includes Sandesh AI, Sampark AI, and projects in identity, messaging, and document organization. Arlo also provides software engineering and integration services.
+            </p>
+          </RevealAnimation>
         </div>
       </div>
     </section>

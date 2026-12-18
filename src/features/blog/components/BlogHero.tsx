@@ -36,13 +36,13 @@ const BlogHero: React.FC<BlogHeroProps> = ({
 
           <RevealAnimation delay={0.2}>
             <h1 className="text-heading-3 sm:text-heading-2 md:text-heading-1 font-normal tracking-tight">
-              Ideas That Move Technology Forward.
+              Engineering notes on AI and software.
             </h1>
           </RevealAnimation>
 
           <RevealAnimation delay={0.3}>
             <p className="text-secondary/80 dark:text-accent/80 text-base sm:text-lg leading-relaxed max-w-[720px] mx-auto">
-              Explore practical insights, emerging technologies, and the ideas shaping better digital experiences.
+              Read practical notes on AI agents, connected workflows, application architecture, and building software people can run.
             </p>
           </RevealAnimation>
 

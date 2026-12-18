@@ -11,12 +11,12 @@ export function MissionSection() {
         <p className={s.label}>Purpose and direction</p>
         <div className={s.split}>
           <div>
-            <h2 id="arlo-mission-title" className={`${s.display} ${s.revealWords}`}><span>Make</span>{' '}<span>technology</span>{' '}<em>useful.</em></h2>
+            <h2 id="arlo-mission-title" className={`${s.display} ${s.revealWords}`}><span>Put AI to work</span>{' '}<em>where work gets stuck.</em></h2>
             <Link href="/about" className={s.link}>About Arlo <span aria-hidden="true">↗</span></Link>
           </div>
           <div className={s.principles}>
-            <article><p className={s.label}>01 / Mission</p><h3>Make hard work easier.</h3><p>We build software that helps people finish important tasks with fewer handoffs, less guesswork, and more control.</p></article>
-            <article><p className={s.label}>02 / Vision</p><h3>Build for the people who use it.</h3><p>We want products that are easier to understand and maintain, and can grow without complicating everyday work.</p></article>
+            <article><p className={s.label}>01 / Mission</p><h3>Make the next step clear.</h3><p>A customer message shouldn’t sit in an inbox because nobody knows who owns it. Our focus is the work after the message: understand the request, use the right information, and move it to the next person or action.</p></article>
+            <article><p className={s.label}>02 / Vision</p><h3>Make AI useful across everyday work.</h3><p>We’re starting with customer conversations and follow-up. Our goal is to handle routine steps across tools while people stay in control of the decisions that matter.</p></article>
           </div>
         </div>
       </div>
@@ -33,17 +33,18 @@ export function ParallaxSection() {
       </div>
       <div className={s.wrap}>
         <p className={s.label}>The engineering perspective</p>
-        <h2 id="arlo-parallax-title" className={s.display}>The simplest thing should <em>stay simple.</em></h2>
-        <p className={s.filmText}>Good architecture makes room to grow without asking the user to think about what happens behind the screen.</p>
+        <h2 id="arlo-parallax-title" className={s.display}>A conversation is <em>only the start.</em></h2>
+        <p className={s.filmText}>The value is in what happens next.</p>
       </div>
     </section>
   );
 }
 
 const tiles = [
-  {key:'intelligent-systems', title:'Automation with oversight.', copy:'Connect repetitive work across tools, give people a clear review point, and make exceptions visible.', src:'service-ai-automation.webp', href:'/use-case', link:'Explore automation use cases'},
-  {key:'product-engineering', title:'Software people can navigate.', copy:'Build around the task first, from a clear first screen to a dependable finish.', src:'service-web-engineering.webp', href:'/case-study', link:'See engineering projects'},
-  {key:'local-first', title:'Keep essential work close.', copy:'Sanraksha is the Android vault project. Check which vault workflows it is designed to support on-device.', src:'service-mobile-security.webp', href:'/sanraksha', link:'Explore Sanraksha'},
+  {key:'context', title:'Use the right information.', copy:'Work from approved sources and flag missing or conflicting details.', src:'service-ai-automation.webp', href:'/use-case', link:'Explore agent use cases'},
+  {key:'decisions', title:'Choose the right next step.', copy:'Decide which requests can be routed, which need a draft, and which need a person.', src:'service-web-engineering.webp', href:'/features', link:'Scope an agent workflow'},
+  {key:'permissions', title:'Set limits before taking action.', copy:'Define which tools an agent can use and when it needs approval.', src:'service-mobile-security.webp', href:'/security', link:'Explore security considerations'},
+  {key:'recovery', title:'Make failures visible.', copy:'Give operators a way to see what stopped, correct it, and take over.', src:'service-cloud-advisory.webp', href:'/whitepaper/building-reliable-ai-agents-for-real-world-workflows', link:'Read the agent reliability guide'},
 ];
 
 export function InnovationSection() {
@@ -52,8 +53,8 @@ export function InnovationSection() {
       <div className={s.wrap}>
         <p className={s.label}>The disciplines</p>
         <div className={s.split}>
-          <h2 id="arlo-innovation-title" className={s.display}>Good ideas, <em>built to work.</em></h2>
-          <p>What matters is how an idea holds up when it meets real people, real data, and an ordinary workday.</p>
+          <h2 id="arlo-innovation-title" className={s.display}>Give agents <em>a clear job.</em></h2>
+          <p>Decide what the agent should do, what it needs to know, and when a person should take over.</p>
         </div>
         <div className={s.bento}>
           {tiles.map((tile, i) => (

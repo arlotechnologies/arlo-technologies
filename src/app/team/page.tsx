@@ -1,13 +1,11 @@
-import { defaultMetadata } from '@/utils/generateMetaData';
-import type { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'The Studio | Arlo Technologies',
-  description: 'Learn how Arlo Technologies approaches software design, web engineering, and automation.',
-  alternates: { canonical: 'https://arlotechnologies.in/team' },
-};
+export const metadata = generateMetadata(
+  'Our Team | Arlo Technologies',
+  'Meet the team behind Arlo’s AI workflows, software products, and engineering work.',
+  '/team',
+);
 
 export default function TeamPage() {
   return (
@@ -16,7 +14,7 @@ export default function TeamPage() {
         <div className="max-w-3xl space-y-5">
           <span className="badge badge-green">The studio</span>
           <h1 id="studio-title">Design and engineering at Arlo Technologies</h1>
-          <p className="text-lg">Arlo is a design and engineering studio based in Hyderabad. We plan, design, and build websites, software products, and automation around the work your customers or team need to do.</p>
+          <p className="text-lg">We’re the team behind Arlo’s products and engineering work. Our focus is building AI workflows that are useful in ordinary workdays and clear about when a person needs to step in.</p>
           <section className="space-y-2" aria-labelledby="studio-collaboration">
             <h2 id="studio-collaboration" className="text-heading-5">What to bring to a first conversation</h2>
             <p>An existing link, screenshot, or rough description is enough. Tell us who uses it, what slows them down, and any deadline or tool we need to work around. We can then discuss what a first release should include.</p>

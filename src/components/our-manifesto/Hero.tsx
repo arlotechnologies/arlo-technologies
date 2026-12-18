@@ -10,22 +10,12 @@ const Hero = () => {
           </RevealAnimation>
           <RevealAnimation delay={0.2}>
             <h1 className="font-normal text-heading-3 sm:text-heading-2 md:text-heading-1 leading-tight">
-              We Believe the Future Is Built, Not Waited For.
+              Build AI that knows when to stop.
             </h1>
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
             <div className="mx-auto max-w-[760px] space-y-4 text-lg text-secondary/80 dark:text-accent/80 leading-relaxed">
-              <p>
-                Technology should do more than impress. It should solve meaningful problems, unlock human potential,
-                and turn ambitious ideas into things that make a difference.
-              </p>
-              <p>
-                At Arlo Technologies, we believe innovation begins with a question, grows through experimentation, and
-                becomes meaningful through execution.
-              </p>
-              <p className="text-xl font-medium text-secondary dark:text-accent pt-2">
-                We don&apos;t just imagine what&apos;s next. We work to build it.
-              </p>
+              <p>Give it a defined job. Use rules for predictable steps and AI where language or context needs interpretation. Ask for approval before consequential actions. Test what happens when information is missing or a tool fails. Give people a clear way to take over. Then decide whether there’s a good reason to give the system more responsibility.</p>
             </div>
           </RevealAnimation>
         </div>

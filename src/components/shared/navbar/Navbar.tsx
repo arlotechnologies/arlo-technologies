@@ -19,9 +19,9 @@ import ResourcesMenu from './ResourcesMenu';
 import { mobileMenuData } from './data';
 
 const dropdownNavItems = [
+  { label: 'Technology Services', dataMenu: 'platform-mega-menu', MenuComponent: PlatformMenu },
+  { label: 'Research', dataMenu: 'resources-dropdown-menu', MenuComponent: ResourcesMenu },
   { label: 'Company', dataMenu: 'company-mega-menu', MenuComponent: CompanyMenu },
-  { label: 'Platform', dataMenu: 'platform-mega-menu', MenuComponent: PlatformMenu },
-  { label: 'Resources', dataMenu: 'resources-dropdown-menu', MenuComponent: ResourcesMenu },
   { label: 'Plans & Support', dataMenu: 'plan-and-support-mega-menu', MenuComponent: PlanAndSupportMenu },
 ];
 
@@ -87,6 +87,28 @@ const Navbar = () => {
               trigger?.focus();
             }}>
             <ul className="flex items-center">
+              <li
+                className="relative cursor-pointer py-2.5"
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse') setMenuDropdownId(null);
+                }}>
+                <Link
+                  href="/products"
+                  className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex items-center gap-1 rounded-full border border-transparent px-2.5 2xl:px-3.5 py-1.5 font-normal transition-all duration-300">
+                  <span>Ecosystem</span>
+                </Link>
+              </li>
+              <li
+                className="relative cursor-pointer py-2.5"
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse') setMenuDropdownId(null);
+                }}>
+                <Link
+                  href="/use-case"
+                  className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex items-center gap-1 rounded-full border border-transparent px-2.5 2xl:px-3.5 py-1.5 font-normal transition-all duration-300">
+                  <span>Use Cases</span>
+                </Link>
+              </li>
               {dropdownNavItems.map(({ label, dataMenu, MenuComponent }) => (
                 <li
                   key={label}
@@ -105,7 +127,7 @@ const Navbar = () => {
                       const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
                       setMenuDropdownId((current) => current === dataMenu && (!hasMouse || event.detail === 0) ? null : dataMenu);
                     }}
-                    className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex cursor-pointer items-center gap-1 rounded-full border border-transparent px-3.5 py-1.5 font-normal transition-all duration-300">
+                    className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex cursor-pointer items-center gap-1 rounded-full border border-transparent px-2.5 2xl:px-3.5 py-1.5 font-normal transition-all duration-300">
                     <span>{label}</span>
                     <span className="block origin-center translate-y-px transition-all duration-300 group-hover:rotate-180">
                       <svg
@@ -122,37 +144,15 @@ const Navbar = () => {
                   <MenuComponent menuDropdownId={menuDropdownId} setMenuDropdownId={setMenuDropdownId} />
                 </li>
               ))}
-              <li
-                className="relative cursor-pointer py-2.5"
-                onPointerEnter={(event) => {
-                  if (event.pointerType === 'mouse') setMenuDropdownId(null);
-                }}>
-                <Link
-                  href="/products"
-                  className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex items-center gap-1 rounded-full border border-transparent px-3.5 py-1.5 font-normal transition-all duration-300">
-                  <span>Products</span>
-                </Link>
-              </li>
-              <li
-                className="relative cursor-pointer py-2.5"
-                onPointerEnter={(event) => {
-                  if (event.pointerType === 'mouse') setMenuDropdownId(null);
-                }}>
-                <Link
-                  href="/pricing"
-                  className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex items-center gap-1 rounded-full border border-transparent px-3.5 py-1.5 font-normal transition-all duration-300">
-                  <span>Pricing</span>
-                </Link>
-              </li>
             </ul>
           </nav>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ThemeToggle />
             <div className="hidden xl:block">
               <LinkButton
-                href="/signup"
+                href="/contact-us#contact-form"
                 className="btn btn-md btn-primary shadow-sm hover:shadow-md transition-all">
-                Get started
+                Discuss a workflow
               </LinkButton>
             </div>
             <MobileMenuButton />

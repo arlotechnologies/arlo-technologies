@@ -18,8 +18,8 @@ export const productOverviews = {
     "slug": "arlo-auth",
     "category": "Authentication and identity",
     "availability": "Contact for access",
-    "headline": "Give users a clear path into your app",
-    "summary": "Arlo Auth is Arlo Technologies’ authentication and identity project for web applications. Start by telling us which users need access and what your application must do after they sign in.",
+    "headline": "Plan a clear path to sign-in.",
+    "summary": "Arlo’s identity project for web applications. Start by mapping who should get access, where sign-in is required, and how people recover their accounts.",
     "audiences": [
       [
         "New web products",
@@ -52,8 +52,8 @@ export const productOverviews = {
     "slug": "samvad-messenger",
     "category": "Personal messaging",
     "availability": "Web app",
-    "headline": "Start with the people you message most",
-    "summary": "Samvad Messenger is Arlo’s personal messaging app. Open it in a browser to see the current experience without downloading an installer.",
+    "headline": "A place for everyday conversations.",
+    "summary": "Arlo’s personal messaging app. Open the web app and try it with the people you message most.",
     "audiences": [
       [
         "Friends and family",
@@ -87,8 +87,8 @@ export const productOverviews = {
     "slug": "samraksha",
     "category": "Personal document organization",
     "availability": "Contact for access",
-    "headline": "Know where your important records are",
-    "summary": "Samraksha is Arlo’s personal document vault project, aimed at making scattered records easier to organize and find when you need them.",
+    "headline": "Keep important records easy to find.",
+    "summary": "A personal document organization project for records such as certificates and credentials.",
     "audiences": [
       [
         "Students",
@@ -121,8 +121,8 @@ export const productOverviews = {
     "slug": "sandesh-ai",
     "category": "Business messaging and follow-up",
     "availability": "Public product site",
-    "headline": "Give every customer conversation a next step",
-    "summary": "Sandesh AI is for teams handling customer conversations across channels. Its product direction brings the inbox, AI-assisted replies, lead triage, and follow-up into one workflow.",
+    "headline": "Give customer conversations a next step.",
+    "summary": "Sandesh AI is designed for teams that handle customer messages across channels. The product brings together the work of responding, identifying what needs attention, and handing the next step to the right person.",
     "audiences": [
       [
         "Sales teams",
@@ -156,8 +156,8 @@ export const productOverviews = {
     "slug": "sampark-ai",
     "category": "WhatsApp business workflows",
     "availability": "Contact for access",
-    "headline": "Handle routine WhatsApp questions without losing the handoff",
-    "summary": "Sampark AI is Arlo’s WhatsApp-focused automation project for businesses that already handle customer inquiries in chat. A useful first scope is a repetitive question with a reliable answer and a clear way to hand it to a person.",
+    "headline": "Handle repeat WhatsApp inquiries without losing the handoff.",
+    "summary": "Sampark AI is Arlo’s WhatsApp automation project for businesses. Start with a question your team answers often, define the approved reply, and decide what should go to a person.",
     "audiences": [
       [
         "Local service teams",
@@ -190,8 +190,8 @@ export const productOverviews = {
     "slug": "sanraksha",
     "category": "Android document vault project",
     "availability": "Contact for release details",
-    "headline": "Keep the documents you need close at hand",
-    "summary": "Sanraksha Vault is Arlo’s Android-focused document vault project for organizing copies of personal and family records. Its design focuses on keeping document workflows on your phone.",
+    "headline": "Organize documents on Android.",
+    "summary": "An Android-focused vault project for organizing copies of personal and family records on your phone.",
     "audiences": [
       [
         "Households",

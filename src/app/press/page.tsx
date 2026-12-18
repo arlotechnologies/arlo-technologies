@@ -1,13 +1,11 @@
-import { defaultMetadata } from '@/utils/generateMetaData';
-import type { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Press & Media | Arlo Technologies',
-  description: 'Find company background, selected work, and a contact point for media inquiries.',
-  alternates: { canonical: 'https://arlotechnologies.in/press' },
-};
+export const metadata = generateMetadata(
+  'Press & Media | Arlo Technologies',
+  'Find company background, selected work, and a contact point for media inquiries.',
+  '/press',
+);
 
 export default function PressPage() {
   return (
@@ -17,7 +15,7 @@ export default function PressPage() {
           <span className="badge badge-green">Company</span>
           <h1 id="press-title">Press and media inquiries</h1>
           <p className="text-lg">
-            Arlo Technologies is a software studio working on websites, digital products, and automation.
+            Arlo Technologies is a Hyderabad-based technology company building an agentic AI ecosystem for customer communication and business workflows. Its portfolio includes Sandesh AI, Sampark AI, and projects in identity, messaging, and document organization. Arlo also provides software engineering and integration services.
             For interviews, company information, or permission to use brand assets, contact Arlo directly. Include your publication or organisation, the topic, what you need, and your deadline.
           </p>
           <div className="flex flex-wrap gap-3">

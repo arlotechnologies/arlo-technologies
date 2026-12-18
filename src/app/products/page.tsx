@@ -1,23 +1,11 @@
 import ProductsCatalog from '@/components/products/ProductsCatalog';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Products | Arlo Technologies',
-  description:
-    'Explore software products engineered by Arlo Technologies, including Samvad Messenger and Sanraksha Vault.',
-  alternates: {
-    canonical: 'https://arlotechnologies.in/products',
-  },
-  openGraph: {
-    ...defaultMetadata.openGraph,
-    title: 'Products | Arlo Technologies',
-    description:
-      'Explore software products engineered by Arlo Technologies, including Samvad Messenger and Sanraksha Vault.',
-    url: 'https://arlotechnologies.in/products',
-  },
-};
+export const metadata = generateMetadata(
+  'Arlo Ecosystem | Sandesh AI, Sampark AI & More',
+  'Explore Arlo’s business AI products, including Sandesh AI and Sampark AI, plus projects in identity, messaging, and document organization.',
+  '/products',
+);
 
 export default function ProductsPage() {
   return (

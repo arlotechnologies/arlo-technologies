@@ -6,16 +6,13 @@ import WhitepaperCategories from '@/components/white-paper/WhitepaperCategories'
 import WhitepaperCTA from '@/components/white-paper/WhitepaperCTA';
 import WhitepaperFaq from '@/components/white-paper/WhitepaperFaq';
 import WhitepaperKnowledge from '@/components/white-paper/WhitepaperKnowledge';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Technical Guides & Whitepapers | Arlo Technologies',
-  alternates: { canonical: '/whitepaper' },
-  description:
-    'Read practical browser-based guides on software architecture, workflow automation, product design, security, and operating AI systems.',
-};
+export const metadata = generateMetadata(
+  'Technical Guides & Whitepapers | Arlo Technologies',
+  'Read practical browser-based guides on software architecture, workflow automation, product design, security, and operating AI systems.',
+  '/whitepaper',
+);
 
 const page = () => {
   return (

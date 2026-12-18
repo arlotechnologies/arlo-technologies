@@ -113,18 +113,18 @@ const ContactInfo = ({ formsAvailable }: { formsAvailable: boolean }) => {
             </RevealAnimation>
             <RevealAnimation delay={0.2}>
               <h1 className="text-heading-3 sm:text-heading-2 md:text-heading-1 font-normal leading-tight">
-                Discuss your project with Arlo
+                Tell us where work gets stuck.
               </h1>
             </RevealAnimation>
             <RevealAnimation delay={0.3}>
               <p className="text-secondary/70 dark:text-accent/70 text-tagline-1 max-w-[720px] mx-auto">
-                Tell us what you want to build or improve, who it needs to serve, and what would make the project a success. If you have a public link or an example, include it.
+                Describe the task, the tools you use, and what your team still does by hand. If you’re asking about a product, include its name. For support or media inquiries, tell us what you need so your message can reach the right person.
               </p>
             </RevealAnimation>
             <RevealAnimation delay={0.4}>
               <div className="pt-2">
                 <a href="#contact-form" className="btn btn-md btn-primary hover:btn-secondary dark:btn-accent">
-                  Go to project inquiries
+                  Go to the contact form
                 </a>
               </div>
             </RevealAnimation>
@@ -194,7 +194,7 @@ const ContactInfo = ({ formsAvailable }: { formsAvailable: boolean }) => {
               <RevealAnimation delay={0.3}>
                 <div className="dark:bg-background-6 w-full rounded-4xl bg-white p-6 md:p-9 lg:p-11 shadow-sm border border-stroke-3 dark:border-stroke-7">
                   <div className="mb-8 space-y-2">
-                  <h2 className="text-heading-4 sm:text-heading-3 font-normal">What are you working on?</h2>
+                  <h2 className="text-heading-4 sm:text-heading-3 font-normal">What do you need help with?</h2>
                   <p className="text-secondary/70 dark:text-accent/70 text-tagline-1">
                     Share your goal, the current setup, and any timeline, budget, or integration constraints. Do not include passwords or private access details.
                   </p>
@@ -375,7 +375,7 @@ const ContactInfo = ({ formsAvailable }: { formsAvailable: boolean }) => {
                         id="message"
                         name="message"
                         rows={6}
-                        placeholder="Tell us about your project, current systems, goals, or any specific challenges you're looking to solve..."
+                        placeholder="Tell us about the task, the tools you use, and where work gets stuck. For a product question, include the product name."
                         required
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}

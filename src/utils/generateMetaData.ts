@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const DEFAULT_URL = 'https://arlotechnologies.in';
-export const DEFAULT_TITLE = 'Arlo Technologies | Intelligent Software, Digital Products & Engineering Studio';
+export const DEFAULT_TITLE = 'Arlo Technologies | Agentic AI Products & Technology Services';
 export const DEFAULT_DESCRIPTION =
-  'Arlo Technologies engineers intelligent software platforms, modern digital products, and high-impact technology solutions for forward-thinking businesses and startups.';
+  'Arlo Technologies is building an agentic AI ecosystem for customer communication and business workflows, supported by software engineering and integration services.';
 export const DEFAULT_IMAGE_URL = 'https://arlotechnologies.in/images/shared/arlo-logo-dark.png';
 
 const defaultMetadata: Metadata = {

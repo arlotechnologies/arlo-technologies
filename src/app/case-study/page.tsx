@@ -1,15 +1,13 @@
 import { getAllCaseStudies } from '@/data/caseStudies';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import type { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 import Image from 'next/image';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  ...defaultMetadata,
-  title: 'Client Projects | Arlo Technologies',
-  description: 'Read five Arlo Technologies case studies on ecommerce, logistics, education, publishing and scientific supply.',
-  alternates: { canonical: 'https://arlotechnologies.in/case-study' },
-};
+export const metadata = generateMetadata(
+  'Client Projects | Arlo Technologies',
+  'Read how Arlo approached projects in ecommerce, logistics, education, publishing, and scientific supply. Each case study explains what was built and distinguishes documented work from illustrative examples.',
+  '/case-study',
+);
 
 export default function CaseStudyPage() {
   const projects = getAllCaseStudies();
@@ -19,8 +17,8 @@ export default function CaseStudyPage() {
       <section className="main-container pt-32 pb-20 md:pt-44" aria-labelledby="client-projects">
         <div className="space-y-4">
           <span className="badge badge-green">Portfolio</span>
-          <h1 id="client-projects">Selected client projects</h1>
-          <p>See who each project serves, how it presents its offer, and what other teams can learn from it.</p>
+          <h1 id="client-projects">Selected engineering work.</h1>
+          <p>Read how Arlo approached projects in ecommerce, logistics, education, publishing, and scientific supply. Each case study explains what was built and distinguishes documented work from illustrative examples.</p>
         </div>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (

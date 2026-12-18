@@ -22,6 +22,32 @@ interface ProductItem {
 
 const products: ProductItem[] = [
   {
+    id: 'sandesh-ai',
+    name: 'Sandesh AI',
+    tagline: productOverviews['sandesh-ai'].headline,
+    category: productOverviews['sandesh-ai'].category,
+    availability: productOverviews['sandesh-ai'].availability,
+    description: productOverviews['sandesh-ai'].summary,
+    href: '/products/sandesh-ai',
+    ctaLabel: 'View Sandesh AI',
+    badgeClass: 'badge-primary',
+    accentGradient: 'from-indigo-600/15 via-purple-500/10 to-transparent',
+    Logo: SandeshLogo,
+  },
+  {
+    id: 'sampark-ai',
+    name: 'Sampark AI',
+    tagline: productOverviews['sampark-ai'].headline,
+    category: productOverviews['sampark-ai'].category,
+    availability: productOverviews['sampark-ai'].availability,
+    description: productOverviews['sampark-ai'].summary,
+    href: '/products/sampark-ai',
+    ctaLabel: 'View Sampark AI',
+    badgeClass: 'badge-green',
+    accentGradient: 'from-green-600/15 via-emerald-500/10 to-transparent',
+    Logo: SamparkLogo,
+  },
+  {
     id: 'arlo-auth',
     name: 'Arlo Auth',
     tagline: productOverviews['arlo-auth'].headline,
@@ -61,32 +87,6 @@ const products: ProductItem[] = [
     Logo: SamrakshaLogo,
   },
   {
-    id: 'sandesh-ai',
-    name: 'Sandesh AI',
-    tagline: productOverviews['sandesh-ai'].headline,
-    category: productOverviews['sandesh-ai'].category,
-    availability: productOverviews['sandesh-ai'].availability,
-    description: productOverviews['sandesh-ai'].summary,
-    href: '/products/sandesh-ai',
-    ctaLabel: 'View Sandesh AI',
-    badgeClass: 'badge-primary',
-    accentGradient: 'from-indigo-600/15 via-purple-500/10 to-transparent',
-    Logo: SandeshLogo,
-  },
-  {
-    id: 'sampark-ai',
-    name: 'Sampark AI',
-    tagline: productOverviews['sampark-ai'].headline,
-    category: productOverviews['sampark-ai'].category,
-    availability: productOverviews['sampark-ai'].availability,
-    description: productOverviews['sampark-ai'].summary,
-    href: '/products/sampark-ai',
-    ctaLabel: 'View Sampark AI',
-    badgeClass: 'badge-green',
-    accentGradient: 'from-green-600/15 via-emerald-500/10 to-transparent',
-    Logo: SamparkLogo,
-  },
-  {
     id: 'sanraksha',
     name: 'Sanraksha Vault',
     tagline: productOverviews['sanraksha'].headline,
@@ -109,16 +109,16 @@ const ProductsCatalog = () => {
         <div className="main-container">
           <div className="mx-auto max-w-[780px] text-center">
             <RevealAnimation delay={0.1}>
-              <span className="badge badge-primary mb-5 inline-block">Arlo Technologies Products</span>
+              <span className="badge badge-primary mb-5 inline-block">Products by Arlo</span>
             </RevealAnimation>
             <RevealAnimation delay={0.2}>
               <h1 className="text-heading-2 lg:text-heading-1 font-semibold tracking-tight">
-                Purpose-Built Software Products
+                Explore the Arlo ecosystem.
               </h1>
             </RevealAnimation>
             <RevealAnimation delay={0.3}>
               <p className="text-tagline-1 text-secondary/75 dark:text-accent/75 mt-5">
-                Compare Arlo’s products by what you need to do, from personal messaging and document organization to customer follow-up and web app sign-in.
+                We’re building AI products around customer communication and follow-up. Explore those first, then see our projects for web identity, personal messaging, and documents.
               </p>
             </RevealAnimation>
             <p className="mt-4">
@@ -131,8 +131,11 @@ const ProductsCatalog = () => {
       {/* Two Products Per Row Grid */}
       <section className="pb-[100px] lg:pb-[140px]">
         <div className="main-container">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-            {products.map((product, index) => {
+          {[{label: "Business workflows", items: products.slice(0, 2)}, {label: "Identity and personal tools", items: products.slice(2)}].map(({label, items}) => (
+            <div key={label} className="mb-12 last:mb-0">
+              <h2 className="text-heading-5 mb-5">{label}</h2>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+            {items.map((product, index) => {
               const { Logo } = product;
               return (
                 <RevealAnimation key={product.id} delay={0.15 + index * 0.1}>
@@ -154,7 +157,7 @@ const ProductsCatalog = () => {
                             <span className="text-tagline-3 text-secondary/60 dark:text-accent/60 block font-medium">
                               {product.category}
                             </span>
-                            <h2 className="text-heading-5 sm:text-heading-4 mt-0.5 font-semibold">{product.name}</h2>
+                            <h3 className="text-heading-5 sm:text-heading-4 mt-0.5 font-semibold">{product.name}</h3>
                           </div>
                         </div>
                         <span className={`badge ${product.badgeClass} shrink-0 !normal-case`}>{product.availability}</span>
@@ -192,7 +195,9 @@ const ProductsCatalog = () => {
                 </RevealAnimation>
               );
             })}
-          </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
     </div>

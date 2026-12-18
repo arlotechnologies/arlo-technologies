@@ -2,14 +2,13 @@ import CTA from '@/components/about/CTA';
 import OurMission from '@/components/about/OurMission';
 import VisionStatement from '@/components/about/VisionStatement';
 import WhyChooseUs from '@/components/about/WhyChooseUs';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/about' },
-  ...defaultMetadata,
-  title: 'About us - Creative Portfolio || Arlo Technologies',
-};
+export const metadata = generateMetadata(
+  'About Arlo Technologies | Agentic AI & Software Engineering',
+  'Arlo Technologies is building agentic AI products around customer conversations and provides software engineering and integration services.',
+  '/about',
+);
 
 const page = () => {
   return (

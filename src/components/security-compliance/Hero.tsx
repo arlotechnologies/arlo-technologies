@@ -10,17 +10,17 @@ const Hero = () => {
           </RevealAnimation>
           <RevealAnimation delay={0.2}>
             <h1 className="text-heading-3 sm:text-heading-2 md:text-heading-1 font-normal">
-              Security, Privacy &amp; Responsible Engineering
+              Set boundaries before you automate.
             </h1>
           </RevealAnimation>
           <RevealAnimation delay={0.3}>
             <p className="text-secondary dark:text-accent text-lg sm:text-xl font-medium">
-              Ask which safeguards apply to your project.
+              Ask which safeguards apply to your product or deployment.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.4}>
             <p className="text-secondary/80 dark:text-accent/80 text-sm sm:text-base md:text-lg leading-relaxed max-w-[800px] mx-auto">
-              This page separates controls identified as implemented from product settings, engineering practices, and planned work. Before choosing a product or commissioning a project, ask which controls apply to your deployment and what evidence is available.
+              When we scope an AI workflow, we discuss what it can access, which actions need approval, and who can inspect or stop it. Ask about your specific product or deployment before relying on a security or privacy feature.
             </p>
           </RevealAnimation>
           <RevealAnimation delay={0.5}>

@@ -3,18 +3,15 @@ import EditorialArtwork from '@/components/shared/EditorialArtwork';
 import ContactInfo from '@/components/contact-page/ContactInfo';
 import ContactMap from '@/components/contact-page/ContactMap';
 import CTA from '@/components/shared/cta/CTA';
-import { defaultMetadata } from '@/utils/generateMetaData';
-import { Metadata } from 'next';
+import { generateMetadata } from '@/utils/generateMetaData';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  alternates: { canonical: '/contact-us' },
-  ...defaultMetadata,
-  title: 'Contact Us || Arlo Technologies',
-  description:
-    'Discuss a website, application, or automation project with Arlo Technologies. Share your goals, timeline, and current setup.',
-};
+export const metadata = generateMetadata(
+  'Contact Us || Arlo Technologies',
+  'Tell Arlo where work gets stuck, which tools you use, and what your team still does by hand. Find direct contact details and office directions.',
+  '/contact-us',
+);
 
 const ContactUs = () => {
   return (

@@ -13,8 +13,14 @@ type ResourcesMenuItem = {
 
 const resourcesMenuItems: ResourcesMenuItem[] = [
   {
+    href: '/whitepaper',
+    title: 'Technical Guides',
+    description: 'Practical research on AI agents and connected workflows',
+    icon: <BlogIcon />,
+  },
+  {
     href: '/blog',
-    title: 'Blog',
+    title: 'Arlo Journal',
     description: 'Latest articles and insights',
     icon: <BlogIcon />,
   },

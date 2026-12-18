@@ -9,52 +9,57 @@ export interface MobileMenuGroup {
 
 export const mobileMenuData: MobileMenuGroup[] = [
   {
-    id: 'company',
-    title: 'Company',
+    id: 'ecosystem',
+    title: 'Ecosystem',
     submenu: [
-      { id: 'about-us', label: 'About Us', href: '/about' },
-      { id: 'services', label: 'Services', href: '/services' },
-      { id: 'team', label: 'Our Team', href: '/team' },
-      { id: 'career', label: 'Career', href: '/career' },
-      { id: 'our-manifesto', label: 'Our Manifesto', href: '/our-manifesto' },
-      { id: 'why-choose-us', label: 'Why Choose Us', href: '/why-choose-us' },
-      { id: 'use-cases', label: 'Use Cases', href: '/use-case' },
-      { id: 'portfolio', label: 'Portfolio', href: '/portfolio' },
-      { id: 'case-studies', label: 'Case Studies', href: '/case-study' },
+      { id: 'products', label: 'All Products', href: '/products' },
+      { id: 'sandesh-ai', label: 'Sandesh AI', href: '/products/sandesh-ai' },
+      { id: 'sampark-ai', label: 'Sampark AI', href: '/products/sampark-ai' },
+      { id: 'arlo-auth', label: 'Arlo Auth', href: '/products/arlo-auth' },
+      { id: 'samvad-messenger', label: 'Samvad Messenger', href: '/products/samvad-messenger' },
+      { id: 'samraksha', label: 'Samraksha', href: '/products/samraksha' },
+      { id: 'sanraksha', label: 'Sanraksha Vault', href: '/sanraksha' },
     ],
   },
 
   {
     id: 'platform',
-    title: 'Platform',
+    title: 'Technology Services',
     submenu: [
-      { id: 'products', label: 'All Products', href: '/products' },
-      { id: 'arlo-auth', label: 'Arlo Auth', href: '/products/arlo-auth' },
-      { id: 'samvad-messenger', label: 'Samvad Messenger', href: '/products/samvad-messenger' },
-      { id: 'samraksha', label: 'Samraksha', href: '/products/samraksha' },
-      { id: 'sandesh-ai', label: 'Sandesh AI', href: '/products/sandesh-ai' },
-      { id: 'sampark-ai', label: 'Sampark AI', href: '/products/sampark-ai' },
-      { id: 'sanraksha', label: 'Sanraksha Vault', href: '/sanraksha' },
+      { id: 'services', label: 'Technology Services', href: '/services' },
+      { id: 'use-cases', label: 'Use Cases', href: '/use-case' },
       { id: 'features', label: 'Features', href: '/features' },
       { id: 'integrations', label: 'Integrations', href: '/integration' },
       { id: 'process', label: 'Process', href: '/process' },
       { id: 'analytics', label: 'Analytics', href: '/analytics' },
       { id: 'security', label: 'Security', href: '/security' },
-      { id: 'whitepaper', label: 'Whitepaper', href: '/whitepaper' },
-      { id: 'build-overview', label: 'Build overview', href: '/signup' },
-      { id: 'brandkit', label: 'Brandkit', href: '/brandkit' },
-      { id: 'download', label: 'Download', href: '/download' },
     ],
   },
 
   {
     id: 'resources',
-    title: 'Resources',
+    title: 'Research',
     submenu: [
       { id: 'blog', label: 'Blog', href: '/blog' },
       { id: 'tutorial', label: 'Tutorial', href: '/tutorial' },
       { id: 'faq', label: 'FAQ', href: '/faq' },
       { id: 'glossary', label: 'Glossary', href: '/glossary' },
+      { id: 'whitepaper', label: 'Whitepaper', href: '/whitepaper' },
+    ],
+  },
+
+  {
+    id: 'company',
+    title: 'Company',
+    submenu: [
+      { id: 'about-us', label: 'About Us', href: '/about' },
+      { id: 'team', label: 'Our Team', href: '/team' },
+      { id: 'career', label: 'Career', href: '/career' },
+      { id: 'our-manifesto', label: 'Our Manifesto', href: '/our-manifesto' },
+      { id: 'why-choose-us', label: 'Why Choose Us', href: '/why-choose-us' },
+      { id: 'portfolio', label: 'Portfolio', href: '/portfolio' },
+      { id: 'case-studies', label: 'Case Studies', href: '/case-study' },
+      { id: 'brandkit', label: 'Brand Kit', href: '/brandkit' },
     ],
   },
 
@@ -73,6 +78,8 @@ export const mobileMenuData: MobileMenuGroup[] = [
       { id: 'refund-policy', label: 'Refund Policy', href: '/refund-policy' },
       { id: 'gdpr', label: 'GDPR', href: '/gdpr' },
       { id: 'legal', label: 'Legal', href: '/legal' },
+      { id: 'download', label: 'Download', href: '/download' },
+      { id: 'support', label: 'Support Center', href: '/support' },
     ],
   },
 ];
@@ -90,7 +97,7 @@ export const footerData: FooterOneData[] = [
     ],
   },
   {
-    title: 'Products & Solutions',
+    title: 'Ecosystem',
     links: [
       { label: 'All Products', href: '/products' },
       { label: 'Arlo Auth', href: '/products/arlo-auth' },
@@ -99,6 +106,11 @@ export const footerData: FooterOneData[] = [
       { label: 'Sandesh AI', href: '/products/sandesh-ai' },
       { label: 'Sampark AI', href: '/products/sampark-ai' },
       { label: 'Sanraksha Vault', href: '/sanraksha' },
+    ],
+  },
+  {
+    title: 'Technology Services',
+    links: [
       { label: 'Features', href: '/features' },
       { label: 'Our Services', href: '/services' },
       { label: 'Integrations', href: '/integration' },
@@ -107,7 +119,7 @@ export const footerData: FooterOneData[] = [
     ],
   },
   {
-    title: 'Explore & Learn',
+    title: 'Resources',
     links: [
       { label: 'Blog', href: '/blog' },
       { label: 'Tutorials', href: '/tutorial' },

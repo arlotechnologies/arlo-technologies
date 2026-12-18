@@ -124,7 +124,7 @@ const CompanyMenu = ({
               setMenuDropdownId={setMenuDropdownId}
               href="/portfolio"
               title="Portfolio"
-              description="Creative portfolio and engineering showcase"
+              description="Examples of Arlo’s engineering work"
               icon={<CaseStudyICon />}
               showDivider={true}
             />

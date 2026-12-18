@@ -35,8 +35,8 @@ export default function IntegrationPage() {
   return (
     <ServiceEditorialPage
       eyebrow="Integrations"
-      title="Make your existing tools work together"
-      introduction="Whether you need to move one record or coordinate several systems, start by defining what moves, who owns it, and what happens when a connection fails. We’ll review vendor capabilities and access before proposing an approach."
+      title="Connect the tools your workflow already uses"
+      introduction="Start with the record or event that moves work forward. Decide which system owns it, what the agent can read or update, and how your team catches failed or repeated actions. Confirm available connectors with Arlo before planning a rollout."
       sectionsTitle="Common integration projects"
       sections={sections}
       processTitle="What we need to assess a connection"

@@ -26,27 +26,33 @@ export interface PlatformMenuItem {
 
 const firstColumnItems: PlatformMenuItem[] = [
   {
+    href: '/services',
+    title: 'Technology Services',
+    description: 'Plan and build agent workflows, integrations, and applications.',
+    Icon: FeatureIcon,
+  },
+  {
     href: '/features',
     title: 'Features',
-    description: 'Make cool SaaS experiences for your users!',
+    description: 'Define the work your agent or application needs to do.',
     Icon: FeatureIcon,
   },
   {
     href: '/integration',
     title: 'Integrations',
-    description: 'Increase engagement and growth while reducing churn.',
+    description: 'Plan how your tools and data should work together.',
     Icon: IntegrationIcon,
   },
   {
     href: '/process',
     title: 'Process',
-    description: 'Unify data, operations, and insights into a single source of truth.',
+    description: 'Start with one workflow and work toward a tested pilot.',
     Icon: ProcessICon,
   },
   {
     href: '/press',
     title: 'Press',
-    description: 'See what others are saying about us.',
+    description: 'Find company background and media contact details.',
     Icon: PressIcon,
   },
 ];
@@ -55,19 +61,19 @@ const secondColumnItems: PlatformMenuItem[] = [
   {
     href: '/analytics',
     title: 'Analytics',
-    description: 'Guide users through seamless setup.',
+    description: 'Choose measures that show whether a workflow improved.',
     Icon: AnalyticsIcon,
   },
   {
     href: '/security',
     title: 'Security',
-    description: 'Automate tasks and boost engagement.',
+    description: 'Define what agents can access and when people step in.',
     Icon: SecurityIcon,
   },
   {
     href: '/whitepaper',
     title: 'Whitepaper',
-    description: 'Store and manage data securely.',
+    description: 'Read Arlo’s engineering research and guides.',
     Icon: WhitePaperIcon,
   },
 ];
@@ -76,13 +82,13 @@ const thirdColumnItems: PlatformMenuItem[] = [
   {
     href: '/brandkit',
     title: 'Brandkit',
-    description: 'Extend workflows with one-click app connections.',
+    description: 'Find Arlo’s official brand assets.',
     Icon: BrandKitIcon,
   },
   {
     href: '/download',
     title: 'Download',
-    description: 'Scale fast with flexibility and performance combined.',
+    description: 'Find published releases and web apps.',
     Icon: DownloadIcon,
   },
 ];
