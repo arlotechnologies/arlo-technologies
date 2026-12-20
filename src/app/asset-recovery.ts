@@ -16,11 +16,11 @@ export const assetRecovery = String.raw`
     if (script && !src.startsWith(location.origin + '/_next/static/chunks/')) return;
 
     const count = attempts.get(src) || 0;
-    if (count >= 2 || attempts.size > 64) return;
+    if (count >= 3 || attempts.size > 64) return;
     attempts.set(src, count + 1);
     // Space the retries out so the same burst does not hit the proxy again.
     const now = Date.now();
-    nextSlot = Math.max(now + (count ? 1400 : 400), nextSlot + 150);
+    nextSlot = Math.max(now + (count ? 1200 * count : 650), nextSlot + 250);
     setTimeout(() => {
       if (script) {
         const replacement = document.createElement('script');
@@ -28,10 +28,11 @@ export const assetRecovery = String.raw`
         replacement.nonce = el.nonce;
         if (el.integrity) replacement.integrity = el.integrity;
         if (el.type) replacement.type = el.type;
-        if (!el.isConnected || el.src !== src) return;
+        if (el.src !== src) return;
         // Turbopack registers chunks by the original relative src attribute.
         replacement.setAttribute('src', el.getAttribute('src'));
-        el.replaceWith(replacement);
+        if (el.isConnected) el.replaceWith(replacement);
+        else document.head.appendChild(replacement);
       } else if (sheet && !el.sheet && el.isConnected) {
         el.href = src;
       } else if (image && el.isConnected && !el.naturalWidth && el.currentSrc === src) {

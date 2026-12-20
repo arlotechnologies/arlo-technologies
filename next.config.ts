@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   compress: true,
   reactStrictMode: true,
   experimental: {
+    // MilesWeb exposes the host CPU count, but this application has two vCPUs.
+    cpus: 2,
+    imgOptConcurrency: 1,
     optimizePackageImports: ['framer-motion', 'gsap', 'react-markdown'],
   },
   async redirects() {
@@ -51,7 +54,7 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    formats: ['image/avif', 'image/webp'],
+    formats: ['image/webp'],
     minimumCacheTTL: 31536000,
     qualities: [25, 50, 75, 90, 100],
     remotePatterns: [
