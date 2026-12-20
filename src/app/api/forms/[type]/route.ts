@@ -2,11 +2,11 @@
 import { createHmac } from 'node:crypto';
 import { getOpenCareerPositions } from '@/utils/careerOpenings';
 import { readJsonObject, RequestBodyError } from '@/lib/http/read-json-object';
+import { acceptsSiteOrigin } from '@/lib/http/site-origin';
 import { NextRequest, NextResponse } from 'next/server';
 import { FORM_TYPES, FormType, limits, normalizers, schemas, tables } from '@/lib/forms/schemas';
-import { createAdminClient } from '@/lib/supabase/admin';
-import { createClient } from '@/lib/supabase/server';
-import { isSupabaseConfigured } from '@/lib/supabase/env';
+import { getServerArloUser } from '@/lib/arlo-server';
+import { formsDatabase, insertFormRow } from '@/lib/forms/database';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -26,18 +26,6 @@ const hashIp = (ip: string, salt: string) =>
     .digest('hex')
     .slice(0, 32);
 
-const isSameOrigin = (req: NextRequest) => {
-  const origin = req.headers.get('origin');
-  if (!origin) {
-    return true; // non-browser clients; rate limiting still applies
-  }
-  try {
-    return new URL(origin).origin === req.nextUrl.origin;
-  } catch {
-    return false;
-  }
-};
-
 export async function POST(req: NextRequest, { params }: { params: Promise<{ type: string }> }) {
   const { type } = await params;
   if (!(FORM_TYPES as readonly string[]).includes(type)) {
@@ -45,13 +33,13 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ typ
   }
   const formType = type as FormType;
 
-  if (!isSameOrigin(req)) {
+  if (!acceptsSiteOrigin(req)) {
     return json({ ok: false, error: 'Forbidden.' }, 403);
   }
 
-  const admin = createAdminClient();
+  const sql = formsDatabase();
   const rateLimitSalt = process.env.RATE_LIMIT_SALT?.trim();
-  if (!admin || !rateLimitSalt) {
+  if (!sql || !rateLimitSalt) {
     return json({ ok: false, error: 'Online forms are temporarily unavailable. Please use the email address on our Contact page.' }, 503);
   }
 
@@ -71,13 +59,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ typ
 
   const ipHash = hashIp(clientIp(req), rateLimitSalt);
   const [max, windowSeconds] = limits[formType];
-  const { data: allowed, error: limitError } = await admin.rpc('check_rate_limit', {
-    p_key: `${formType}:${ipHash}`,
-    p_limit: max,
-    p_window_seconds: windowSeconds,
-  });
-  if (limitError) {
-    console.error('Form rate-limit check failed', limitError.code);
+  let allowed: boolean;
+  try {
+    const [rateLimit] = await sql`select website_forms.check_rate_limit(${formType + ':' + ipHash}, ${max}, ${windowSeconds}) as allowed`;
+    allowed = rateLimit?.allowed === true;
+  } catch {
+    console.error('Form database rate-limit check failed');
     return json({ ok: false, error: 'Service temporarily unavailable.' }, 503);
   }
   if (allowed !== true) {
@@ -99,45 +86,34 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ typ
     }
   }
 
-  // Attach the logged-in user when there is one (optional).
-  let userId: string | null = null;
-  if (isSupabaseConfigured) {
-    try {
-      const supabase = await createClient();
-      const { data } = await supabase.auth.getUser();
-      userId = data.user?.id ?? null;
-    } catch {
-      userId = null;
-    }
-  }
-
   const base = { ...result.data, ip_hash: ipHash };
-  const table = tables[formType];
 
-  if (formType === 'newsletter') {
-    // Idempotent: re-subscribing reactivates an unsubscribed address without duplicating rows.
-    const { error } = await admin
-      .from(table)
-      .upsert(
-        { ...base, status: 'subscribed', unsubscribed_at: null, subscribed_at: new Date().toISOString() },
-        { onConflict: 'email', ignoreDuplicates: false },
+  try {
+    if (formType === 'newsletter') {
+      const { email } = result.data;
+      const source = 'source' in result.data ? result.data.source : undefined;
+      await sql`
+        insert into website_forms.newsletter_subscribers (email, source, ip_hash)
+        values (${email}, coalesce(${source ?? null}, 'website'), ${ipHash})
+        on conflict (email) do update
+        set source = excluded.source, ip_hash = excluded.ip_hash,
+            status = 'subscribed', unsubscribed_at = null, subscribed_at = now()
+      `;
+    } else {
+      const session = await getServerArloUser().catch(() => null);
+      const row = { ...base, user_id: session?.user.id ?? null };
+      await insertFormRow(
+        sql,
+        tables[formType],
+        formType === 'comment' ? row : { ...row, user_agent: req.headers.get('user-agent')?.slice(0, 300) ?? null },
       );
-    if (error) {
-      console.error('Newsletter write failed', error.code);
-      return json({ ok: false, error: 'Could not subscribe. Please try again.' }, 500);
     }
-    return json({ ok: true });
-  }
-
-  const row =
-    formType === 'comment'
-      ? { ...base, user_id: userId }
-      : { ...base, user_id: userId, user_agent: req.headers.get('user-agent')?.slice(0, 300) ?? null };
-
-  const { error } = await admin.from(table).insert(row);
-  if (error) {
-    console.error(`Form write failed: ${formType}`, error.code);
-    return json({ ok: false, error: 'Could not save your submission. Please try again.' }, 500);
+  } catch {
+    console.error('Form database write failed', formType);
+    const error = formType === 'newsletter'
+      ? 'Could not subscribe. Please try again.'
+      : 'Could not save your submission. Please try again.';
+    return json({ ok: false, error }, 500);
   }
 
   return json({ ok: true });

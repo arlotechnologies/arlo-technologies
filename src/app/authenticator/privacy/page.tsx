@@ -14,8 +14,11 @@ export default function PrivacyPage() {
       <p>Last updated 20 December 2026</p>
       <p>
         Arlo Technologies publishes the standalone Arlo Authenticator Android app. This policy covers the app and
-        related support. The <Link href="/privacy-policy">website privacy policy</Link> covers visits to this site. Arlo
-        Auth is a separate developer platform.
+        related support. The{' '}
+        <Link prefetch={false} href="/privacy-policy">
+          website privacy policy
+        </Link>{' '}
+        covers visits to this site. Arlo Auth is a separate developer platform.
       </p>
 
       <h2>What stays on your device</h2>

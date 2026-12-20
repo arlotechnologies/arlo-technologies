@@ -10,6 +10,7 @@ import { interTight } from '@/utils/font';
 import { generateMetadata } from '@/utils/generateMetaData';
 import { Metadata } from 'next';
 import { ReactNode } from 'react';
+import { assetRecovery } from './asset-recovery';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: assetRecovery }} />
         <script dangerouslySetInnerHTML={{ __html: preloaderSkipScript }} />
         <style dangerouslySetInnerHTML={{ __html: '.preloaded #preloader{display:none}' }} />
       </head>

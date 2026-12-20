@@ -8,11 +8,18 @@ export default function AuthenticatorLayout({ children }: { children: ReactNode 
         <nav
           aria-label="Arlo Authenticator"
           className="text-secondary dark:text-accent flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-current/15 pb-5 text-sm font-medium [&_a:hover]:underline">
-          <Link className="mr-auto basis-full text-lg font-semibold sm:basis-auto" href="/authenticator">
+          <Link
+            prefetch={false}
+            className="mr-auto basis-full text-lg font-semibold sm:basis-auto"
+            href="/authenticator">
             Arlo Authenticator
           </Link>
-          <Link href="/authenticator/privacy">Privacy Policy</Link>
-          <Link href="/authenticator/terms">Terms and Conditions</Link>
+          <Link prefetch={false} href="/authenticator/privacy">
+            Privacy Policy
+          </Link>
+          <Link prefetch={false} href="/authenticator/terms">
+            Terms and Conditions
+          </Link>
         </nav>
         {children}
         <aside className="text-secondary dark:text-accent mt-12 border-t border-current/15 pt-7">

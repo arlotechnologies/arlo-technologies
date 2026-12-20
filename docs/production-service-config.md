@@ -1,11 +1,11 @@
 # Production service checks
 
-This project does not include a form inbox/admin UI, transactional notification delivery, or an email campaign sender. Valid public form submissions are persisted to Supabase. Do not promise email delivery or a response SLA until an approved operator workflow exists. Role keys belong only on the deployment server; never expose them in the browser or add them to the repository.
+This project does not include a form inbox/admin UI, transactional notification delivery, or an email campaign sender. Valid public form submissions are persisted to Neon PostgreSQL. Do not promise email delivery or a response SLA until an approved operator workflow exists. Role keys belong only on the deployment server; never expose them in the browser or add them to the repository.
 
 ## Public forms
 
-- Apply the repository's Supabase SQL migrations to the intended database using the approved project workflow.
-- Set `NEXT_PUBLIC_SUPABASE_URL` and server-only `SUPABASE_SERVICE_ROLE_KEY`. If using Supabase public account lookup, also set `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`).
+- Apply the SQL in [neon/migrations](../neon/migrations/) with the database owner. Provision the login named in the migration without admin privileges and grant it only the listed permissions.
+- Set the server-only `DATABASE_URL` to the Neon pooled URL for the restricted forms login. On MilesWeb, load it from the private runtime environment file.
 - Set a stable, randomly generated, server-only `RATE_LIMIT_SALT`. Rotating it resets IP hash keys used for throttling.
 - Use a separate staging project and a staging mailbox before a human authorizes a genuine test inquiry. Verify the row is persisted, failure states are honest, and mailbox ownership is confirmed if notification delivery is added later.
 - The incoming proxy must set a trustworthy client IP and the app's external request origin must be preserved. Check both root/www domain behavior in staging; use the canonical hostname for form submissions.

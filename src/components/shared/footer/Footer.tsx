@@ -53,7 +53,7 @@ const Footer = () => {
                         src={darkLogo}
                         alt="Arlo Technologies"
                         className="h-10 sm:h-11 w-auto object-contain transition-opacity duration-300 group-hover/footer-logo:opacity-90"
-                        priority
+
                       />
                     </figure>
                   </Link>

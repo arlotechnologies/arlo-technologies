@@ -2,7 +2,7 @@ import type { FormType } from './schemas';
 
 export type SubmitResult = { ok: true } | { ok: false; error: string; fields?: Record<string, string> };
 
-/** Posts a form to the Supabase-backed API route. Never throws. */
+/** Posts a form to the Neon-backed API route. Never throws. */
 export async function submitForm(type: FormType, data: Record<string, unknown>): Promise<SubmitResult> {
   try {
     const res = await fetch(`/api/forms/${type}`, {

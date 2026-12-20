@@ -5,8 +5,13 @@ Common Styles all over the sites
   @apply box-border;
 }
 
-[data-ns-animate] {
-  opacity: 0;
+/* Let server-rendered content remain readable when scripts fail to load. */
+@keyframes intro-timeout {
+  to { visibility: hidden; }
+}
+
+#preloader {
+  animation: intro-timeout 0s 4s forwards;
 }
 
 /* ==========Container========== */
