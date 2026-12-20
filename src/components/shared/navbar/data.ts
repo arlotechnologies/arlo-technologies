@@ -15,6 +15,7 @@ export const mobileMenuData: MobileMenuGroup[] = [
       { id: 'products', label: 'All Products', href: '/products' },
       { id: 'sandesh-ai', label: 'Sandesh AI', href: '/products/sandesh-ai' },
       { id: 'sampark-ai', label: 'Sampark AI', href: '/products/sampark-ai' },
+      { id: 'authenticator', label: 'Arlo Authenticator', href: '/authenticator' },
       { id: 'arlo-auth', label: 'Arlo Auth', href: '/products/arlo-auth' },
       { id: 'samvad-messenger', label: 'Samvad Messenger', href: '/products/samvad-messenger' },
       { id: 'samraksha', label: 'Samraksha', href: '/products/samraksha' },
@@ -100,6 +101,7 @@ export const footerData: FooterOneData[] = [
     title: 'Ecosystem',
     links: [
       { label: 'All Products', href: '/products' },
+      { label: 'Arlo Authenticator', href: '/authenticator' },
       { label: 'Arlo Auth', href: '/products/arlo-auth' },
       { label: 'Samvad Messenger', href: '/products/samvad-messenger' },
       { label: 'Samraksha', href: '/products/samraksha' },

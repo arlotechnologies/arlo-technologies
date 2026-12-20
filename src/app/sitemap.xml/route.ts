@@ -15,6 +15,7 @@ const publicPages = [
   '/use-case', '/analytics', '/case-study', '/blog', '/tutorial', '/glossary', '/whitepaper',
   '/support', '/documentation', '/referral-program', '/affiliates', '/affiliate-policy',
   '/security', '/terms-conditions', '/privacy-policy', '/refund-policy', '/pricing', '/legal',
+  '/authenticator', '/authenticator/privacy', '/authenticator/terms',
   '/products', '/products/arlo-auth', '/products/samvad-messenger', '/products/samraksha',
   '/products/sandesh-ai', '/products/sampark-ai', '/sanraksha', '/sanraksha/privacy-policy',
   '/contact-us', '/team', '/why-choose-us', '/our-manifesto', '/press', '/brandkit', '/faq',
@@ -25,7 +26,7 @@ const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 
 function safeDate(value?: string) {
-  if (!value) return '';
+  if (!value) { return ''; }
   const timestamp = Date.parse(value);
   return Number.isFinite(timestamp) ? new Date(timestamp).toISOString().slice(0, 10) : '';
 }
