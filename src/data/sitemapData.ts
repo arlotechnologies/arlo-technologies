@@ -89,6 +89,13 @@ export const sitemapCategories: SitemapCategory[] = [
       'Engineered products, intelligent services, and modular components designed to scale business operations and software velocity.',
     items: [
       {
+        id: 'authenticator',
+        name: 'Arlo Authenticator',
+        href: '/authenticator',
+        description: 'Generate two-factor sign-in codes offline on Android and manage encrypted backups.',
+        keywords: ['authenticator', 'TOTP', '2FA', 'Google Drive'],
+      },
+      {
         id: 'product-catalog',
         name: 'Products',
         href: '/products',
