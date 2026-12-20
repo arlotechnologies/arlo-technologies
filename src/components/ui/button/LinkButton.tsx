@@ -57,6 +57,7 @@ const LinkButton = ({
 
   return (
     <Link
+      prefetch={false}
       href={href}
       className={cn(
         'group/btn-v2 has-v2-icon inline-flex items-center justify-center rounded-full cursor-pointer gap-1.5 text-center transition-all duration-500 ease-in-out font-medium text-nowrap lowercase hover:scale-102',

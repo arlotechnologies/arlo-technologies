@@ -1,4 +1,4 @@
-import { isSupabaseAdminConfigured } from '@/lib/supabase/env';
+import { formsAvailable } from '@/lib/forms/database';
 import EditorialArtwork from '@/components/shared/EditorialArtwork';
 import ContactInfo from '@/components/contact-page/ContactInfo';
 import ContactMap from '@/components/contact-page/ContactMap';
@@ -16,7 +16,7 @@ export const metadata = generateMetadata(
 const ContactUs = () => {
   return (
     <main className="bg-background-3 dark:bg-background-7">
-      <ContactInfo formsAvailable={isSupabaseAdminConfigured() && Boolean(process.env.RATE_LIMIT_SALT?.trim())} />
+      <ContactInfo formsAvailable={formsAvailable()} />
       <EditorialArtwork kind="section" slug="contact-us" />
       <ContactMap />
       <CTA

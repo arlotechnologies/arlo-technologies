@@ -25,18 +25,13 @@ export default function AuthenticatorPage() {
             without an Arlo account.
           </p>
           <Link
+            prefetch={false}
             className="mt-7 inline-block rounded-full bg-white px-6 py-3 font-medium text-[#0a2041] hover:bg-sky-100"
             href="/authenticator/privacy">
             How your data is handled →
           </Link>
         </div>
-        <Image
-          src={shield}
-          alt=""
-          className="w-28 rounded-[22%] sm:w-1/4"
-          sizes="(min-width: 640px) 230px, 112px"
-          preload
-        />
+        <Image src={shield} alt="" className="w-28 rounded-[22%] sm:w-1/4" sizes="(min-width: 640px) 230px, 112px" />
       </header>
       <div className="mt-12 grid gap-9 md:grid-cols-2">
         <section>
@@ -61,7 +56,10 @@ export default function AuthenticatorPage() {
             In Settings, choose Export codes after changes. Backups are manual. Store each recovery key separately from
             its file. To restore, choose Import codes and use the matching key.
           </p>
-          <Link className="mt-4 inline-block underline underline-offset-4" href="/authenticator/privacy#deletion">
+          <Link
+            prefetch={false}
+            className="mt-4 inline-block underline underline-offset-4"
+            href="/authenticator/privacy#deletion">
             Manage permissions and delete data →
           </Link>
         </section>

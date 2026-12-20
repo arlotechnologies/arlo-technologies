@@ -45,7 +45,7 @@ export const MotionItem = ({ className, children, ...props }: HTMLMotionProps<'d
 /** Link with a small slide + underline sweep on hover. */
 export const MotionLink = ({ className, children, ...props }: ComponentProps<typeof Link>) => (
   <motion.span className="inline-block" whileHover={{ x: 4 }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.25, ease: EASE }}>
-    <Link className={cn('relative inline-block', className)} {...props}>
+    <Link prefetch={false} className={cn('relative inline-block', className)} {...props}>
       {children}
     </Link>
   </motion.span>

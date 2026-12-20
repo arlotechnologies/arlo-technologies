@@ -45,8 +45,11 @@ export default function TermsPage() {
       <p>
         Export again after changes. Verify that the file is available and store its matching recovery key separately.
         Anyone with both may recover your account secrets. Arlo cannot replace a lost key or restore access to
-        third-party accounts. See the <Link href="/authenticator/privacy">Privacy Policy</Link> for data handling and
-        deletion instructions.
+        third-party accounts. See the{' '}
+        <Link prefetch={false} href="/authenticator/privacy">
+          Privacy Policy
+        </Link>{' '}
+        for data handling and deletion instructions.
       </p>
 
       <h2>Availability and changes</h2>

@@ -55,7 +55,7 @@ const Navbar = () => {
             isScrolled && 'shadow-md border-stroke-3/90 dark:border-stroke-7/90',
           )}>
           <div className="flex items-center justify-center">
-            <Link href="/" className="group/logo inline-flex items-center py-1 pl-1 pr-2 transition-all duration-300">
+            <Link prefetch={false} href="/" className="group/logo inline-flex items-center py-1 pl-1 pr-2 transition-all duration-300">
               <span className="sr-only">Arlo Technologies Home</span>
               {/* Original Brand Logo Lockup with Authentic Wordmark */}
               <figure className="flex items-center h-8 sm:h-9 w-auto">
@@ -64,14 +64,14 @@ const Navbar = () => {
                   data-arlo-logo="on-light"
                   alt=""
                   className="block h-7 sm:h-8 w-auto object-contain dark:hidden"
-                  priority
+
                 />
                 <Image
                   src={logoDark}
                   data-arlo-logo="on-dark"
                   alt=""
                   className="hidden h-7 sm:h-8 w-auto object-contain dark:block"
-                  priority
+
                 />
               </figure>
             </Link>
@@ -81,10 +81,10 @@ const Navbar = () => {
             aria-label="Primary navigation"
             className="hidden items-center xl:flex"
             onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) setMenuDropdownId(null);
+              if (!event.currentTarget.contains(event.relatedTarget)) {setMenuDropdownId(null);}
             }}
             onKeyDown={(event) => {
-              if (event.key !== 'Escape' || !menuDropdownId) return;
+              if (event.key !== 'Escape' || !menuDropdownId) {return;}
               event.preventDefault();
               const trigger = document.getElementById(`trigger-${menuDropdownId}`);
               setMenuDropdownId(null);
@@ -94,9 +94,10 @@ const Navbar = () => {
               <li
                 className="relative cursor-pointer py-2.5"
                 onPointerEnter={(event) => {
-                  if (event.pointerType === 'mouse') setMenuDropdownId(null);
+                  if (event.pointerType === 'mouse') {setMenuDropdownId(null);}
                 }}>
                 <Link
+                  prefetch={false}
                   href="/products"
                   className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex items-center gap-1 rounded-full border border-transparent px-2.5 2xl:px-3.5 py-1.5 font-normal transition-all duration-300">
                   <span>Ecosystem</span>
@@ -105,9 +106,10 @@ const Navbar = () => {
               <li
                 className="relative cursor-pointer py-2.5"
                 onPointerEnter={(event) => {
-                  if (event.pointerType === 'mouse') setMenuDropdownId(null);
+                  if (event.pointerType === 'mouse') {setMenuDropdownId(null);}
                 }}>
                 <Link
+                  prefetch={false}
                   href="/use-case"
                   className="hover:bg-background-2 dark:hover:bg-white/10 hover:shadow-xs text-tagline-1 text-secondary/80 hover:text-secondary dark:text-accent/80 dark:hover:text-white flex items-center gap-1 rounded-full border border-transparent px-2.5 2xl:px-3.5 py-1.5 font-normal transition-all duration-300">
                   <span>Use Cases</span>
@@ -119,7 +121,7 @@ const Navbar = () => {
                   className="group cursor-pointer py-2.5"
                   data-menu={dataMenu}
                   onPointerEnter={(event) => {
-                    if (event.pointerType === 'mouse') handleMenuHover(dataMenu);
+                    if (event.pointerType === 'mouse') {handleMenuHover(dataMenu);}
                   }}>
                   <button
                     type="button"
@@ -145,7 +147,9 @@ const Navbar = () => {
                       </svg>
                     </span>
                   </button>
-                  <MenuComponent menuDropdownId={menuDropdownId} setMenuDropdownId={setMenuDropdownId} />
+                  {menuDropdownId === dataMenu && (
+                    <MenuComponent menuDropdownId={menuDropdownId} setMenuDropdownId={setMenuDropdownId} />
+                  )}
                 </li>
               ))}
             </ul>

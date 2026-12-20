@@ -1,4 +1,4 @@
-import { isSupabaseAdminConfigured } from '@/lib/supabase/env';
+import { formsAvailable } from '@/lib/forms/database';
 import Contact from '@/components/support/Contact';
 import NeedHelp from '@/components/support/NeedHelp';
 import Services from '@/components/support/Services';
@@ -21,7 +21,7 @@ const Support = () => {
     <main className="bg-background-3 dark:bg-background-7">
       <NeedHelp />
       <Services />
-      <Contact formsAvailable={isSupabaseAdminConfigured() && Boolean(process.env.RATE_LIMIT_SALT?.trim())} />
+      <Contact formsAvailable={formsAvailable()} />
       <SupportCTA />
     </main>
   );

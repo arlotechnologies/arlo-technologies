@@ -1,12 +1,13 @@
+import { acceptsSiteOrigin, siteOrigin } from '@/lib/http/site-origin';
 import { NextRequest, NextResponse } from 'next/server';
 import { isUnsubscribeToken } from '@/lib/newsletter-unsubscribe';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { formsDatabase } from '@/lib/forms/database';
 
 export const dynamic = 'force-dynamic';
 
 function confirmation(req: NextRequest, values: Record<string, string>) {
-  const url = new URL('/newsletter/unsubscribe', req.url);
-  for (const [name, value] of Object.entries(values)) url.searchParams.set(name, value);
+  const url = new URL('/newsletter/unsubscribe', siteOrigin(req));
+  for (const [name, value] of Object.entries(values)) {url.searchParams.set(name, value);}
   const response = NextResponse.redirect(url, 303);
   response.headers.set('Cache-Control', 'no-store');
   response.headers.set('Referrer-Policy', 'no-referrer');
@@ -22,8 +23,7 @@ export async function GET(req: NextRequest) {
 /** The browser confirmation form and one-click mail clients POST the tokenized URL. */
 export async function POST(req: NextRequest) {
   const token = req.nextUrl.searchParams.get('token') ?? '';
-  const origin = req.headers.get('origin');
-  if (origin && origin !== req.nextUrl.origin) {
+  if (!acceptsSiteOrigin(req)) {
     return new NextResponse(null, { status: 403, headers: { 'Cache-Control': 'no-store' } });
   }
   const wantsPage = req.headers.get('accept')?.includes('text/html');
@@ -31,15 +31,19 @@ export async function POST(req: NextRequest) {
     ? confirmation(req, { status })
     : new NextResponse(null, { status: code, headers: { 'Cache-Control': 'no-store' } });
 
-  if (!isUnsubscribeToken(token)) return reply('invalid', 400);
-  const admin = createAdminClient();
-  if (!admin) return reply('unavailable', 503);
+  if (!isUnsubscribeToken(token)) {return reply('invalid', 400);}
+  const sql = formsDatabase();
+  if (!sql) {return reply('unavailable', 503);}
 
-  const { error } = await admin
-    .from('newsletter_subscribers')
-    .update({ status: 'unsubscribed', unsubscribed_at: new Date().toISOString() })
-    .eq('unsubscribe_token', token)
-    .neq('status', 'unsubscribed');
+  try {
+    await sql`
+      update website_forms.newsletter_subscribers
+      set status = 'unsubscribed', unsubscribed_at = now()
+      where unsubscribe_token = ${token} and status <> 'unsubscribed'
+    `;
+  } catch {
+    return reply('unavailable', 503);
+  }
   // Keep responses the same for nonexistent and previously unsubscribed tokens.
-  return error ? reply('unavailable', 503) : reply('processed', 204);
+  return reply('processed', 204);
 }
